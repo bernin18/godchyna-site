@@ -167,7 +167,6 @@ function ShanghaiChristmasCard() {
 export default function ChristmasCountdown() {
   const { pick } = useLanguage();
   const [active, setActive] = useState(0);
-  const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [visible, setVisible] = useState(!document.hidden);
@@ -186,18 +185,19 @@ export default function ChristmasCountdown() {
     };
   }, []);
   useEffect(() => {
-    if (hovered || focused || reducedMotion || !visible) return;
+    // Keep rotating with a mouse over the banner, including after clicking an arrow.
+    // Pause for keyboard focus, reduced-motion preferences, and hidden tabs.
+    if (focused || reducedMotion || !visible) return;
     const timer = window.setTimeout(() => setActive(current => (current + 1) % 2), 10000);
     return () => window.clearTimeout(timer);
-  }, [active, hovered, focused, reducedMotion, visible]);
+  }, [active, focused, reducedMotion, visible]);
   const titles = [pick("Giveaway de Natal", "Christmas giveaway"), "ShanghaiMasters Christmas Invitational"];
   const move = () => setActive(current => (current + 1) % 2);
   return (
     <section id="inicio" className="christmas-campaigns"
       aria-label={pick("Destaques de Natal", "Christmas highlights")}
       aria-roledescription={pick("carrossel", "carousel")}
-      onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
-      onFocusCapture={() => setFocused(true)}
+      onFocusCapture={event => setFocused(event.target.matches(":focus-visible"))}
       onBlurCapture={event => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
       }}
