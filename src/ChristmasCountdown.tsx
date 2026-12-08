@@ -142,8 +142,6 @@ function ShanghaiChristmasCard() {
   const { pick } = useLanguage();
   return (
     <section className="shanghai-campaign" aria-label="ShanghaiMasters Christmas Invitational">
-      <div className="shanghai-campaign-art" role="img"
-        aria-label={pick("ShanghaiMasters Christmas Invitational — 29 dezembro 2026, 20h00. Showmatch 5v5. Cinco Survival Knife ★ Damascus Steel (MW) para a equipa vencedora e Moto Gloves ★ POW! (FT) para o MVP. Parceiro oficial TOPSKIN.", "ShanghaiMasters Christmas Invitational — December 29, 2026, 20:00. 5v5 showmatch. Five Survival Knife ★ Damascus Steel (MW) for the winning team and Moto Gloves ★ POW! (FT) for the MVP. Official partner TOPSKIN.")}><img src={asset("shanghai-christmas.png")} alt="" draggable={false} fetchPriority="high"/></div>
       <div className="shanghai-mobile-copy">
         <h2>ShanghaiMasters<br/>Christmas Invitational</h2>
         <p>{pick("5v5 • PRÉMIOS • COMPETIÇÃO • COMUNIDADE", "5v5 • PRIZES • COMPETITION • COMMUNITY")}</p>
@@ -155,11 +153,17 @@ function ShanghaiChristmasCard() {
       </div>
       <div className="shanghai-mobile-art" role="img"
         aria-label={pick("5 Survival Knife ★ Damascus Steel (MW) para a equipa vencedora; Moto Gloves ★ POW! (FT) para o MVP do jogo.", "5 Survival Knife ★ Damascus Steel (MW) for the winning team; Moto Gloves ★ POW! (FT) for the match MVP.")}><img src={asset("shanghai-christmas.png")} alt="" draggable={false}/></div>
-      <a className="xmas-participate shanghai-faceit" href={SHOWMATCH_FACEIT} target="_blank" rel="noopener noreferrer">
-        <span className="shanghai-faceit-mark" aria-hidden="true"><img src={asset("faceit.png")} alt="" style={{display:"block",width:"100%",height:"100%",objectFit:"contain"}} draggable={false}/></span>
-        {pick("Adere já à nossa comunidade na Faceit!", "Join our Faceit community now!")}
-        <span className="shanghai-faceit-arrow" aria-hidden="true">›</span>
-      </a>
+      <div className="shanghai-desktop-frame">
+        <div className="shanghai-desktop-stage">
+          <div className="shanghai-campaign-art" role="img"
+            aria-label={pick("ShanghaiMasters Christmas Invitational — 29 dezembro 2026, 20h00. Showmatch 5v5. Cinco Survival Knife ★ Damascus Steel (MW) para a equipa vencedora e Moto Gloves ★ POW! (FT) para o MVP. Parceiro oficial TOPSKIN.", "ShanghaiMasters Christmas Invitational — December 29, 2026, 20:00. 5v5 showmatch. Five Survival Knife ★ Damascus Steel (MW) for the winning team and Moto Gloves ★ POW! (FT) for the MVP. Official partner TOPSKIN.")}><img src={asset("shanghai-christmas.png")} alt="" draggable={false} fetchPriority="high"/></div>
+          <a className="xmas-participate shanghai-faceit" href={SHOWMATCH_FACEIT} target="_blank" rel="noopener noreferrer">
+            <span className="shanghai-faceit-mark" aria-hidden="true"><img src={asset("faceit.png")} alt="" style={{display:"block",width:"100%",height:"100%",objectFit:"contain"}} draggable={false}/></span>
+            {pick("Adere já à nossa comunidade na Faceit!", "Join our Faceit community now!")}
+            <span className="shanghai-faceit-arrow" aria-hidden="true">›</span>
+          </a>
+        </div>
+      </div>
     </section>
   );
 }
