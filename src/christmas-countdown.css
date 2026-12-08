@@ -552,5 +552,14 @@
  .shanghai-campaign .shanghai-faceit{position:relative;order:2;left:auto;top:auto;width:calc(100% - 48px);height:auto;min-height:50px;margin:16px auto 24px;padding:12px 10px;gap:9px;white-space:normal;font-size:clamp(13px,3.5cqw,19px)}
  .shanghai-faceit-mark{width:28px;height:28px}
 }
-@media(max-width:650px){.christmas-campaigns{margin:52px 14px 28px}.christmas-campaign-viewport,.shanghai-campaign{border-radius:15px}.christmas-campaign-arrow{width:28px;height:28px;font-size:20px}.christmas-campaign-arrow.prev{left:3px}.christmas-campaign-arrow.next{right:3px}}
+@media(max-width:650px){
+  .christmas-campaigns{margin:52px 14px 28px}
+  .christmas-campaign-viewport,.shanghai-campaign{border-radius:15px}
+  .christmas-campaign-arrow{width:28px;height:28px;font-size:20px}
+  .christmas-campaign-arrow.prev{left:3px}
+  .christmas-campaign-arrow.next{right:3px}
+  /* Centre the characters, prize knives and gloves in the mobile crop.
+     Keep the desktop/tablet artwork and the original image unchanged. */
+  .shanghai-mobile-art>img{left:-76%}
+}
 @media(prefers-reduced-motion:reduce){.christmas-campaign-track,.christmas-campaign-arrow,.shanghai-campaign .shanghai-faceit{transition:none}.shanghai-campaign .shanghai-faceit:after{animation:none}}
