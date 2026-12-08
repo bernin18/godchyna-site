@@ -69,7 +69,7 @@ export function ChristmasFlipCountdown({now, className = ""}: {now:number; class
   );
 }
 
-export default function ChristmasCountdown() {
+function ChristmasGiveawayCard() {
   const { pick } = useLanguage();
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
@@ -79,7 +79,7 @@ export default function ChristmasCountdown() {
     return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", update); };
   }, []);
   const ended = now >= CHRISTMAS_DEADLINE;
-  return <section id="inicio" className="xmas-banner" aria-labelledby="xmas-title">
+  return <section className="xmas-banner" aria-labelledby="xmas-title">
     <div className="xmas-lights" aria-hidden="true">
       <img
         className="xmas-lights-image"
@@ -133,4 +133,103 @@ export default function ChristmasCountdown() {
       <img src={asset("imagem-giveaway-natal-final.webp")} alt={pick("As nove skins de Natal CHYNA sobre prendas com neve e luzes douradas", "The nine CHYNA Christmas skins on snowy gifts with golden lights")} fetchPriority="high" />
     </div>
   </section>;
+}
+
+
+const SHOWMATCH_FACEIT = "https://www.faceit.com/pt/inv/KSXvb6a";
+
+function ShanghaiChristmasCard() {
+  const { pick } = useLanguage();
+  return (
+    <section className="shanghai-campaign" aria-label="ShanghaiMasters Christmas Invitational"
+      style={{ "--shanghai-art": `url("${asset("shanghai-christmas.png")}")` } as CSSProperties}>
+      <div className="shanghai-campaign-art" role="img"
+        aria-label={pick("ShanghaiMasters Christmas Invitational — 29 dezembro 2026, 20h00. Showmatch 5v5. Cinco Survival Knife ★ Damascus Steel (MW) para a equipa vencedora e Moto Gloves ★ POW! (FT) para o MVP. Parceiro oficial TOPSKIN.", "ShanghaiMasters Christmas Invitational — December 29, 2026, 20:00. 5v5 showmatch. Five Survival Knife ★ Damascus Steel (MW) for the winning team and Moto Gloves ★ POW! (FT) for the MVP. Official partner TOPSKIN.")}/>
+      <div className="shanghai-mobile-copy">
+        <h2>ShanghaiMasters<br/>Christmas Invitational</h2>
+        <p>{pick("5v5 • PRÉMIOS • COMPETIÇÃO • COMUNIDADE", "5v5 • PRIZES • COMPETITION • COMMUNITY")}</p>
+        <time dateTime="2026-12-29T20:00">{pick("29 DEZEMBRO 2026", "29 DECEMBER 2026")} · 20H00</time>
+        <div className="shanghai-partner">
+          <span>{pick("Parceiro oficial", "Official partner")}</span>
+          <img src={asset("topskin-logo.png")} alt="TOPSKIN"/>
+        </div>
+      </div>
+      <div className="shanghai-mobile-art" role="img"
+        aria-label={pick("5 Survival Knife ★ Damascus Steel (MW) para a equipa vencedora; Moto Gloves ★ POW! (FT) para o MVP do jogo.", "5 Survival Knife ★ Damascus Steel (MW) for the winning team; Moto Gloves ★ POW! (FT) for the match MVP.")}/>
+      <a className="xmas-participate shanghai-faceit" href={SHOWMATCH_FACEIT} target="_blank" rel="noopener noreferrer">
+        <span className="shanghai-faceit-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 12L20 3v18L3 12Z"/></svg></span>
+        {pick("Adere já à nossa comunidade na Faceit!", "Join our Faceit community now!")}
+        <span className="shanghai-faceit-arrow" aria-hidden="true">›</span>
+      </a>
+    </section>
+  );
+}
+
+export default function ChristmasCountdown() {
+  const { pick } = useLanguage();
+  const [active, setActive] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [visible, setVisible] = useState(!document.hidden);
+  const touchStart = useRef<{x:number;y:number} | null>(null);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setReducedMotion(media.matches);
+    const syncVisibility = () => setVisible(!document.hidden);
+    syncMotion();
+    syncVisibility();
+    media.addEventListener("change", syncMotion);
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => {
+      media.removeEventListener("change", syncMotion);
+      document.removeEventListener("visibilitychange", syncVisibility);
+    };
+  }, []);
+  useEffect(() => {
+    if (hovered || focused || reducedMotion || !visible) return;
+    const timer = window.setTimeout(() => setActive(current => (current + 1) % 2), 10000);
+    return () => window.clearTimeout(timer);
+  }, [active, hovered, focused, reducedMotion, visible]);
+  const titles = [pick("Giveaway de Natal", "Christmas giveaway"), "ShanghaiMasters Christmas Invitational"];
+  const move = () => setActive(current => (current + 1) % 2);
+  return (
+    <section id="inicio" className="christmas-campaigns"
+      aria-label={pick("Destaques de Natal", "Christmas highlights")}
+      aria-roledescription={pick("carrossel", "carousel")}
+      onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={event => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
+      }}
+      onTouchStart={event => {
+        const t = event.touches[0];
+        if (t) touchStart.current = { x:t.clientX, y:t.clientY };
+      }}
+      onTouchEnd={event => {
+        const t = event.changedTouches[0], start = touchStart.current;
+        touchStart.current = null;
+        if (!t || !start) return;
+        const dx = t.clientX - start.x, dy = t.clientY - start.y;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) move();
+      }}
+      onTouchCancel={() => { touchStart.current = null; }}
+    >
+      <div className="christmas-campaign-viewport">
+        <div className="christmas-campaign-track" style={{transform:`translateX(-${active * 100}%)`}}>
+          <div className="christmas-campaign-slide" role="group" aria-label={titles[0]} aria-hidden={active !== 0} inert={active !== 0}>
+            <ChristmasGiveawayCard/>
+          </div>
+          <div className="christmas-campaign-slide" role="group" aria-label={titles[1]} aria-hidden={active !== 1} inert={active !== 1}>
+            <ShanghaiChristmasCard/>
+          </div>
+        </div>
+      </div>
+      <button className="christmas-campaign-arrow prev" type="button" onClick={move} aria-label={pick("Card anterior", "Previous card")}>‹</button>
+      <button className="christmas-campaign-arrow next" type="button" onClick={move} aria-label={pick("Próximo card", "Next card")}>›</button>
+      <div className="christmas-campaign-controls">
+        {titles.map((title,i) => <button key={i} className="christmas-campaign-dot" type="button" aria-label={title} aria-current={active === i ? true : undefined} onClick={() => setActive(i)}/>)}
+      </div>
+    </section>
+  );
 }
