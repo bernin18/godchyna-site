@@ -518,7 +518,7 @@
 /* Home Christmas campaign carousel */
 .christmas-campaigns{position:relative;max-width:1440px;margin:92px auto 42px;min-width:0}
 .christmas-campaign-viewport{position:relative;overflow:hidden;border-radius:20px;container-type:inline-size}
-.christmas-campaign-track{display:flex;align-items:stretch;transition:transform .65s cubic-bezier(.22,.72,.25,1);touch-action:pan-y}
+.christmas-campaign-track{display:flex;align-items:stretch;width:100%;transition:transform 1.2s cubic-bezier(.45,0,.25,1);will-change:transform;backface-visibility:hidden;touch-action:pan-y}
 .christmas-campaign-slide{flex:0 0 100%;min-width:0;display:flex}
 .christmas-campaign-slide>.xmas-banner{margin:0;width:100%;max-width:none;flex:1}
 .shanghai-campaign{position:relative;width:100%;min-height:100%;flex:1;overflow:hidden;border-radius:20px;background:#100a08;border:1px solid #bda06566;container-type:inline-size;isolation:isolate}
