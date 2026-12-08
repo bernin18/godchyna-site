@@ -156,7 +156,7 @@ function ShanghaiChristmasCard() {
       <div className="shanghai-mobile-art" role="img"
         aria-label={pick("5 Survival Knife ★ Damascus Steel (MW) para a equipa vencedora; Moto Gloves ★ POW! (FT) para o MVP do jogo.", "5 Survival Knife ★ Damascus Steel (MW) for the winning team; Moto Gloves ★ POW! (FT) for the match MVP.")}><img src={asset("shanghai-christmas.png")} alt="" draggable={false}/></div>
       <a className="xmas-participate shanghai-faceit" href={SHOWMATCH_FACEIT} target="_blank" rel="noopener noreferrer">
-        <span className="shanghai-faceit-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 12L20 3v18L3 12Z"/></svg></span>
+        <span className="shanghai-faceit-mark" aria-hidden="true"><img src={asset("faceit.png")} alt="" style={{display:"block",width:"100%",height:"100%",objectFit:"contain"}} draggable={false}/></span>
         {pick("Adere já à nossa comunidade na Faceit!", "Join our Faceit community now!")}
         <span className="shanghai-faceit-arrow" aria-hidden="true">›</span>
       </a>
