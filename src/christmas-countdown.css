@@ -528,9 +528,8 @@
 .shanghai-campaign .shanghai-faceit{position:absolute;left:7.42%;top:calc(var(--shanghai-y) + 41.15cqw);width:31.7%;height:4.2cqw;min-height:0;box-sizing:border-box;padding:0 1.1%;gap:.7cqw;border-radius:clamp(7px,1.2cqw,16px);border:1px solid #ffcf79;background:linear-gradient(165deg,#ff9427,#ff5c08);color:#fff;font:800 clamp(10px,1.36cqw,21px)/1.15 Inter,system-ui,sans-serif;white-space:nowrap;text-align:center;z-index:2;text-decoration:none;transition:transform .2s,filter .2s,box-shadow .2s;animation:none;box-shadow:0 0 16px #ff7d2799}
 .shanghai-campaign .shanghai-faceit:after{border-radius:inherit}
 .shanghai-campaign .shanghai-faceit:hover,.shanghai-campaign .shanghai-faceit:focus-visible{transform:translateY(-2px);filter:brightness(1.15);box-shadow:0 8px 28px #ff881ccc}
-.shanghai-faceit-mark{display:inline-grid;place-items:center;width:2.8cqw;height:2.8cqw;background:#140d08;border-radius:5px;color:#ff720d;flex:none}
+.shanghai-faceit-mark{display:inline-grid;place-items:center;width:2.8cqw;height:2.8cqw;background:#140d08;border-radius:50%;overflow:hidden;color:#ff720d;flex:none}
 .shanghai-faceit-mark svg{width:75%;height:75%}
-.shanghai-faceit-arrow{font-size:1.8cqw}
 .shanghai-mobile-copy,.shanghai-mobile-art{display:none}
 .christmas-campaign-arrow{position:absolute;z-index:5;top:50%;transform:translateY(-50%);width:36px;height:36px;padding:0;box-sizing:border-box;border:1px solid #d9b57666;border-radius:50%;background:#090d0ed9;color:#fff0d2;font:600 26px/1 system-ui;cursor:pointer;display:grid;place-items:center;transition:background .2s,box-shadow .2s}
 .christmas-campaign-arrow svg{display:block;width:18px;height:18px;flex:none}.christmas-campaign-arrow:hover{background:#9e501f;box-shadow:0 0 12px #ff9d4877}
@@ -551,7 +550,7 @@
  .shanghai-mobile-copy .shanghai-partner img{width:120px;height:auto}
  .shanghai-mobile-art{display:block;position:relative;overflow:hidden;aspect-ratio:100/102.5;width:100%}.shanghai-mobile-art>img{position:absolute;display:block;width:182%;height:auto;max-width:none;left:-82%;top:0}
  .shanghai-campaign .shanghai-faceit{position:relative;order:2;left:auto;top:auto;width:calc(100% - 48px);height:auto;min-height:50px;margin:16px auto 24px;padding:12px 10px;gap:9px;white-space:normal;font-size:clamp(13px,3.5cqw,19px)}
- .shanghai-faceit-mark{width:28px;height:28px}.shanghai-faceit-arrow{font-size:20px}
+ .shanghai-faceit-mark{width:28px;height:28px}
 }
 @media(max-width:650px){.christmas-campaigns{margin:52px 14px 28px}.christmas-campaign-viewport,.shanghai-campaign{border-radius:15px}.christmas-campaign-arrow{width:28px;height:28px;font-size:20px}.christmas-campaign-arrow.prev{left:3px}.christmas-campaign-arrow.next{right:3px}}
 @media(prefers-reduced-motion:reduce){.christmas-campaign-track,.christmas-campaign-arrow,.shanghai-campaign .shanghai-faceit{transition:none}.shanghai-campaign .shanghai-faceit:after{animation:none}}
