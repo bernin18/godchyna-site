@@ -166,40 +166,21 @@ function ShanghaiChristmasCard() {
 export default function ChristmasCountdown() {
   const { pick } = useLanguage();
   const [active, setActive] = useState(0);
-  const [focused, setFocused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [visible, setVisible] = useState(!document.hidden);
   const touchStart = useRef<{x:number;y:number} | null>(null);
+  // Like HomeGiveawayRotator, keep a single repeating timer. Hover, arrow
+  // focus and OS motion settings must not disable automatic card selection.
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotion = () => setReducedMotion(media.matches);
-    const syncVisibility = () => setVisible(!document.hidden);
-    syncMotion();
-    syncVisibility();
-    media.addEventListener("change", syncMotion);
-    document.addEventListener("visibilitychange", syncVisibility);
-    return () => {
-      media.removeEventListener("change", syncMotion);
-      document.removeEventListener("visibilitychange", syncVisibility);
-    };
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setActive(current => (current + 1) % 2);
+    }, 10000);
+    return () => window.clearInterval(timer);
   }, []);
-  useEffect(() => {
-    // Keep rotating with a mouse over the banner, including after clicking an arrow.
-    // Pause for keyboard focus, reduced-motion preferences, and hidden tabs.
-    if (focused || reducedMotion || !visible) return;
-    const timer = window.setTimeout(() => setActive(current => (current + 1) % 2), 10000);
-    return () => window.clearTimeout(timer);
-  }, [active, focused, reducedMotion, visible]);
   const titles = [pick("Giveaway de Natal", "Christmas giveaway"), "ShanghaiMasters Christmas Invitational"];
   const move = () => setActive(current => (current + 1) % 2);
   return (
     <section id="inicio" className="christmas-campaigns"
       aria-label={pick("Destaques de Natal", "Christmas highlights")}
       aria-roledescription={pick("carrossel", "carousel")}
-      onFocusCapture={event => setFocused(event.target.matches(":focus-visible"))}
-      onBlurCapture={event => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
-      }}
       onTouchStart={event => {
         const t = event.touches[0];
         if (t) touchStart.current = { x:t.clientX, y:t.clientY };
