@@ -158,7 +158,6 @@ function ShanghaiChristmasCard() {
       <a className="xmas-participate shanghai-faceit" href={SHOWMATCH_FACEIT} target="_blank" rel="noopener noreferrer">
         <span className="shanghai-faceit-mark" aria-hidden="true"><img src={asset("faceit.png")} alt="" style={{display:"block",width:"100%",height:"100%",objectFit:"contain"}} draggable={false}/></span>
         {pick("Adere já à nossa comunidade na Faceit!", "Join our Faceit community now!")}
-        <span className="shanghai-faceit-arrow" aria-hidden="true">›</span>
       </a>
     </section>
   );
