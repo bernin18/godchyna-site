@@ -522,13 +522,7 @@
 .christmas-campaign-slide{flex:0 0 100%;min-width:0;display:flex}
 .christmas-campaign-slide>.xmas-banner{margin:0;width:100%;max-width:none;flex:1}
 .shanghai-campaign{position:relative;width:100%;min-height:100%;flex:1;overflow:hidden;border-radius:20px;background:#100a08;border:1px solid #bda06566;container-type:inline-size;isolation:isolate}
-/* Keep the approved artwork at its native proportions, including its lettering.
-   The cropped inner frame is 1386 x 705 in the 1648 x 928 source. */
-.shanghai-campaign{background:radial-gradient(ellipse at center,#28100b 0%,#100a08 72%)}
-.shanghai-desktop-frame{position:absolute;inset:0;display:grid;place-items:center;container-type:size}
-.shanghai-desktop-stage{position:relative;width:min(100cqw,196.5957cqh);aspect-ratio:1386/705;overflow:hidden;container-type:inline-size}
-.shanghai-campaign-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.shanghai-campaign-art>img{position:absolute;display:block;width:118.9033%;height:auto;max-width:none;object-fit:contain;left:-9.4517%;top:-14.1844%}
+.shanghai-campaign-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}.shanghai-campaign-art>img{position:absolute;display:block;width:118.9%;height:131.8%;max-width:none;object-fit:fill;left:-9.45%;top:-14.35%}
 .shanghai-campaign .shanghai-faceit{position:absolute;left:3.8%;top:83%;width:34.3%;height:10%;min-height:0;box-sizing:border-box;padding:0 1.1%;gap:.7cqw;border-radius:clamp(7px,1.2cqw,16px);border:1px solid #ffcf79;background:linear-gradient(165deg,#ff9427,#ff5c08);color:#fff;font:800 clamp(10px,1.36cqw,21px)/1.15 Inter,system-ui,sans-serif;white-space:nowrap;text-align:center;z-index:2;text-decoration:none;transition:transform .2s,filter .2s,box-shadow .2s;animation:none;box-shadow:0 0 16px #ff7d2799}
 .shanghai-campaign .shanghai-faceit:after{border-radius:inherit}
 .shanghai-campaign .shanghai-faceit:hover,.shanghai-campaign .shanghai-faceit:focus-visible{transform:translateY(-2px);filter:brightness(1.15);box-shadow:0 8px 28px #ff881ccc}
@@ -546,7 +540,6 @@
 @media(max-width:1499px){.christmas-campaigns{margin-left:24px;margin-right:24px}}
 @media(max-width:980px){
  .shanghai-campaign{display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 50% 0%,#3c130e,#100907 65%);min-height:auto}
- .shanghai-desktop-frame,.shanghai-desktop-stage{display:contents}
  .shanghai-campaign-art{display:none}
  .shanghai-mobile-copy{display:flex;flex-direction:column;align-items:center;gap:16px;padding:30px 24px 16px;text-align:center;color:#fff3df}
  .shanghai-mobile-copy h2{font-size:clamp(23px,6cqw,44px);line-height:1.08;margin:0;color:#fff;text-shadow:0 0 14px #ff512f;font-weight:900;text-transform:uppercase}
@@ -554,7 +547,7 @@
  .shanghai-mobile-copy time{display:block;padding:10px 14px;border:1px solid #f96b43;border-radius:8px;box-shadow:0 0 14px #ff452744;font-weight:800}
  .shanghai-mobile-copy .shanghai-partner{display:grid;justify-items:center;gap:5px;font-size:12px;color:#eac77d}
  .shanghai-mobile-copy .shanghai-partner img{width:120px;height:auto}
- .shanghai-mobile-art{display:block;position:relative;overflow:hidden;aspect-ratio:817/704;width:100%}.shanghai-mobile-art>img{position:absolute;display:block;width:202%;height:auto;max-width:none;object-fit:contain;left:-85.68%;top:-14.35%}
+ .shanghai-mobile-art{display:block;position:relative;overflow:hidden;aspect-ratio:817/704;width:100%}.shanghai-mobile-art>img{position:absolute;display:block;width:202%;height:131.8%;max-width:none;object-fit:fill;left:-85.68%;top:-14.35%}
  .shanghai-campaign .shanghai-faceit{position:relative;order:2;left:auto;top:auto;width:calc(100% - 48px);height:auto;min-height:50px;margin:16px auto 24px;padding:12px 10px;gap:9px;white-space:normal;font-size:clamp(13px,3.5cqw,19px)}
  .shanghai-faceit-mark{width:28px;height:28px}.shanghai-faceit-arrow{font-size:20px}
 }
