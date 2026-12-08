@@ -214,7 +214,7 @@ export default function ChristmasCountdown() {
       onTouchCancel={() => { touchStart.current = null; }}
     >
       <div className="christmas-campaign-viewport">
-        <div className="christmas-campaign-track" style={{transform:`translateX(-${active * 100}%)`}}>
+        <div className="christmas-campaign-track" style={{transform:`translate3d(-${active * 100}%, 0, 0)`}}>
           <div className="christmas-campaign-slide" role="group" aria-label={titles[0]} aria-hidden={active !== 0} inert={active !== 0}>
             <ChristmasGiveawayCard/>
           </div>
