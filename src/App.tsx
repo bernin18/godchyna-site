@@ -128,6 +128,69 @@ type Giveaway = {
 
 const giveaways:Giveaway[] = [
   {
+    id:"deagle-mulberry-mw",
+    enabled:true,
+    title:"Desert Eagle | Mulberry",
+    condition:"Minimal Wear / MW",
+    price:"$7",
+    minDeposit:"$2",
+    image:"deagle mulberry.png",
+    imageAlt:"Desert Eagle Mulberry Minimal Wear",
+    galleryImages:[
+      {src:"deagle mulberry.png",alt:"Desert Eagle Mulberry Minimal Wear"},
+    ],
+    provider:"csgoskins",
+    providerName:"CSGO-SKINS",
+    providerLogo:"csgoskins-logo.png?v=3",
+    url:"https://csgo-skins.com/?ref=GODCHYNA",
+    requiresProof:true,
+    startDate:"09/12/26",
+    partnerNotePt:"A data do sorteio é determinada pelo parceiro. O giveaway será enviado automaticamente pelo CSGO-SKINS ao vencedor, de forma a permitir a verificação da legitimidade do sorteio.",
+    partnerNoteEn:"The draw date is determined by the partner. The giveaway will be sent automatically by CSGO-SKINS to the winner, allowing the legitimacy of the draw to be verified.",
+  },
+  {
+    id:"driver-gloves-wave-chaser-ft",
+    enabled:true,
+    title:"Driver Gloves ★ Wave Chaser FT",
+    condition:"Field-Tested / FT",
+    price:"$198",
+    minDeposit:"$10",
+    image:"Gloves drive chaser.png",
+    imageAlt:"Driver Gloves Wave Chaser Field-Tested",
+    galleryImages:[
+      {src:"Gloves drive chaser.png",alt:"Driver Gloves Wave Chaser Field-Tested"},
+    ],
+    provider:"csgoskins",
+    providerName:"CSGO-SKINS",
+    providerLogo:"csgoskins-logo.png?v=3",
+    url:"https://csgo-skins.com/?ref=GODCHYNA",
+    requiresProof:true,
+    startDate:"09/12/26",
+    partnerNotePt:"A data do sorteio é determinada pelo parceiro. O giveaway será enviado automaticamente pelo CSGO-SKINS ao vencedor, de forma a permitir a verificação da legitimidade do sorteio.",
+    partnerNoteEn:"The draw date is determined by the partner. The giveaway will be sent automatically by CSGO-SKINS to the winner, allowing the legitimacy of the draw to be verified.",
+  },
+  {
+    id:"m9-bayonet-doppler-phase-3-fn",
+    enabled:true,
+    title:"M9 Bayonet ★ Doppler (Phase 3) FN",
+    condition:"Factory New / FN",
+    price:"$795",
+    minDeposit:"$20",
+    image:"m9-bayonet-doppler.png",
+    imageAlt:"M9 Bayonet Doppler Phase 3 Factory New",
+    galleryImages:[
+      {src:"m9-bayonet-doppler.png",alt:"M9 Bayonet Doppler Phase 3 Factory New"},
+    ],
+    provider:"csgoskins",
+    providerName:"CSGO-SKINS",
+    providerLogo:"csgoskins-logo.png?v=3",
+    url:"https://csgo-skins.com/?ref=GODCHYNA",
+    requiresProof:true,
+    startDate:"09/12/26",
+    partnerNotePt:"A data do sorteio é determinada pelo parceiro. O giveaway será enviado automaticamente pelo CSGO-SKINS ao vencedor, de forma a permitir a verificação da legitimidade do sorteio.",
+    partnerNoteEn:"The draw date is determined by the partner. The giveaway will be sent automatically by CSGO-SKINS to the winner, allowing the legitimacy of the draw to be verified.",
+  },
+  {
     id:"ursus-doppler-phase-1",
     enabled:true,
     title:"Ursus Knife ★ Doppler (Phase 1) FN",
@@ -694,6 +757,7 @@ function GiveawayCard({giveaway}:{giveaway:Giveaway}) {
   const isLotus=giveaway.id==="m4a1s-black-lotus";
   const isEmerald=giveaway.id==="hydra-gloves-emerald";
   const isKukriSlaughter=giveaway.id==="kukri-slaughter-ft";
+  const isNewCsgoDrop=["deagle-mulberry-mw","driver-gloves-wave-chaser-ft","m9-bayonet-doppler-phase-3-fn"].includes(giveaway.id);
   const galleryImages:NonNullable<Giveaway["galleryImages"]>=giveaway.galleryImages?.length
     ? giveaway.galleryImages
     : [{src:giveaway.image,alt:giveaway.imageAlt}];
@@ -735,7 +799,7 @@ function GiveawayCard({giveaway}:{giveaway:Giveaway}) {
 
   return (
     <article className={`giveaway-card giveaway-${giveaway.provider} giveaway-${giveaway.id}`}>
-      <div className={`knife-stage${isChristmasLoadout?" loadout-stage":""}${isChristmasLoadout && galleryIndex===0?" loadout-stage-all":""}${isChristmasLoadout && galleryIndex>0?" loadout-stage-single":""}${isWildfire?" wildfire-stage":""}${isTiger?" tiger-stage":""}${isLotus?" lotus-stage":""}${isEmerald?" emerald-stage":""}${isKukriSlaughter?" kukri-slaughter-stage":""}${isKitGiveaway?" kit-stage rare-stage":""}`}>
+      <div className={`knife-stage${isChristmasLoadout?" loadout-stage":""}${isChristmasLoadout && galleryIndex===0?" loadout-stage-all":""}${isChristmasLoadout && galleryIndex>0?" loadout-stage-single":""}${isWildfire?" wildfire-stage":""}${isTiger?" tiger-stage":""}${isLotus?" lotus-stage":""}${isEmerald?" emerald-stage":""}${isKukriSlaughter?" kukri-slaughter-stage":""}${isNewCsgoDrop?" new-csgo-stage":""}${isKitGiveaway?" kit-stage rare-stage":""}`}>
         {isChristmasLoadout && galleryIndex===0 && (
           <div
             className="loadout-stage-backdrop"
@@ -759,7 +823,7 @@ function GiveawayCard({giveaway}:{giveaway:Giveaway}) {
           </button>
         )}
         <img
-          className={`giveaway-prize-image giveaway-preview-trigger${isChristmasLoadout?" loadout-gallery-image":""}${isKitGiveaway?` kit-gallery-image kit-gallery-image-${galleryIndex}`:""}${isWildfire && galleryIndex===0?" wildfire-arms-image stage-image-static":""}${isWildfire && galleryIndex>0?" stage-image-floating":""}${isTiger && galleryIndex===0?" tiger-single-image stage-image-floating":""}${isTiger && galleryIndex>0?" tiger-arms-image stage-image-static":""}${isUrsus && galleryIndex===0?" ursus-single-image stage-image-floating":""}${isUrsus && galleryIndex>0?" ursus-arms-image":""}${isLotus && galleryIndex===0?" lotus-single-image stage-image-floating":""}${isLotus && galleryIndex>0?" lotus-arms-image stage-image-static":""}${isEmerald && galleryIndex===0?" hydra-single-image stage-image-floating":""}${isEmerald && galleryIndex>0?" hydra-arms-image stage-image-static":""}${isKukriSlaughter && galleryIndex===0?" kukri-single-image stage-image-floating":""}${isKukriSlaughter && galleryIndex>0?" kukri-arms-image stage-image-static":""}${isKitGiveaway && galleryIndex===0?" stage-image-static":""}${isKitGiveaway && galleryIndex>0?" stage-image-floating":""}`}
+          className={`giveaway-prize-image giveaway-preview-trigger${isChristmasLoadout?" loadout-gallery-image":""}${isKitGiveaway?` kit-gallery-image kit-gallery-image-${galleryIndex}`:""}${isWildfire && galleryIndex===0?" wildfire-arms-image stage-image-static":""}${isWildfire && galleryIndex>0?" stage-image-floating":""}${isTiger && galleryIndex===0?" tiger-single-image stage-image-floating":""}${isTiger && galleryIndex>0?" tiger-arms-image stage-image-static":""}${isUrsus && galleryIndex===0?" ursus-single-image stage-image-floating":""}${isUrsus && galleryIndex>0?" ursus-arms-image":""}${isLotus && galleryIndex===0?" lotus-single-image stage-image-floating":""}${isLotus && galleryIndex>0?" lotus-arms-image stage-image-static":""}${isEmerald && galleryIndex===0?" hydra-single-image stage-image-floating":""}${isEmerald && galleryIndex>0?" hydra-arms-image stage-image-static":""}${isKukriSlaughter && galleryIndex===0?" kukri-single-image stage-image-floating":""}${isKukriSlaughter && galleryIndex>0?" kukri-arms-image stage-image-static":""}${isNewCsgoDrop?" new-csgo-single stage-image-floating":""}${isKitGiveaway && galleryIndex===0?" stage-image-static":""}${isKitGiveaway && galleryIndex>0?" stage-image-floating":""}`}
           src={asset(activeGalleryImage.src)}
           alt={activeGalleryImage.alt}
           role="button"
