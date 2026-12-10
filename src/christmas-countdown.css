@@ -570,33 +570,36 @@
 /* ShanghaiMasters: full-size clickable areas precisely cover PNG-drawn CTAs. */
 .shanghai-signup-actions{position:absolute;z-index:6;inset:0;pointer-events:none}
 .shanghai-campaign .shanghai-signup-actions a{
-  position:absolute;top:calc(var(--shanghai-y) + 37.0cqw);
-  height:5.1cqw;min-height:0;box-sizing:border-box;
+  position:absolute;top:calc(var(--shanghai-y) + 37.35cqw);
+  height:5.45cqw;min-height:0;box-sizing:border-box;
   display:flex;align-items:center;justify-content:center;
-  padding:0;margin:0;border:2px solid transparent;border-radius:1.5cqw;
+  padding:0;margin:0;border:2px solid transparent;border-radius:1.45cqw;
   background:transparent;color:transparent;font-size:0;text-decoration:none;
   pointer-events:auto;cursor:pointer;isolation:auto;overflow:visible;
   animation:showmatchHotspotPulse 3.2s ease-in-out infinite;
   transition:box-shadow .2s ease,filter .2s ease;
 }
 .shanghai-campaign .shanghai-signup-actions .shanghai-faceit{
-  left:4.2%;width:20.6%;--hotspot-rgb:255,147,27;
+  left:4.05%;width:20.25%;--hotspot-rgb:255,147,27;
 }
 .shanghai-campaign .shanghai-signup-actions .shanghai-form{
-  left:25.8%;width:19%;--hotspot-rgb:57,149,255;animation-delay:1.6s;
+  left:25.35%;width:20.35%;--hotspot-rgb:57,149,255;animation-delay:1.6s;
 }
 .shanghai-campaign .shanghai-signup-actions a::after{display:none!important}
 .shanghai-campaign .shanghai-signup-actions a>*{opacity:0;pointer-events:none}
 .shanghai-campaign .shanghai-signup-actions a:hover,
 .shanghai-campaign .shanghai-signup-actions a:focus-visible{
   animation-play-state:paused;
-  border-color:rgba(var(--hotspot-rgb),.8);
-  box-shadow:0 0 20px 3px rgba(var(--hotspot-rgb),.7),inset 0 0 10px rgba(var(--hotspot-rgb),.25);
+  border-color:rgba(var(--hotspot-rgb),.82);
+  box-shadow:
+    0 0 10px 2px rgba(var(--hotspot-rgb),.65),
+    0 0 22px 4px rgba(var(--hotspot-rgb),.28),
+    inset 0 0 8px rgba(var(--hotspot-rgb),.18);
   outline:none;
 }
 @keyframes showmatchHotspotPulse{
   0%,100%{box-shadow:0 0 0 0 rgba(var(--hotspot-rgb),0),0 0 0 0 rgba(var(--hotspot-rgb),0)}
-  50%{box-shadow:0 0 0 2px rgba(var(--hotspot-rgb),.55),0 0 18px 4px rgba(var(--hotspot-rgb),.35)}
+  50%{box-shadow:0 0 0 1px rgba(var(--hotspot-rgb),.45),0 0 14px 3px rgba(var(--hotspot-rgb),.28)}
 }
 .shanghai-mobile-instructions{display:none}
 @media(max-width:980px){
