@@ -144,7 +144,7 @@ function ShanghaiChristmasCard() {
   return (
     <section className="shanghai-campaign" aria-label="ShanghaiMasters Christmas Invitational">
       <div className="shanghai-campaign-art" role="img"
-        aria-label={pick("ShanghaiMasters Christmas Invitational — 29 dezembro 2026, 20h00. Showmatch 5v5. Cinco Survival Knife ★ Damascus Steel (MW) para a equipa vencedora e Moto Gloves ★ POW! (FT) para o MVP. Parceiro oficial TOPSKIN.", "ShanghaiMasters Christmas Invitational — December 29, 2026, 20:00. 5v5 showmatch. Five Survival Knife ★ Damascus Steel (MW) for the winning team and Moto Gloves ★ POW! (FT) for the MVP. Official partner TOPSKIN.")}><img src={asset("banner_de_natal_shanghaimasters_cs2.png")} alt="" draggable={false} fetchPriority="high"/></div>
+        aria-label={pick("ShanghaiMasters Christmas Invitational — 29 dezembro 2026, 20h00. Showmatch 5v5. Cinco Survival Knife ★ Damascus Steel (MW) para a equipa vencedora e Moto Gloves ★ POW! (FT) para o MVP. Parceiro oficial TOPSKIN.", "ShanghaiMasters Christmas Invitational — December 29, 2026, 20:00. 5v5 showmatch. Five Survival Knife ★ Damascus Steel (MW) for the winning team and Moto Gloves ★ POW! (FT) for the MVP. Official partner TOPSKIN.")}><img src={asset("banner_de_natal_esports_shanghaimasters.png")} alt="" draggable={false} fetchPriority="high"/></div>
       <div className="shanghai-mobile-copy">
         <h2>ShanghaiMasters<br/>Christmas Invitational</h2>
         <p>{pick("5v5 • PRÉMIOS • COMPETIÇÃO • COMUNIDADE", "5v5 • PRIZES • COMPETITION • COMMUNITY")}</p>
@@ -156,10 +156,9 @@ function ShanghaiChristmasCard() {
         </div>
       </div>
       <div className="shanghai-mobile-art" role="img"
-        aria-label={pick("5 Survival Knife ★ Damascus Steel (MW) para a equipa vencedora; Moto Gloves ★ POW! (FT) para o MVP do jogo.", "5 Survival Knife ★ Damascus Steel (MW) for the winning team; Moto Gloves ★ POW! (FT) for the match MVP.")}><img src={asset("banner_de_natal_shanghaimasters_cs2.png")} alt="" draggable={false}/></div>
-      <p className="shanghai-desktop-instructions">
-        {pick("Junta-te ao nosso evento especial de Natal, compete com a comunidade e habilita-te a ganhar prémios incríveis! Para participares no Showmatch, adere à nossa comunidade FACEIT e preenche o formulário de participação.", "Join our special Christmas event, compete with the community and get a chance to win amazing prizes! To participate in the Showmatch, join our FACEIT community and complete the registration form.")}
-      </p>
+        aria-label={pick("5 Survival Knife ★ Damascus Steel (MW) para a equipa vencedora; Moto Gloves ★ POW! (FT) para o MVP do jogo.", "5 Survival Knife ★ Damascus Steel (MW) for the winning team; Moto Gloves ★ POW! (FT) for the match MVP.")}><img src={asset("banner_de_natal_esports_shanghaimasters.png")} alt="" draggable={false}/></div>
+      {/* Desktop: transparent full-button hotspots align with the CTAs baked
+          into the banner PNG. Mobile: the links render as native buttons. */}
       <div className="shanghai-signup-actions">
         <a className="xmas-participate shanghai-faceit" href={SHOWMATCH_FACEIT} target="_blank" rel="noopener noreferrer">
           <span className="shanghai-faceit-mark" aria-hidden="true"><img src={asset("faceit.png")} alt="" style={{display:"block",width:"100%",height:"100%",objectFit:"contain"}} draggable={false}/></span>
