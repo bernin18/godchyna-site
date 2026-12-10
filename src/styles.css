@@ -4392,3 +4392,129 @@ body:has(.topbar-christmas) .site-ornament{
     min-width:0;
   }
 }
+
+
+/* December 9 CSGOSKINS giveaways: prize-colour cards, moving skins and matching popup dividers. */
+.giveaway-deagle-mulberry-mw{
+  --new-drop-accent:120,67,174;
+  --new-drop-dark:#100d1f;
+  --new-drop-light:#17213b;
+}
+.giveaway-driver-gloves-wave-chaser-ft{
+  --new-drop-accent:67,168,226;
+  --new-drop-dark:#07151e;
+  --new-drop-light:#142635;
+}
+.giveaway-m9-bayonet-doppler-phase-3-fn{
+  --new-drop-accent:185,65,230;
+  --new-drop-dark:#180c25;
+  --new-drop-light:#111b36;
+}
+.giveaway-card:is(
+  .giveaway-deagle-mulberry-mw,
+  .giveaway-driver-gloves-wave-chaser-ft,
+  .giveaway-m9-bayonet-doppler-phase-3-fn
+){
+  border-color:rgba(var(--new-drop-accent),.48);
+  background:
+    radial-gradient(ellipse at 16% 42%,rgba(var(--new-drop-accent),.23),transparent 44%),
+    radial-gradient(ellipse at 86% 68%,rgba(var(--new-drop-accent),.10),transparent 50%),
+    linear-gradient(115deg,var(--new-drop-dark),var(--new-drop-light) 60%,#080d14);
+  box-shadow:inset 0 0 30px rgba(var(--new-drop-accent),.045),0 0 20px rgba(var(--new-drop-accent),.075);
+}
+.giveaway-card:is(
+  .giveaway-deagle-mulberry-mw,
+  .giveaway-driver-gloves-wave-chaser-ft,
+  .giveaway-m9-bayonet-doppler-phase-3-fn
+) .new-csgo-stage{
+  border-color:rgba(var(--new-drop-accent),.5);
+  background:
+    radial-gradient(ellipse at 50% 49%,rgba(var(--new-drop-accent),.27),transparent 56%),
+    linear-gradient(135deg,var(--new-drop-dark),#070e17);
+}
+.new-csgo-stage .knife-ambient-glow{
+  background:radial-gradient(circle,rgba(var(--new-drop-accent),.27),transparent 68%);
+}
+.new-csgo-stage .new-csgo-single.stage-image-floating{
+  width:82%;
+  height:82%;
+  object-fit:contain;
+  filter:drop-shadow(0 20px 18px rgba(0,0,0,.70)) drop-shadow(0 0 19px rgba(var(--new-drop-accent),.22));
+  transform-origin:center;
+  will-change:transform,filter;
+}
+.giveaway-m9-bayonet-doppler-phase-3-fn .new-csgo-stage .new-csgo-single.stage-image-floating{
+  width:90%;
+  height:88%;
+}
+.giveaway-driver-gloves-wave-chaser-ft .new-csgo-stage .new-csgo-single.stage-image-floating{
+  width:75%;
+  height:80%;
+}
+.new-csgo-stage:hover .new-csgo-single.stage-image-floating{
+  animation-duration:3.3s,2.6s!important;
+}
+/* Same chromatic treatment on the popup and its centre separator. */
+.active-giveaway-popup.popup-deagle-mulberry-mw{--new-popup-accent:120,67,174;--new-popup-dark:#100d1e}
+.active-giveaway-popup.popup-driver-gloves-wave-chaser-ft{--new-popup-accent:67,168,226;--new-popup-dark:#071723}
+.active-giveaway-popup.popup-m9-bayonet-doppler-phase-3-fn{--new-popup-accent:185,65,230;--new-popup-dark:#150b22}
+.active-giveaway-popup:is(
+  .popup-deagle-mulberry-mw,
+  .popup-driver-gloves-wave-chaser-ft,
+  .popup-m9-bayonet-doppler-phase-3-fn
+){
+  border-color:rgba(var(--new-popup-accent),.48)!important;
+  box-shadow:0 30px 95px rgba(0,0,0,.62),0 0 36px rgba(var(--new-popup-accent),.17)!important;
+}
+.active-giveaway-popup:is(
+  .popup-deagle-mulberry-mw,
+  .popup-driver-gloves-wave-chaser-ft,
+  .popup-m9-bayonet-doppler-phase-3-fn
+)::before{
+  background:conic-gradient(
+    from 0deg,
+    transparent 0deg 210deg,
+    rgba(var(--new-popup-accent),.18) 226deg,
+    rgba(var(--new-popup-accent),.82) 246deg,
+    #fff 266deg,
+    rgba(var(--new-popup-accent),1) 288deg,
+    rgba(var(--new-popup-accent),.98) 312deg,
+    rgba(var(--new-popup-accent),.42) 338deg,
+    transparent 360deg
+  )!important;
+  filter:drop-shadow(0 0 12px rgba(var(--new-popup-accent),.9)) drop-shadow(0 0 28px rgba(var(--new-popup-accent),.56))!important;
+}
+.active-giveaway-popup:is(
+  .popup-deagle-mulberry-mw,
+  .popup-driver-gloves-wave-chaser-ft,
+  .popup-m9-bayonet-doppler-phase-3-fn
+) .active-giveaway-popup-visual{
+  background:radial-gradient(ellipse at 50% 48%,rgba(var(--new-popup-accent),.29),transparent 58%),var(--new-popup-dark)!important;
+}
+.active-giveaway-popup:is(
+  .popup-deagle-mulberry-mw,
+  .popup-driver-gloves-wave-chaser-ft,
+  .popup-m9-bayonet-doppler-phase-3-fn
+) .active-giveaway-popup-copy{
+  border-left:5px solid rgba(var(--new-popup-accent),.97);
+  box-shadow:inset 8px 0 18px rgba(var(--new-popup-accent),.08),-3px 0 14px rgba(var(--new-popup-accent),.30);
+}
+.active-giveaway-popup:is(
+  .popup-deagle-mulberry-mw,
+  .popup-driver-gloves-wave-chaser-ft,
+  .popup-m9-bayonet-doppler-phase-3-fn
+) .active-giveaway-popup-prize{
+  object-fit:contain;
+  filter:drop-shadow(0 20px 18px rgba(0,0,0,.65)) drop-shadow(0 0 15px rgba(var(--new-popup-accent),.2));
+}
+@media(max-width:700px){
+  .active-giveaway-popup:is(
+    .popup-deagle-mulberry-mw,
+    .popup-driver-gloves-wave-chaser-ft,
+    .popup-m9-bayonet-doppler-phase-3-fn
+  ) .active-giveaway-popup-copy{
+    border-left:0;
+    border-top:4px solid rgba(var(--new-popup-accent),.97);
+    box-shadow:0 -4px 14px rgba(var(--new-popup-accent),.28);
+  }
+}
