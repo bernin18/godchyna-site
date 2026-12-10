@@ -925,12 +925,20 @@ function GiveawayCard({giveaway}:{giveaway:Giveaway}) {
   );
 }
 
+function sortActiveGiveawaysByValue(a:Giveaway,b:Giveaway){
+  // Christmas loadout is always first, regardless of its price.
+  if(a.id==="christmas-loadout-2026") return b.id==="christmas-loadout-2026"?0:-1;
+  if(b.id==="christmas-loadout-2026") return 1;
+  const amount=(giveaway:Giveaway)=>Number(giveaway.price.replace(/[^\d.]/g,""))||0;
+  return amount(b)-amount(a);
+}
+
 function HomeGiveawayRotator(){
   const { pick } = useLanguage();
   const now=useNowTick();
   const activeGiveaways=giveaways
     .filter(giveaway=>giveaway.enabled!==false && !isGiveawayDrawReached(giveaway,now))
-    .sort((a,b)=>a.id==="christmas-loadout-2026"?-1:b.id==="christmas-loadout-2026"?1:a.id==="survival-tiger-tooth"?-1:b.id==="survival-tiger-tooth"?1:0);
+    .sort(sortActiveGiveawaysByValue);
   const [activeIndex,setActiveIndex]=useState(0);
 
   useEffect(()=>{
@@ -1611,7 +1619,7 @@ function GiveawaysPage(){
   const now=useNowTick();
   const activeGiveaways=giveaways
     .filter(giveaway=>giveaway.enabled!==false && !isGiveawayDrawReached(giveaway,now))
-    .sort((a,b)=>Number(b.id==="christmas-loadout-2026")-Number(a.id==="christmas-loadout-2026"));
+    .sort(sortActiveGiveawaysByValue);
   return (
     <>
       <Header/>
