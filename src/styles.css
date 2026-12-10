@@ -4396,9 +4396,9 @@ body:has(.topbar-christmas) .site-ornament{
 
 /* December 9 CSGOSKINS giveaways: prize-colour cards, moving skins and matching popup dividers. */
 .giveaway-deagle-mulberry-mw{
-  --new-drop-accent:120,67,174;
-  --new-drop-dark:#100d1f;
-  --new-drop-light:#17213b;
+  --new-drop-accent:178,42,96;
+  --new-drop-dark:#14070d;
+  --new-drop-light:#31101f;
 }
 .giveaway-driver-gloves-wave-chaser-ft{
   --new-drop-accent:67,168,226;
@@ -4406,9 +4406,9 @@ body:has(.topbar-christmas) .site-ornament{
   --new-drop-light:#142635;
 }
 .giveaway-m9-bayonet-doppler-phase-3-fn{
-  --new-drop-accent:185,65,230;
-  --new-drop-dark:#180c25;
-  --new-drop-light:#111b36;
+  --new-drop-accent:34,166,122;
+  --new-drop-dark:#05080d;
+  --new-drop-light:#0b1f35;
 }
 .giveaway-card:is(
   .giveaway-deagle-mulberry-mw,
@@ -4455,9 +4455,9 @@ body:has(.topbar-christmas) .site-ornament{
   animation-duration:3.3s,2.6s!important;
 }
 /* Same chromatic treatment on the popup and its centre separator. */
-.active-giveaway-popup.popup-deagle-mulberry-mw{--new-popup-accent:120,67,174;--new-popup-dark:#100d1e}
+.active-giveaway-popup.popup-deagle-mulberry-mw{--new-popup-accent:178,42,96;--new-popup-dark:#14070d}
 .active-giveaway-popup.popup-driver-gloves-wave-chaser-ft{--new-popup-accent:67,168,226;--new-popup-dark:#071723}
-.active-giveaway-popup.popup-m9-bayonet-doppler-phase-3-fn{--new-popup-accent:185,65,230;--new-popup-dark:#150b22}
+.active-giveaway-popup.popup-m9-bayonet-doppler-phase-3-fn{--new-popup-accent:34,166,122;--new-popup-dark:#08111a}
 .active-giveaway-popup:is(
   .popup-deagle-mulberry-mw,
   .popup-driver-gloves-wave-chaser-ft,
