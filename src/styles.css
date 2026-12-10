@@ -4401,9 +4401,9 @@ body:has(.topbar-christmas) .site-ornament{
   --new-drop-light:#31101f;
 }
 .giveaway-driver-gloves-wave-chaser-ft{
-  --new-drop-accent:67,168,226;
-  --new-drop-dark:#07151e;
-  --new-drop-light:#142635;
+  --new-drop-accent:119,204,255;
+  --new-drop-dark:#071523;
+  --new-drop-light:#254968;
 }
 .giveaway-m9-bayonet-doppler-phase-3-fn{
   --new-drop-accent:34,166,122;
@@ -4456,7 +4456,7 @@ body:has(.topbar-christmas) .site-ornament{
 }
 /* Same chromatic treatment on the popup and its centre separator. */
 .active-giveaway-popup.popup-deagle-mulberry-mw{--new-popup-accent:178,42,96;--new-popup-dark:#14070d}
-.active-giveaway-popup.popup-driver-gloves-wave-chaser-ft{--new-popup-accent:67,168,226;--new-popup-dark:#071723}
+.active-giveaway-popup.popup-driver-gloves-wave-chaser-ft{--new-popup-accent:119,204,255;--new-popup-dark:#0a2238}
 .active-giveaway-popup.popup-m9-bayonet-doppler-phase-3-fn{--new-popup-accent:34,166,122;--new-popup-dark:#08111a}
 .active-giveaway-popup:is(
   .popup-deagle-mulberry-mw,
@@ -4516,5 +4516,39 @@ body:has(.topbar-christmas) .site-ornament{
     border-left:0;
     border-top:4px solid rgba(var(--new-popup-accent),.97);
     box-shadow:0 -4px 14px rgba(var(--new-popup-accent),.28);
+  }
+}
+
+/* Wave Chaser ice-blue/white highlight, scoped only to its card and popup. */
+.giveaway-card.giveaway-driver-gloves-wave-chaser-ft{
+  border-color:rgba(178,227,255,.65);
+  background:
+    radial-gradient(ellipse at 18% 28%,rgba(225,246,255,.17),transparent 40%),
+    radial-gradient(ellipse at 65% 55%,rgba(67,160,240,.19),transparent 54%),
+    linear-gradient(115deg,#0b2239 0%,#254967 53%,#0a1b2e 100%);
+  box-shadow:inset 0 0 32px rgba(223,247,255,.045),0 0 22px rgba(93,190,252,.12);
+}
+.giveaway-driver-gloves-wave-chaser-ft .new-csgo-stage{
+  border-color:rgba(200,238,255,.60)!important;
+  background:
+    radial-gradient(ellipse at 48% 42%,rgba(233,250,255,.24),transparent 38%),
+    radial-gradient(ellipse at 56% 64%,rgba(90,177,252,.18),transparent 66%),
+    linear-gradient(135deg,#0b2338,#172f49 64%,#081827)!important;
+}
+.active-giveaway-popup.popup-driver-gloves-wave-chaser-ft .active-giveaway-popup-visual{
+  background:
+    radial-gradient(ellipse at 45% 40%,rgba(235,250,255,.22),transparent 42%),
+    radial-gradient(ellipse at 59% 61%,rgba(87,174,253,.22),transparent 65%),
+    #0a2238!important;
+}
+.active-giveaway-popup.popup-driver-gloves-wave-chaser-ft .active-giveaway-popup-copy{
+  border-left-color:rgba(208,242,255,.96);
+  box-shadow:inset 8px 0 18px rgba(126,209,252,.085),-3px 0 14px rgba(160,227,255,.35);
+}
+@media(max-width:700px){
+  .active-giveaway-popup.popup-driver-gloves-wave-chaser-ft .active-giveaway-popup-copy{
+    border-left:0;
+    border-top-color:rgba(208,242,255,.96);
+    box-shadow:0 -4px 14px rgba(160,227,255,.32);
   }
 }
