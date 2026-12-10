@@ -524,11 +524,10 @@
 .shanghai-campaign{position:relative;width:100%;min-height:100%;flex:1;overflow:hidden;border-radius:20px;background:#100a08;border:1px solid #bda06566;container-type:inline-size;isolation:isolate}
 .shanghai-campaign{--shanghai-y:clamp(-1cqw,calc((100% - 56.28cqw)/2),0px);background:#030915}
 .shanghai-campaign-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}.shanghai-campaign-art>img{position:absolute;display:block;width:100%;height:auto;max-width:none;left:0;top:var(--shanghai-y)}
-/* The updated Shanghai PNG is 1672×941 (56.28% as tall as it is wide).
-   Reserve its full height on desktop so the bottom CTA artwork and click
-   targets are visible rather than clipped by the old 46.5cqw carousel. */
+/* Keep the carousel at its original compact desktop height.
+   The supplied 1440×670 Shanghai PNG fits this card without cropping. */
 @media(min-width:981px){
-  .christmas-campaign-track{min-height:56.28cqw}
+  .christmas-campaign-track{min-height:46.5cqw}
   .shanghai-campaign{--shanghai-y:0px}
 }
 
@@ -571,8 +570,8 @@
 /* ShanghaiMasters: full-size clickable areas precisely cover PNG-drawn CTAs. */
 .shanghai-signup-actions{position:absolute;z-index:6;inset:0;pointer-events:none}
 .shanghai-campaign .shanghai-signup-actions a{
-  position:absolute;top:calc(var(--shanghai-y) + 44.8cqw);
-  height:6.0cqw;min-height:0;box-sizing:border-box;
+  position:absolute;top:calc(var(--shanghai-y) + 37.0cqw);
+  height:5.1cqw;min-height:0;box-sizing:border-box;
   display:flex;align-items:center;justify-content:center;
   padding:0;margin:0;border:2px solid transparent;border-radius:1.5cqw;
   background:transparent;color:transparent;font-size:0;text-decoration:none;
