@@ -525,11 +525,11 @@
 .shanghai-campaign{--shanghai-y:clamp(-1cqw,calc((100% - 56.28cqw)/2),0px);background:#030915}
 .shanghai-campaign-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}.shanghai-campaign-art>img{position:absolute;display:block;width:100%;height:auto;max-width:none;left:0;top:var(--shanghai-y)}
 @media(min-width:981px){.christmas-campaign-track{min-height:46.5cqw}}
-.shanghai-campaign .shanghai-faceit{position:absolute;left:7.42%;top:calc(var(--shanghai-y) + 41.15cqw);width:31.7%;height:4.2cqw;min-height:0;box-sizing:border-box;padding:0 1.1%;gap:.7cqw;border-radius:clamp(7px,1.2cqw,16px);border:1px solid #ffcf79;background:linear-gradient(165deg,#ff9427,#ff5c08);color:#fff;font:800 clamp(10px,1.36cqw,21px)/1.15 Inter,system-ui,sans-serif;white-space:nowrap;text-align:center;z-index:2;text-decoration:none;transition:transform .2s,filter .2s,box-shadow .2s;animation:none;box-shadow:0 0 16px #ff7d2799}
-.shanghai-campaign .shanghai-faceit:after{border-radius:inherit}
-.shanghai-campaign .shanghai-faceit:hover,.shanghai-campaign .shanghai-faceit:focus-visible{transform:translateY(-2px);filter:brightness(1.15);box-shadow:0 8px 28px #ff881ccc}
-.shanghai-faceit-mark{display:inline-grid;place-items:center;width:2.8cqw;height:2.8cqw;background:#140d08;border-radius:50%;overflow:hidden;color:#ff720d;flex:none}
-.shanghai-faceit-mark svg{width:75%;height:75%}
+
+
+
+
+
 .shanghai-mobile-copy,.shanghai-mobile-art{display:none}
 .christmas-campaign-arrow{position:absolute;z-index:5;top:50%;transform:translateY(-50%);width:36px;height:36px;padding:0;box-sizing:border-box;border:1px solid #d9b57666;border-radius:50%;background:#090d0ed9;color:#fff0d2;font:600 26px/1 system-ui;cursor:pointer;display:grid;place-items:center;transition:background .2s,box-shadow .2s}
 .christmas-campaign-arrow svg{display:block;width:18px;height:18px;flex:none}.christmas-campaign-arrow:hover{background:#9e501f;box-shadow:0 0 12px #ff9d4877}
@@ -549,8 +549,8 @@
  .shanghai-mobile-copy .shanghai-partner{display:grid;justify-items:center;gap:5px;font-size:12px;color:#eac77d}
  .shanghai-mobile-copy .shanghai-partner img{width:120px;height:auto}
  .shanghai-mobile-art{display:block;position:relative;overflow:hidden;aspect-ratio:100/102.5;width:100%}.shanghai-mobile-art>img{position:absolute;display:block;width:182%;height:auto;max-width:none;left:-82%;top:0}
- .shanghai-campaign .shanghai-faceit{position:relative;order:2;left:auto;top:auto;width:calc(100% - 48px);height:auto;min-height:50px;margin:16px auto 24px;padding:12px 10px;gap:9px;white-space:normal;font-size:clamp(13px,3.5cqw,19px)}
- .shanghai-faceit-mark{width:28px;height:28px}
+
+
 }
 @media(max-width:650px){
   .christmas-campaigns{margin:52px 14px 28px}
@@ -562,124 +562,67 @@
      Keep the desktop/tablet artwork and the original image unchanged. */
   .shanghai-mobile-art>img{left:-76%}
 }
-/* ShanghaiMasters Showmatch: a second CTA and readable entry instructions. */
-.shanghai-desktop-instructions{
-  position:absolute;
-  z-index:3;
-  left:5.6%;
-  top:calc(var(--shanghai-y) + 20.6cqw);
-  width:35.8%;
-  min-height:6.7cqw;
-  margin:0;
-  padding:1cqw 1.2cqw;
-  box-sizing:border-box;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#f5f2ec;
-  font:600 clamp(12px,1.13cqw,17px)/1.38 Inter,system-ui,sans-serif;
-  text-align:center;
-  text-shadow:0 1px 2px #000;
-  background:linear-gradient(90deg,#020713 0%,rgba(2,7,19,.98) 90%,rgba(2,7,19,.65) 100%);
-  border-radius:12px;
+/* ShanghaiMasters: full-size clickable areas precisely cover PNG-drawn CTAs. */
+.shanghai-signup-actions{position:absolute;z-index:6;inset:0;pointer-events:none}
+.shanghai-campaign .shanghai-signup-actions a{
+  position:absolute;top:calc(var(--shanghai-y) + 44.8cqw);
+  height:6.0cqw;min-height:0;box-sizing:border-box;
+  display:flex;align-items:center;justify-content:center;
+  padding:0;margin:0;border:2px solid transparent;border-radius:1.5cqw;
+  background:transparent;color:transparent;font-size:0;text-decoration:none;
+  pointer-events:auto;cursor:pointer;isolation:auto;overflow:visible;
+  animation:showmatchHotspotPulse 3.2s ease-in-out infinite;
+  transition:box-shadow .2s ease,filter .2s ease;
 }
-.shanghai-signup-actions{
-  position:absolute;
-  z-index:6;
-  left:7.42%;
-  top:calc(var(--shanghai-y) + 41.15cqw);
-  width:36.7%;
-  min-height:4.2cqw;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:.55cqw;
-}
-.shanghai-campaign .shanghai-signup-actions .shanghai-faceit,
-.shanghai-campaign .shanghai-signup-actions .shanghai-form{
-  position:relative;
-  left:auto;
-  top:auto;
-  order:initial;
-  width:100%;
-  height:100%;
-  min-height:4.2cqw;
-  margin:0;
-  padding:0 .55cqw;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:.5cqw;
-  white-space:normal;
-  box-sizing:border-box;
-  font:800 clamp(10px,.95cqw,14px)/1.14 Inter,system-ui,sans-serif;
-  text-align:center;
-  text-decoration:none;
-  color:#fff;
-  border:1px solid #ffcf79;
-  border-radius:clamp(7px,1.2cqw,16px);
-  background:linear-gradient(165deg,#ff9427,#ff5c08);
-  box-shadow:0 0 16px #ff7d2799;
-  transition:transform .2s,filter .2s,box-shadow .2s;
+.shanghai-campaign .shanghai-signup-actions .shanghai-faceit{
+  left:4.2%;width:20.6%;--hotspot-rgb:255,147,27;
 }
 .shanghai-campaign .shanghai-signup-actions .shanghai-form{
-  border-color:#b8d7f9;
-  background:linear-gradient(135deg,#306bbb,#183f79);
-  box-shadow:0 0 16px #3a8dff5c;
+  left:25.8%;width:19%;--hotspot-rgb:57,149,255;animation-delay:1.6s;
 }
-.shanghai-campaign .shanghai-signup-actions a:hover{
-  transform:translateY(-2px);
-  filter:brightness(1.12);
+.shanghai-campaign .shanghai-signup-actions a::after{display:none!important}
+.shanghai-campaign .shanghai-signup-actions a>*{opacity:0;pointer-events:none}
+.shanghai-campaign .shanghai-signup-actions a:hover,
+.shanghai-campaign .shanghai-signup-actions a:focus-visible{
+  animation-play-state:paused;
+  border-color:rgba(var(--hotspot-rgb),.8);
+  box-shadow:0 0 20px 3px rgba(var(--hotspot-rgb),.7),inset 0 0 10px rgba(var(--hotspot-rgb),.25);
+  outline:none;
 }
-.shanghai-signup-actions .shanghai-faceit-mark,
-.shanghai-form-mark{
-  flex:none;
-  width:2.1cqw;
-  height:2.1cqw;
-  display:grid;
-  place-items:center;
-  border-radius:50%;
-  background:#111b28;
-  color:#d9eeff;
-  font-size:1.3cqw;
+@keyframes showmatchHotspotPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(var(--hotspot-rgb),0),0 0 0 0 rgba(var(--hotspot-rgb),0)}
+  50%{box-shadow:0 0 0 2px rgba(var(--hotspot-rgb),.55),0 0 18px 4px rgba(var(--hotspot-rgb),.35)}
 }
 .shanghai-mobile-instructions{display:none}
 @media(max-width:980px){
-  .shanghai-desktop-instructions{display:none}
   .shanghai-mobile-instructions{
-    display:block;
-    max-width:580px;
-    color:#fff0de!important;
-    font-size:clamp(13px,3cqw,17px);
-    font-weight:500!important;
-    line-height:1.5;
+    display:block;max-width:580px;color:#fff0de!important;
+    font-size:clamp(13px,3cqw,17px);font-weight:500!important;line-height:1.5;
   }
   .shanghai-signup-actions{
-    position:relative;
-    left:auto;
-    top:auto;
-    order:2;
-    width:calc(100% - 48px);
-    min-height:0;
-    margin:16px auto 24px;
-    display:grid;
-    grid-template-columns:1fr;
-    gap:12px;
+    position:relative;inset:auto;order:2;
+    width:calc(100% - 48px);margin:16px auto 24px;
+    display:grid;grid-template-columns:1fr;gap:12px;pointer-events:auto;
   }
   .shanghai-campaign .shanghai-signup-actions .shanghai-faceit,
   .shanghai-campaign .shanghai-signup-actions .shanghai-form{
-    height:auto;
-    min-height:50px;
-    padding:12px 10px;
-    gap:9px;
-    font-size:clamp(13px,3.5cqw,19px);
-    border-radius:10px;
+    position:relative;top:auto;left:auto;width:100%;height:auto;min-height:52px;
+    margin:0;padding:12px;gap:10px;border:1px solid #ffcf79;border-radius:10px;
+    color:#fff;font:800 clamp(13px,3.5cqw,19px)/1.25 Inter,system-ui,sans-serif;
+    text-align:center;--hotspot-rgb:255,147,27;
   }
-  .shanghai-signup-actions .shanghai-faceit-mark,
-  .shanghai-form-mark{
-    width:28px;
-    height:28px;
-    font-size:20px;
+  .shanghai-campaign .shanghai-signup-actions .shanghai-faceit{background:linear-gradient(145deg,#ff9e35,#f36b17)}
+  .shanghai-campaign .shanghai-signup-actions .shanghai-form{
+    --hotspot-rgb:57,149,255;border-color:#a8d7ff;
+    background:linear-gradient(145deg,#397cce,#15417a);
+  }
+  .shanghai-campaign .shanghai-signup-actions a>*{opacity:1}
+  .shanghai-faceit-mark,.shanghai-form-mark{
+    flex:none;display:grid;place-items:center;width:28px;height:28px;
+    border-radius:50%;background:rgba(10,20,32,.55);font-size:20px;
   }
 }
-
+@media(prefers-reduced-motion:reduce){
+  .shanghai-campaign .shanghai-signup-actions a{animation:none}
+}
 @media(prefers-reduced-motion:reduce){.christmas-campaign-track,.christmas-campaign-arrow,.shanghai-campaign .shanghai-faceit{transition:none}.shanghai-campaign .shanghai-faceit:after{animation:none}}
