@@ -524,7 +524,13 @@
 .shanghai-campaign{position:relative;width:100%;min-height:100%;flex:1;overflow:hidden;border-radius:20px;background:#100a08;border:1px solid #bda06566;container-type:inline-size;isolation:isolate}
 .shanghai-campaign{--shanghai-y:clamp(-1cqw,calc((100% - 56.28cqw)/2),0px);background:#030915}
 .shanghai-campaign-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}.shanghai-campaign-art>img{position:absolute;display:block;width:100%;height:auto;max-width:none;left:0;top:var(--shanghai-y)}
-@media(min-width:981px){.christmas-campaign-track{min-height:46.5cqw}}
+/* The updated Shanghai PNG is 1672×941 (56.28% as tall as it is wide).
+   Reserve its full height on desktop so the bottom CTA artwork and click
+   targets are visible rather than clipped by the old 46.5cqw carousel. */
+@media(min-width:981px){
+  .christmas-campaign-track{min-height:56.28cqw}
+  .shanghai-campaign{--shanghai-y:0px}
+}
 
 
 
