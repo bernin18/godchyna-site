@@ -137,6 +137,7 @@ function ChristmasGiveawayCard() {
 
 
 const SHOWMATCH_FACEIT = "https://www.faceit.com/pt/inv/KSXvb6a";
+const SHOWMATCH_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdiE9n1i8eOfGXedinICTE4kRP0fRZ0naC6Vh200bU0SE2wdQ/viewform?pli=1";
 
 function ShanghaiChristmasCard() {
   const { pick } = useLanguage();
@@ -147,6 +148,7 @@ function ShanghaiChristmasCard() {
       <div className="shanghai-mobile-copy">
         <h2>ShanghaiMasters<br/>Christmas Invitational</h2>
         <p>{pick("5v5 • PRÉMIOS • COMPETIÇÃO • COMUNIDADE", "5v5 • PRIZES • COMPETITION • COMMUNITY")}</p>
+        <p className="shanghai-mobile-instructions">{pick("Junta-te ao nosso evento especial de Natal, compete com a comunidade e habilita-te a ganhar prémios incríveis! Para participares no Showmatch, basta aderires à nossa comunidade na FACEIT e preencheres o formulário de participação.", "Join our special Christmas event, compete with the community and get a chance to win amazing prizes! To take part in the Showmatch, simply join our FACEIT community and fill in the registration form.")}</p>
         <time dateTime="2026-12-29T20:00">{pick("29 DEZEMBRO 2026", "29 DECEMBER 2026")} · 20H00</time>
         <div className="shanghai-partner">
           <span>{pick("Parceiro oficial", "Official partner")}</span>
@@ -155,10 +157,19 @@ function ShanghaiChristmasCard() {
       </div>
       <div className="shanghai-mobile-art" role="img"
         aria-label={pick("5 Survival Knife ★ Damascus Steel (MW) para a equipa vencedora; Moto Gloves ★ POW! (FT) para o MVP do jogo.", "5 Survival Knife ★ Damascus Steel (MW) for the winning team; Moto Gloves ★ POW! (FT) for the match MVP.")}><img src={asset("banner_de_natal_shanghaimasters_cs2.png")} alt="" draggable={false}/></div>
-      <a className="xmas-participate shanghai-faceit" href={SHOWMATCH_FACEIT} target="_blank" rel="noopener noreferrer">
-        <span className="shanghai-faceit-mark" aria-hidden="true"><img src={asset("faceit.png")} alt="" style={{display:"block",width:"100%",height:"100%",objectFit:"contain"}} draggable={false}/></span>
-        {pick("Adere já à nossa comunidade na Faceit!", "Join our Faceit community now!")}
-      </a>
+      <p className="shanghai-desktop-instructions">
+        {pick("Junta-te ao nosso evento especial de Natal, compete com a comunidade e habilita-te a ganhar prémios incríveis! Para participares no Showmatch, adere à nossa comunidade FACEIT e preenche o formulário de participação.", "Join our special Christmas event, compete with the community and get a chance to win amazing prizes! To participate in the Showmatch, join our FACEIT community and complete the registration form.")}
+      </p>
+      <div className="shanghai-signup-actions">
+        <a className="xmas-participate shanghai-faceit" href={SHOWMATCH_FACEIT} target="_blank" rel="noopener noreferrer">
+          <span className="shanghai-faceit-mark" aria-hidden="true"><img src={asset("faceit.png")} alt="" style={{display:"block",width:"100%",height:"100%",objectFit:"contain"}} draggable={false}/></span>
+          {pick("Adere já à nossa comunidade!", "Join our community!")}
+        </a>
+        <a className="xmas-participate shanghai-form" href={SHOWMATCH_FORM} target="_blank" rel="noopener noreferrer">
+          <span className="shanghai-form-mark" aria-hidden="true">✎</span>
+          {pick("Formulário de participação", "Registration form")}
+        </a>
+      </div>
     </section>
   );
 }
