@@ -601,6 +601,27 @@
   0%,100%{box-shadow:0 0 0 0 rgba(var(--hotspot-rgb),0),0 0 0 0 rgba(var(--hotspot-rgb),0)}
   50%{box-shadow:0 0 0 1px rgba(var(--hotspot-rgb),.35),0 0 10px 2px rgba(var(--hotspot-rgb),.22)}
 }
+/* The blue button already has a luminous rounded outline painted into the
+   PNG. A second sharp CSS ring creates the visibly offset double border.
+   Keep its entire clickable area, but use only a diffuse blue ambient glow. */
+@media(min-width:981px){
+  .shanghai-campaign .shanghai-signup-actions .shanghai-form{
+    border-color:transparent;
+    animation:showmatchBlueAmbient 3.6s ease-in-out infinite;
+    box-shadow:none;
+  }
+  .shanghai-campaign .shanghai-signup-actions .shanghai-form:hover,
+  .shanghai-campaign .shanghai-signup-actions .shanghai-form:focus-visible{
+    border-color:transparent;
+    animation-play-state:paused;
+    box-shadow:0 0 22px 5px rgba(57,149,255,.24);
+    outline:none;
+  }
+}
+@keyframes showmatchBlueAmbient{
+  0%,100%{box-shadow:0 0 12px 2px rgba(57,149,255,.04)}
+  50%{box-shadow:0 0 21px 5px rgba(57,149,255,.16)}
+}
 .shanghai-mobile-instructions{display:none}
 @media(max-width:980px){
   .shanghai-mobile-instructions{
