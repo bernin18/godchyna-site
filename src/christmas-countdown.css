@@ -634,11 +634,19 @@
   border-radius:50%;
   background:rgba(24,22,27,.24);
 }
+/* FACEIT logo: circular badge and circular image crop on desktop/mobile. */
+.shanghai-signup-actions .shanghai-faceit-mark{
+  border-radius:50%;
+  overflow:hidden;
+  background:#1b1515;
+  aspect-ratio:1;
+}
 .shanghai-signup-actions .shanghai-faceit-mark img{
   display:block;
   width:80%;
   height:80%;
   object-fit:contain;
+  border-radius:50%;
 }
 .shanghai-signup-actions .shanghai-form-mark{
   border-radius:7px;
