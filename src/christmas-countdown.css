@@ -567,111 +567,125 @@
      Keep the desktop/tablet artwork and the original image unchanged. */
   .shanghai-mobile-art>img{left:-76%}
 }
-/* ShanghaiMasters: full-size clickable areas precisely cover PNG-drawn CTAs. */
-.shanghai-signup-actions{position:absolute;z-index:6;inset:0;pointer-events:none}
-.shanghai-campaign .shanghai-signup-actions a{
-  position:absolute;top:calc(var(--shanghai-y) + 37.55cqw);
-  height:5.18cqw;min-height:0;box-sizing:border-box;
-  display:flex;align-items:center;justify-content:center;
-  padding:0;margin:0;border:2px solid transparent;border-radius:1.35cqw;
-  background:transparent;color:transparent;font-size:0;text-decoration:none;
-  pointer-events:auto;cursor:pointer;isolation:auto;overflow:visible;
-  animation:showmatchHotspotPulse 3.2s ease-in-out infinite;
-  transition:box-shadow .2s ease,filter .2s ease;
+/* ShanghaiMasters: real CTA buttons over the blank footer of the 1440×670
+   banner. Unlike the old hotspots, the PNG has no painted buttons. */
+.shanghai-signup-actions{
+  position:absolute;
+  z-index:6;
+  left:4%;
+  top:38.1cqw;
+  width:41.4%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:.9cqw;
 }
-.shanghai-campaign .shanghai-signup-actions .shanghai-faceit{
-  left:4.38%;width:19.72%;--hotspot-rgb:255,147,27;
+.shanghai-campaign .shanghai-signup-actions .shanghai-action{
+  --shanghai-glow:255,132,35;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.65cqw;
+  width:100%;
+  min-width:0;
+  height:5.1cqw;
+  min-height:0;
+  padding:.35cqw .7cqw;
+  box-sizing:border-box;
+  isolation:isolate;
+  overflow:hidden;
+  border:1.5px solid #ffd16e;
+  border-radius:clamp(8px,1.15cqw,17px);
+  background:linear-gradient(145deg,#ffad39 0%,#ff7e17 45%,#e95403 100%);
+  color:#fff;
+  font:800 clamp(10px,1.12cqw,16px)/1.18 Inter,system-ui,sans-serif;
+  text-align:center;
+  text-decoration:none;
+  text-shadow:0 1px 2px rgba(42,15,0,.7);
+  cursor:pointer;
+  box-shadow:inset 0 1px 2px #ffe0a0a8,0 0 11px rgba(var(--shanghai-glow),.33);
+  animation:shanghaiButtonGlow 3s ease-in-out infinite;
+  transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
 }
 .shanghai-campaign .shanghai-signup-actions .shanghai-form{
-  left:25.48%;width:19.92%;--hotspot-rgb:57,149,255;animation-delay:1.6s;
+  --shanghai-glow:55,149,255;
+  animation-delay:1.5s;
+  border-color:#a4e1ff;
+  background:linear-gradient(145deg,#268dd9 0%,#1460b7 51%,#0e347b 100%);
+  box-shadow:inset 0 1px 2px #b7ebffaa,0 0 11px rgba(var(--shanghai-glow),.33);
 }
-.shanghai-campaign .shanghai-signup-actions a::after{display:none!important}
-.shanghai-campaign .shanghai-signup-actions a>*{opacity:0;pointer-events:none}
-.shanghai-campaign .shanghai-signup-actions a:hover,
-.shanghai-campaign .shanghai-signup-actions a:focus-visible{
-  animation-play-state:paused;
-  border-color:rgba(var(--hotspot-rgb),.78);
-  box-shadow:
-    0 0 8px 2px rgba(var(--hotspot-rgb),.55),
-    0 0 16px 3px rgba(var(--hotspot-rgb),.22),
-    inset 0 0 6px rgba(var(--hotspot-rgb),.15);
-  outline:none;
+.shanghai-campaign .shanghai-signup-actions .shanghai-action::after{display:none!important}
+.shanghai-campaign .shanghai-signup-actions .shanghai-action:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.1);
+  box-shadow:inset 0 1px 2px #ffffff77,0 0 19px 3px rgba(var(--shanghai-glow),.55);
 }
-@keyframes showmatchHotspotPulse{
-  0%,100%{box-shadow:0 0 0 0 rgba(var(--hotspot-rgb),0),0 0 0 0 rgba(var(--hotspot-rgb),0)}
-  50%{box-shadow:0 0 0 1px rgba(var(--hotspot-rgb),.35),0 0 10px 2px rgba(var(--hotspot-rgb),.22)}
+.shanghai-campaign .shanghai-signup-actions .shanghai-action:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:3px;
 }
-/* The blue button already has a luminous rounded outline painted into the
-   PNG. A second sharp CSS ring creates the visibly offset double border.
-   Keep its entire clickable area, but use only a diffuse blue ambient glow. */
-@media(min-width:981px){
-  .shanghai-campaign .shanghai-signup-actions .shanghai-form{
-    border-color:transparent;
-    animation:showmatchBlueAmbient 3.6s ease-in-out infinite;
-    box-shadow:none;
-  }
-  .shanghai-campaign .shanghai-signup-actions .shanghai-form:hover,
-  .shanghai-campaign .shanghai-signup-actions .shanghai-form:focus-visible{
-    border-color:transparent;
-    animation-play-state:paused;
-    box-shadow:0 0 22px 5px rgba(57,149,255,.24);
-    outline:none;
-  }
+.shanghai-signup-actions .shanghai-faceit-mark,
+.shanghai-signup-actions .shanghai-form-mark{
+  flex:0 0 auto;
+  display:grid;
+  place-items:center;
+  width:2.55cqw;
+  height:2.55cqw;
+  border-radius:50%;
+  background:rgba(24,22,27,.24);
 }
-@keyframes showmatchBlueAmbient{
-  0%,100%{box-shadow:0 0 12px 2px rgba(57,149,255,.04)}
-  50%{box-shadow:0 0 21px 5px rgba(57,149,255,.16)}
+.shanghai-signup-actions .shanghai-faceit-mark img{
+  display:block;
+  width:80%;
+  height:80%;
+  object-fit:contain;
 }
-/* The orange FACEIT CTA is also fully outlined in the PNG.
-   Avoid a second offset CSS border: pulse only a diffuse ambient halo. */
-@media(min-width:981px){
-  .shanghai-campaign .shanghai-signup-actions .shanghai-faceit{
-    border-color:transparent;
-    animation:showmatchOrangeAmbient 3.6s ease-in-out infinite;
-    box-shadow:none;
-  }
-  .shanghai-campaign .shanghai-signup-actions .shanghai-faceit:hover,
-  .shanghai-campaign .shanghai-signup-actions .shanghai-faceit:focus-visible{
-    border-color:transparent;
-    animation-play-state:paused;
-    box-shadow:0 0 22px 5px rgba(255,147,27,.24);
-    outline:none;
-  }
-}
-@keyframes showmatchOrangeAmbient{
-  0%,100%{box-shadow:0 0 12px 2px rgba(255,147,27,.04)}
-  50%{box-shadow:0 0 21px 5px rgba(255,147,27,.16)}
+.shanghai-signup-actions .shanghai-form-mark{
+  border-radius:7px;
+  color:white;
+  font-size:1.7cqw;
+  background:rgba(8,31,72,.24);
 }
 .shanghai-mobile-instructions{display:none}
+@keyframes shanghaiButtonGlow{
+  0%,100%{box-shadow:inset 0 1px 2px #ffffff44,0 0 9px 1px rgba(var(--shanghai-glow),.24)}
+  50%{box-shadow:inset 0 1px 2px #ffffff70,0 0 17px 3px rgba(var(--shanghai-glow),.55)}
+}
 @media(max-width:980px){
   .shanghai-mobile-instructions{
-    display:block;max-width:580px;color:#fff0de!important;
-    font-size:clamp(13px,3cqw,17px);font-weight:500!important;line-height:1.5;
+    display:block;
+    max-width:580px;
+    color:#fff0de!important;
+    font-size:clamp(13px,3cqw,17px);
+    font-weight:500!important;
+    line-height:1.5;
   }
   .shanghai-signup-actions{
-    position:relative;inset:auto;order:2;
-    width:calc(100% - 48px);margin:16px auto 24px;
-    display:grid;grid-template-columns:1fr;gap:12px;pointer-events:auto;
+    position:relative;
+    left:auto;
+    top:auto;
+    order:2;
+    width:calc(100% - 48px);
+    margin:16px auto 24px;
+    grid-template-columns:1fr;
+    gap:12px;
   }
-  .shanghai-campaign .shanghai-signup-actions .shanghai-faceit,
-  .shanghai-campaign .shanghai-signup-actions .shanghai-form{
-    position:relative;top:auto;left:auto;width:100%;height:auto;min-height:52px;
-    margin:0;padding:12px;gap:10px;border:1px solid #ffcf79;border-radius:10px;
-    color:#fff;font:800 clamp(13px,3.5cqw,19px)/1.25 Inter,system-ui,sans-serif;
-    text-align:center;--hotspot-rgb:255,147,27;
+  .shanghai-campaign .shanghai-signup-actions .shanghai-action{
+    height:auto;
+    min-height:52px;
+    padding:12px 14px;
+    gap:10px;
+    border-radius:12px;
+    font-size:clamp(13px,3.5cqw,19px);
   }
-  .shanghai-campaign .shanghai-signup-actions .shanghai-faceit{background:linear-gradient(145deg,#ff9e35,#f36b17)}
-  .shanghai-campaign .shanghai-signup-actions .shanghai-form{
-    --hotspot-rgb:57,149,255;border-color:#a8d7ff;
-    background:linear-gradient(145deg,#397cce,#15417a);
+  .shanghai-signup-actions .shanghai-faceit-mark,
+  .shanghai-signup-actions .shanghai-form-mark{
+    width:28px;
+    height:28px;
   }
-  .shanghai-campaign .shanghai-signup-actions a>*{opacity:1}
-  .shanghai-faceit-mark,.shanghai-form-mark{
-    flex:none;display:grid;place-items:center;width:28px;height:28px;
-    border-radius:50%;background:rgba(10,20,32,.55);font-size:20px;
-  }
+  .shanghai-signup-actions .shanghai-form-mark{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){
-  .shanghai-campaign .shanghai-signup-actions a{animation:none}
+  .shanghai-campaign .shanghai-signup-actions .shanghai-action{animation:none;transition:none}
 }
 @media(prefers-reduced-motion:reduce){.christmas-campaign-track,.christmas-campaign-arrow,.shanghai-campaign .shanghai-faceit{transition:none}.shanghai-campaign .shanghai-faceit:after{animation:none}}
