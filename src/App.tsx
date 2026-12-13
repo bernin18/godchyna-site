@@ -132,7 +132,7 @@ const giveaways:Giveaway[] = [
     enabled:true,
     title:"Desert Eagle | Mulberry",
     condition:"Minimal Wear / MW",
-    price:"$6.81",
+    price:"$7",
     minDeposit:"$2",
     image:"deagle mulberry.png",
     imageAlt:"Desert Eagle Mulberry Minimal Wear",
