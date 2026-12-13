@@ -132,7 +132,7 @@ const giveaways:Giveaway[] = [
     enabled:true,
     title:"Desert Eagle | Mulberry",
     condition:"Minimal Wear / MW",
-    price:"$7",
+    price:"$6.81",
     minDeposit:"$2",
     image:"deagle mulberry.png",
     imageAlt:"Desert Eagle Mulberry Minimal Wear",
@@ -145,6 +145,9 @@ const giveaways:Giveaway[] = [
     url:"https://csgo-skins.com/?ref=GODCHYNA",
     requiresProof:true,
     startDate:"09/12/26",
+    drawDate:"13/12/2026",
+    deliveredDate:"13/12/2026",
+    winnerName:"Bimlada SKINS",
     partnerNotePt:"A data do sorteio é determinada pelo parceiro. O giveaway será enviado automaticamente pelo CSGO-SKINS ao vencedor, de forma a permitir a verificação da legitimidade do sorteio.",
     partnerNoteEn:"The draw date is determined by the partner. The giveaway will be sent automatically by CSGO-SKINS to the winner, allowing the legitimacy of the draw to be verified.",
   },
@@ -1544,6 +1547,7 @@ function DeliveredGiveaways({now}:{now:number}){
           const isEmeraldDelivered=giveaway.id==="hydra-gloves-emerald";
           const isComboDelivered=giveaway.id==="bayonet-lore-gloves-omega";
           const isLotusDelivered=giveaway.id==="m4a1s-black-lotus";
+          const isMulberryDelivered=giveaway.id==="deagle-mulberry-mw";
           const deliveredWinner=isComboDelivered ? "Bush" : isEmeraldDelivered ? "Roman" : giveaway.winnerName;
           const deliveredImage=isEmeraldDelivered
             ? "gloves hydra emerald.png"
@@ -1555,7 +1559,7 @@ function DeliveredGiveaways({now}:{now:number}){
           return (
             <article className="delivered-giveaway-card" key={"auto-delivered-"+giveaway.id}>
               <div className="delivered-clip-wrap">
-                {isEmeraldDelivered || isLotusDelivered ? (
+                {isEmeraldDelivered || isLotusDelivered || isMulberryDelivered ? (
                   <div className={`delivered-history-preview${isLotusDelivered ? " delivered-history-lotus" : ""}`} aria-label={pick("Resumo do giveaway entregue","Delivered giveaway summary")}>
                     <div className="delivered-history-smoke" aria-hidden="true" />
                     <div className="delivered-history-art" aria-hidden="true">
