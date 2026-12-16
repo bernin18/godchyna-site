@@ -3659,21 +3659,38 @@ footer{max-width:1500px;margin:auto;padding:32px 50px 28px}
 }
 
 
-/* Delivered giveaways horizontal grid */
-.delivered-giveaways-grid{
-  display:grid;
-  /* Always keep the four delivered giveaways on one row on desktop. */
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px;
+/* Delivered giveaways: a single seamless, continuously moving row.
+   Each duplicated group has matching trailing padding so -50% is exact. */
+.delivered-giveaways-viewport{
+  position:relative;
+  width:100%;
+  min-width:0;
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 2%,#000 98%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 2%,#000 98%,transparent 100%);
+}
+.delivered-giveaways-track{
+  display:flex;
   align-items:stretch;
-  justify-content:start;
+  width:max-content;
+  animation:deliveredTrainScroll 40s linear infinite;
+  will-change:transform;
+}
+.delivered-giveaways-grid{
+  display:flex;
+  flex:0 0 auto;
+  width:max-content;
+  align-items:stretch;
+  gap:16px;
+  padding-right:16px;
 }
 .delivered-giveaways-grid .delivered-giveaway-card{
-  width:100%;
+  flex:0 0 clamp(270px,22.5vw,336px);
+  width:clamp(270px,22.5vw,336px);
   min-width:0;
   max-width:none;
   min-height:522px;
-  height:100%;
+  height:auto;
   box-sizing:border-box;
   margin:0!important;
   padding:14px;
@@ -3700,22 +3717,37 @@ footer{max-width:1500px;margin:auto;padding:32px 50px 28px}
   min-height:85px;
   margin-top:20px;
 }
-@media(max-width:1199px){
-  .delivered-giveaways-grid{
-    grid-template-columns:repeat(3,minmax(0,1fr));
+@keyframes deliveredTrainScroll{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
+/* Keep videos and other controls usable while the pointer is over a card. */
+@media(hover:hover){
+  .delivered-giveaways-viewport:hover .delivered-giveaways-track{
+    animation-play-state:paused;
   }
 }
-@media(max-width:900px){
-  .delivered-giveaways-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
+.delivered-giveaways-viewport:focus-within .delivered-giveaways-track{
+  animation-play-state:paused;
 }
 @media(max-width:620px){
-  .delivered-giveaways-grid{
-    grid-template-columns:minmax(0,1fr);
+  .delivered-giveaways-grid .delivered-giveaway-card{
+    flex-basis:280px;
+    width:280px;
   }
 }
-
+@media(prefers-reduced-motion:reduce){
+  .delivered-giveaways-viewport{
+    overflow-x:auto;
+    -webkit-mask-image:none;
+    mask-image:none;
+  }
+  .delivered-giveaways-track{
+    animation:none;
+    will-change:auto;
+  }
+  .delivered-giveaways-grid[aria-hidden="true"]{display:none}
+}
 
 /* Delivered monthly history preview */
 .delivered-history-preview{
