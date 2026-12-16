@@ -1504,13 +1504,9 @@ function DeliveredGiveaways({now}:{now:number}){
     .filter(giveaway=>giveaway.enabled!==false && isGiveawayDrawReached(giveaway,now))
     .sort((a,b)=>(getGiveawayDrawTimestamp(a) ?? 0)-(getGiveawayDrawTimestamp(b) ?? 0));
 
-  return (
-    <section className="delivered-giveaways" aria-labelledby="delivered-giveaways-title">
-      <header className="delivered-giveaways-heading">
-        <h2 id="delivered-giveaways-title">{pick("ENTREGUES","DELIVERED")}</h2>
-      </header>
-
-      <div className="delivered-giveaways-grid">
+  // One set of delivered skins, reused twice for a gapless infinite marquee.
+  const deliveredCards = (
+    <>
         <article className="delivered-giveaway-card">
           <div className="delivered-clip-wrap">
             <div className="delivered-clip-frame">
@@ -1613,6 +1609,19 @@ function DeliveredGiveaways({now}:{now:number}){
             </article>
           );
         })}
+    </>
+  );
+
+  return (
+    <section className="delivered-giveaways" aria-labelledby="delivered-giveaways-title">
+      <header className="delivered-giveaways-heading">
+        <h2 id="delivered-giveaways-title">{pick("ENTREGUES","DELIVERED")}</h2>
+      </header>
+      <div className="delivered-giveaways-viewport">
+        <div className="delivered-giveaways-track" style={{animationDuration:`${Math.max(32,(autoDelivered.length+1)*8)}s`}}>
+          <div className="delivered-giveaways-grid">{deliveredCards}</div>
+          <div className="delivered-giveaways-grid" aria-hidden="true" inert>{deliveredCards}</div>
+        </div>
       </div>
     </section>
   );
