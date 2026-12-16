@@ -136,7 +136,7 @@ function ChristmasGiveawayCard() {
 }
 
 
-const SHOWMATCH_FACEIT = "https://www.faceit.com/pt/inv/KSXvb6a";
+const SHOWMATCH_FACEIT = "https://www.faceit.com/pt/inv/bTYaKrg";
 const SHOWMATCH_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdiE9n1i8eOfGXedinICTE4kRP0fRZ0naC6Vh200bU0SE2wdQ/viewform?pli=1";
 
 function ShanghaiChristmasCard() {
