@@ -128,6 +128,27 @@ type Giveaway = {
 
 const giveaways:Giveaway[] = [
   {
+    id:"karambit-lore-ft",
+    enabled:true,
+    title:"★ Karambit | Lore",
+    condition:"Field-Tested / FT",
+    price:"$638",
+    minDeposit:"€10",
+    image:"karambit lore.png",
+    imageAlt:"★ Karambit | Lore Field-Tested",
+    galleryImages:[
+      {src:"karambit lore.png",alt:"★ Karambit | Lore Field-Tested"},
+    ],
+    provider:"csgoskins",
+    providerName:"CSGO-SKINS",
+    providerLogo:"csgoskins-logo.png?v=3",
+    url:"https://csgo-skins.com/?ref=GODCHYNA",
+    requiresProof:true,
+    startDate:"21/12/2026",
+    partnerNotePt:"A data do sorteio é determinada pelo parceiro. O giveaway será enviado automaticamente pelo CSGO-SKINS ao vencedor, de forma a permitir a verificação da legitimidade do sorteio.",
+    partnerNoteEn:"The draw date is determined by the partner. The giveaway will be sent automatically by CSGO-SKINS to the winner, allowing the legitimacy of the draw to be verified.",
+  },
+  {
     id:"deagle-mulberry-mw",
     enabled:true,
     title:"Desert Eagle | Mulberry",
@@ -760,7 +781,7 @@ function GiveawayCard({giveaway}:{giveaway:Giveaway}) {
   const isLotus=giveaway.id==="m4a1s-black-lotus";
   const isEmerald=giveaway.id==="hydra-gloves-emerald";
   const isKukriSlaughter=giveaway.id==="kukri-slaughter-ft";
-  const isNewCsgoDrop=["deagle-mulberry-mw","driver-gloves-wave-chaser-ft","m9-bayonet-doppler-phase-3-fn"].includes(giveaway.id);
+  const isNewCsgoDrop=["deagle-mulberry-mw","driver-gloves-wave-chaser-ft","m9-bayonet-doppler-phase-3-fn","karambit-lore-ft"].includes(giveaway.id);
   const galleryImages:NonNullable<Giveaway["galleryImages"]>=giveaway.galleryImages?.length
     ? giveaway.galleryImages
     : [{src:giveaway.image,alt:giveaway.imageAlt}];
