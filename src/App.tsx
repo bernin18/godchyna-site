@@ -128,6 +128,27 @@ type Giveaway = {
 
 const giveaways:Giveaway[] = [
   {
+    id:"awp-neo-noir-2026",
+    enabled:true,
+    title:"AWP | Neo-Noir",
+    condition:"",
+    price:"$60",
+    minDeposit:"€2",
+    image:"awp neo noir.png",
+    imageAlt:"AWP | Neo-Noir",
+    galleryImages:[
+      {src:"awp neo noir.png",alt:"AWP | Neo-Noir"},
+    ],
+    provider:"csgoskins",
+    providerName:"CSGO-SKINS",
+    providerLogo:"csgoskins-logo.png?v=3",
+    url:"https://csgo-skins.com/?ref=GODCHYNA",
+    requiresProof:true,
+    startDate:"21/12/2026",
+    partnerNotePt:"A data do sorteio é determinada pelo parceiro. O giveaway será enviado automaticamente pelo CSGO-SKINS ao vencedor, de forma a permitir a verificação da legitimidade do sorteio.",
+    partnerNoteEn:"The draw date is determined by the partner. The giveaway will be sent automatically by CSGO-SKINS to the winner, allowing the legitimacy of the draw to be verified.",
+  },
+  {
     id:"karambit-lore-ft",
     enabled:true,
     title:"Karambit ★ Lore",
@@ -781,7 +802,7 @@ function GiveawayCard({giveaway}:{giveaway:Giveaway}) {
   const isLotus=giveaway.id==="m4a1s-black-lotus";
   const isEmerald=giveaway.id==="hydra-gloves-emerald";
   const isKukriSlaughter=giveaway.id==="kukri-slaughter-ft";
-  const isNewCsgoDrop=["deagle-mulberry-mw","driver-gloves-wave-chaser-ft","m9-bayonet-doppler-phase-3-fn","karambit-lore-ft"].includes(giveaway.id);
+  const isNewCsgoDrop=["deagle-mulberry-mw","driver-gloves-wave-chaser-ft","m9-bayonet-doppler-phase-3-fn","karambit-lore-ft","awp-neo-noir-2026"].includes(giveaway.id);
   const galleryImages:NonNullable<Giveaway["galleryImages"]>=giveaway.galleryImages?.length
     ? giveaway.galleryImages
     : [{src:giveaway.image,alt:giveaway.imageAlt}];
