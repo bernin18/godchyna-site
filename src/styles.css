@@ -4584,3 +4584,64 @@ body:has(.topbar-christmas) .site-ornament{
     box-shadow:0 -4px 14px rgba(160,227,255,.32);
   }
 }
+
+/* Karambit Lore FT: golden engraved-knife theme for card and popup. */
+.giveaway-card.giveaway-karambit-lore-ft{
+  --new-drop-accent:222,180,56;
+  --new-drop-dark:#110f08;
+  --new-drop-light:#30280f;
+  border-color:rgba(var(--new-drop-accent),.55);
+  background:
+    radial-gradient(ellipse at 18% 38%,rgba(var(--new-drop-accent),.19),transparent 46%),
+    radial-gradient(ellipse at 85% 70%,rgba(120,128,47,.12),transparent 52%),
+    linear-gradient(115deg,var(--new-drop-dark),var(--new-drop-light) 62%,#080c0b);
+  box-shadow:inset 0 0 30px rgba(var(--new-drop-accent),.05),0 0 22px rgba(var(--new-drop-accent),.10);
+}
+.giveaway-karambit-lore-ft .new-csgo-stage{
+  border-color:rgba(222,180,56,.58);
+  background:
+    radial-gradient(ellipse at 50% 47%,rgba(234,185,57,.27),transparent 58%),
+    linear-gradient(135deg,#1d1b0b,#080f10);
+}
+.giveaway-karambit-lore-ft .new-csgo-stage .new-csgo-single.stage-image-floating{
+  width:92%;
+  height:90%;
+  filter:drop-shadow(0 20px 18px rgba(0,0,0,.72)) drop-shadow(0 0 19px rgba(220,178,64,.29));
+}
+.active-giveaway-popup.popup-karambit-lore-ft{
+  --new-popup-accent:222,180,56;
+  --new-popup-dark:#141207;
+  border-color:rgba(var(--new-popup-accent),.55)!important;
+  box-shadow:0 30px 95px rgba(0,0,0,.62),0 0 36px rgba(var(--new-popup-accent),.16)!important;
+}
+.active-giveaway-popup.popup-karambit-lore-ft::before{
+  background:conic-gradient(
+    from 0deg,transparent 0deg 210deg,
+    rgba(var(--new-popup-accent),.18) 226deg,
+    rgba(var(--new-popup-accent),.82) 246deg,
+    #fff1b9 266deg,
+    rgba(var(--new-popup-accent),1) 288deg,
+    rgba(var(--new-popup-accent),.98) 312deg,
+    rgba(var(--new-popup-accent),.42) 338deg,
+    transparent 360deg
+  )!important;
+  filter:drop-shadow(0 0 12px rgba(var(--new-popup-accent),.75)) drop-shadow(0 0 28px rgba(var(--new-popup-accent),.48))!important;
+}
+.active-giveaway-popup.popup-karambit-lore-ft .active-giveaway-popup-visual{
+  background:radial-gradient(ellipse at 50% 48%,rgba(var(--new-popup-accent),.28),transparent 58%),var(--new-popup-dark)!important;
+}
+.active-giveaway-popup.popup-karambit-lore-ft .active-giveaway-popup-copy{
+  border-left:5px solid rgba(var(--new-popup-accent),.97);
+  box-shadow:inset 8px 0 18px rgba(var(--new-popup-accent),.08),-3px 0 14px rgba(var(--new-popup-accent),.30);
+}
+.active-giveaway-popup.popup-karambit-lore-ft .active-giveaway-popup-prize{
+  object-fit:contain;
+  filter:drop-shadow(0 20px 18px rgba(0,0,0,.65)) drop-shadow(0 0 15px rgba(var(--new-popup-accent),.25));
+}
+@media(max-width:700px){
+  .active-giveaway-popup.popup-karambit-lore-ft .active-giveaway-popup-copy{
+    border-left:0;
+    border-top:4px solid rgba(var(--new-popup-accent),.97);
+    box-shadow:0 -4px 14px rgba(var(--new-popup-accent),.28);
+  }
+}
