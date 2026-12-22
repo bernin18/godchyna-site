@@ -130,14 +130,14 @@ const giveaways:Giveaway[] = [
   {
     id:"karambit-lore-ft",
     enabled:true,
-    title:"★ Karambit | Lore",
+    title:"Karambit ★ Lore",
     condition:"Field-Tested / FT",
     price:"$638",
     minDeposit:"€10",
     image:"karambit lore.png",
-    imageAlt:"★ Karambit | Lore Field-Tested",
+    imageAlt:"Karambit ★ Lore Field-Tested",
     galleryImages:[
-      {src:"karambit lore.png",alt:"★ Karambit | Lore Field-Tested"},
+      {src:"karambit lore.png",alt:"Karambit ★ Lore Field-Tested"},
     ],
     provider:"csgoskins",
     providerName:"CSGO-SKINS",
