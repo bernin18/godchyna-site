@@ -4733,6 +4733,17 @@ body:has(.topbar-christmas) .site-ornament{
   object-position:center 51%;
 }
 .giveaway-awp-neo-noir-2026 .new-csgo-stage .new-csgo-arms.stage-image-static{
-  width:132%;
-  height:124%;
+  width:150%;
+  height:144%;
+  left:-9%;
+  top:-7%;
+}
+/* Zoom and re-center the visible AWP rather than its transparent margins. */
+.giveaway-lightbox-image.neo-noir-arms-lightbox-image{
+  width:126%;
+  height:126%;
+  max-width:none;
+  flex-shrink:0;
+  object-fit:contain;
+  transform:translate(-16%,-12%);
 }

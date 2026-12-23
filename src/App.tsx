@@ -963,7 +963,7 @@ function GiveawayCard({giveaway}:{giveaway:Giveaway}) {
               ×
             </button>
             <img
-              className={`giveaway-lightbox-image${isKitGiveaway && galleryIndex===0?" kit-combo-lightbox-image":""}${giveaway.id==="awp-wildfire" && galleryIndex===0?" wildfire-arms-lightbox-image":""}${giveaway.id==="survival-tiger-tooth" && galleryIndex>0?" tiger-arms-lightbox-image":""}${giveaway.id==="m4a1s-black-lotus" && galleryIndex>0?" lotus-arms-lightbox-image":""}`}
+              className={`giveaway-lightbox-image${isKitGiveaway && galleryIndex===0?" kit-combo-lightbox-image":""}${giveaway.id==="awp-wildfire" && galleryIndex===0?" wildfire-arms-lightbox-image":""}${giveaway.id==="survival-tiger-tooth" && galleryIndex>0?" tiger-arms-lightbox-image":""}${giveaway.id==="m4a1s-black-lotus" && galleryIndex>0?" lotus-arms-lightbox-image":""}${giveaway.id==="awp-neo-noir-2026" && galleryIndex>0?" neo-noir-arms-lightbox-image":""}`}
               src={asset(activeGalleryImage.src)}
               alt={activeGalleryImage.alt}
             />
