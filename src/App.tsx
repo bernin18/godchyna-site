@@ -131,13 +131,14 @@ const giveaways:Giveaway[] = [
     id:"awp-neo-noir-2026",
     enabled:true,
     title:"AWP | Neo-Noir",
-    condition:"",
+    condition:"Factory New / FN",
     price:"$60",
     minDeposit:"€2",
     image:"awp neo noir.png",
-    imageAlt:"AWP | Neo-Noir",
+    imageAlt:"AWP | Neo-Noir Factory New",
     galleryImages:[
-      {src:"awp neo noir.png",alt:"AWP | Neo-Noir"},
+      {src:"awp neo noir.png",alt:"AWP | Neo-Noir Factory New"},
+      {src:"awp neo noir braços.webp",alt:"AWP | Neo-Noir Factory New with arms"},
     ],
     provider:"csgoskins",
     providerName:"CSGO-SKINS",
@@ -159,6 +160,7 @@ const giveaways:Giveaway[] = [
     imageAlt:"Karambit ★ Lore Field-Tested",
     galleryImages:[
       {src:"karambit lore.png",alt:"Karambit ★ Lore Field-Tested"},
+      {src:"karambit lore braços.webp",alt:"Karambit ★ Lore Field-Tested with arms"},
     ],
     provider:"csgoskins",
     providerName:"CSGO-SKINS",
@@ -204,6 +206,7 @@ const giveaways:Giveaway[] = [
     imageAlt:"Driver Gloves Wave Chaser Field-Tested",
     galleryImages:[
       {src:"Gloves drive chaser.png",alt:"Driver Gloves Wave Chaser Field-Tested"},
+      {src:"Wave chaser.webp",alt:"Driver Gloves Wave Chaser Field-Tested with arms"},
     ],
     provider:"csgoskins",
     providerName:"CSGO-SKINS",
@@ -225,6 +228,7 @@ const giveaways:Giveaway[] = [
     imageAlt:"M9 Bayonet Doppler Phase 3 Factory New",
     galleryImages:[
       {src:"m9-bayonet-doppler.png",alt:"M9 Bayonet Doppler Phase 3 Factory New"},
+      {src:"bayonet doppler braços.webp",alt:"M9 Bayonet Doppler Phase 3 Factory New with arms"},
     ],
     provider:"csgoskins",
     providerName:"CSGO-SKINS",
@@ -868,7 +872,7 @@ function GiveawayCard({giveaway}:{giveaway:Giveaway}) {
           </button>
         )}
         <img
-          className={`giveaway-prize-image giveaway-preview-trigger${isChristmasLoadout?" loadout-gallery-image":""}${isKitGiveaway?` kit-gallery-image kit-gallery-image-${galleryIndex}`:""}${isWildfire && galleryIndex===0?" wildfire-arms-image stage-image-static":""}${isWildfire && galleryIndex>0?" stage-image-floating":""}${isTiger && galleryIndex===0?" tiger-single-image stage-image-floating":""}${isTiger && galleryIndex>0?" tiger-arms-image stage-image-static":""}${isUrsus && galleryIndex===0?" ursus-single-image stage-image-floating":""}${isUrsus && galleryIndex>0?" ursus-arms-image":""}${isLotus && galleryIndex===0?" lotus-single-image stage-image-floating":""}${isLotus && galleryIndex>0?" lotus-arms-image stage-image-static":""}${isEmerald && galleryIndex===0?" hydra-single-image stage-image-floating":""}${isEmerald && galleryIndex>0?" hydra-arms-image stage-image-static":""}${isKukriSlaughter && galleryIndex===0?" kukri-single-image stage-image-floating":""}${isKukriSlaughter && galleryIndex>0?" kukri-arms-image stage-image-static":""}${isNewCsgoDrop?" new-csgo-single stage-image-floating":""}${isKitGiveaway && galleryIndex===0?" stage-image-static":""}${isKitGiveaway && galleryIndex>0?" stage-image-floating":""}`}
+          className={`giveaway-prize-image giveaway-preview-trigger${isChristmasLoadout?" loadout-gallery-image":""}${isKitGiveaway?` kit-gallery-image kit-gallery-image-${galleryIndex}`:""}${isWildfire && galleryIndex===0?" wildfire-arms-image stage-image-static":""}${isWildfire && galleryIndex>0?" stage-image-floating":""}${isTiger && galleryIndex===0?" tiger-single-image stage-image-floating":""}${isTiger && galleryIndex>0?" tiger-arms-image stage-image-static":""}${isUrsus && galleryIndex===0?" ursus-single-image stage-image-floating":""}${isUrsus && galleryIndex>0?" ursus-arms-image":""}${isLotus && galleryIndex===0?" lotus-single-image stage-image-floating":""}${isLotus && galleryIndex>0?" lotus-arms-image stage-image-static":""}${isEmerald && galleryIndex===0?" hydra-single-image stage-image-floating":""}${isEmerald && galleryIndex>0?" hydra-arms-image stage-image-static":""}${isKukriSlaughter && galleryIndex===0?" kukri-single-image stage-image-floating":""}${isKukriSlaughter && galleryIndex>0?" kukri-arms-image stage-image-static":""}${isNewCsgoDrop && galleryIndex===0?" new-csgo-single stage-image-floating":""}${isNewCsgoDrop && galleryIndex>0?" new-csgo-arms stage-image-static":""}${isKitGiveaway && galleryIndex===0?" stage-image-static":""}${isKitGiveaway && galleryIndex>0?" stage-image-floating":""}`}
           src={asset(activeGalleryImage.src)}
           alt={activeGalleryImage.alt}
           role="button"

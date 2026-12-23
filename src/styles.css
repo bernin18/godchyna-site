@@ -4712,3 +4712,27 @@ body:has(.topbar-christmas) .site-ornament{
     box-shadow:0 -4px 14px rgba(151,81,252,.31);
   }
 }
+
+/* In-game arms gallery: use the scale of the existing arms previews and
+   keep the screenshots static; only standalone skins float. */
+.new-csgo-stage .new-csgo-arms.stage-image-static{
+  width:126%;
+  height:120%;
+  max-width:none;
+  flex-shrink:0;
+  object-fit:contain;
+  object-position:center 48%;
+  transform:none!important;
+  animation:none!important;
+  will-change:auto!important;
+  filter:drop-shadow(0 20px 20px rgba(0,0,0,.78)) drop-shadow(0 0 24px rgba(var(--new-drop-accent),.24));
+}
+.giveaway-driver-gloves-wave-chaser-ft .new-csgo-stage .new-csgo-arms.stage-image-static{
+  width:118%;
+  height:112%;
+  object-position:center 51%;
+}
+.giveaway-awp-neo-noir-2026 .new-csgo-stage .new-csgo-arms.stage-image-static{
+  width:132%;
+  height:124%;
+}
