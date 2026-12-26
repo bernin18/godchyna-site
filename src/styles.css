@@ -4729,6 +4729,8 @@ body:has(.topbar-christmas) .site-ornament{
   transform:translate(-16%,-12%);
 }
 
+/* Clip horizontal overflow without creating a scroll container around the sticky sidebar. */
+main.giveaways-page{overflow:visible;overflow-x:clip}
 .giveaways-content{min-width:0}
 .giveaways-layout .giveaways-active-section{margin-top:0}
 .giveaways-content > section{scroll-margin-top:100px}
