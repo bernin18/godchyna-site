@@ -1662,7 +1662,7 @@ function DeliveredGiveaways({now}:{now:number}){
   );
 
   return (
-    <section className="delivered-giveaways" aria-labelledby="delivered-giveaways-title">
+    <section id="entregues" className="delivered-giveaways" aria-labelledby="delivered-giveaways-title">
       <header className="delivered-giveaways-heading">
         <h2 id="delivered-giveaways-title">{pick("ENTREGUES","DELIVERED")}</h2>
       </header>
@@ -1687,13 +1687,24 @@ function GiveawaysPage(){
       <Header/>
       <main className="subpage giveaways-page">
         <header className="section-title"><h1>GIVEAWAYS</h1></header>
-        <section className="giveaways-active-section" aria-labelledby="active-giveaways-title">
-          <h2 id="active-giveaways-title" className="giveaways-subheading">{pick("ATIVOS","ACTIVE")}</h2>
-          <div className="giveaways-page-list">
-            {activeGiveaways.map(giveaway=><GiveawayCard key={giveaway.id} giveaway={giveaway}/>)}
+        <div className="store-layout giveaways-layout">
+          <aside className="store-sidebar" aria-label={pick("Categorias dos giveaways","Giveaway categories")}>
+            <span className="store-sidebar-title">{pick("CATEGORIAS","CATEGORIES")}</span>
+            <nav className="store-sidebar-nav">
+              <a href="#ativos"><span className="store-sidebar-dot mbway" aria-hidden="true"/>{pick("ATIVOS","ACTIVE")}</a>
+              <a href="#entregues"><span className="store-sidebar-dot skins" aria-hidden="true"/>{pick("ENTREGUES","DELIVERED")}</a>
+            </nav>
+          </aside>
+          <div className="giveaways-content">
+            <section id="ativos" className="giveaways-active-section" aria-labelledby="active-giveaways-title">
+              <h2 id="active-giveaways-title" className="giveaways-subheading">{pick("ATIVOS","ACTIVE")}</h2>
+              <div className="giveaways-page-list">
+                {activeGiveaways.map(giveaway=><GiveawayCard key={giveaway.id} giveaway={giveaway}/>)}
+              </div>
+            </section>
+            <DeliveredGiveaways now={now}/>
           </div>
-        </section>
-        <DeliveredGiveaways now={now}/>
+        </div>
       </main>
       <Footer/>
     </>

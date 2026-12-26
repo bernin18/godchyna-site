@@ -4728,3 +4728,14 @@ body:has(.topbar-christmas) .site-ornament{
   object-fit:contain;
   transform:translate(-16%,-12%);
 }
+
+.giveaways-content{min-width:0}
+.giveaways-layout .giveaways-active-section{margin-top:0}
+.giveaways-content > section{scroll-margin-top:100px}
+@media(max-width:1200px){
+  .giveaways-layout{grid-template-columns:minmax(0,1fr);gap:20px}
+  .giveaways-layout .store-sidebar{padding:9px 10px}
+  .giveaways-layout .store-sidebar-title{display:none}
+  .giveaways-layout .store-sidebar-nav{display:flex;gap:7px}
+  .giveaways-content > section{scroll-margin-top:160px}
+}
