@@ -347,8 +347,8 @@ const giveaways:Giveaway[] = [
     id:"survival-tiger-tooth",
     title:"Survival Knife ★ Tiger Tooth FN",
     condition:"Factory New / FN",
-    price:"$124",
-    minDeposit:"€6",
+    price:"$123.45",
+    minDeposit:"$6.00",
     image:"braços Survival Tiger 2.webp",
     imageAlt:"Survival Knife ★ Tiger Tooth Factory New with arms",
     galleryImages:[
@@ -360,7 +360,10 @@ const giveaways:Giveaway[] = [
     providerLogo:"csgoskins-logo.png?v=3",
     url:"https://csgo-skins.com/?ref=GODCHYNA",
     requiresProof:true,
-    startDate:"01/11/26",
+    startDate:"01/11/2026",
+    drawDate:"23/12/2026",
+    deliveredDate:"23/12/2026",
+    winnerName:"AlleixaSilva",
     partnerNotePt:"A data do sorteio é determinada pelo parceiro. O giveaway será enviado automaticamente pelo CSGO-SKINS ao vencedor, de forma a permitir a verificação da legitimidade do sorteio.",
     partnerNoteEn:"The draw date is determined by the partner. The giveaway will be sent automatically by CSGO-SKINS to the winner, allowing the legitimacy of the draw to be verified.",
   },
@@ -1546,6 +1549,7 @@ function DeliveredGiveaways({now}:{now:number}){
   const { pick } = useLanguage();
   const clipId="AggressiveAthleticCobblerDancingBanana-6fbd-lIcvCYjzRU6";
   const clipSrc="https://clips.twitch.tv/embed?clip="+clipId+"&parent=godchyna.com&parent=www.godchyna.com&autoplay=false";
+  const [paused,setPaused]=useState(false);
   const autoDelivered=giveaways
     .filter(giveaway=>giveaway.enabled!==false && isGiveawayDrawReached(giveaway,now))
     .sort((a,b)=>(getGiveawayDrawTimestamp(a) ?? 0)-(getGiveawayDrawTimestamp(b) ?? 0));
@@ -1589,9 +1593,9 @@ function DeliveredGiveaways({now}:{now:number}){
           const isEmeraldDelivered=giveaway.id==="hydra-gloves-emerald";
           const isComboDelivered=giveaway.id==="bayonet-lore-gloves-omega";
           const isLotusDelivered=giveaway.id==="m4a1s-black-lotus";
-          const isMulberryDelivered=giveaway.id==="deagle-mulberry-mw";
+          const isTigerDelivered=giveaway.id==="survival-tiger-tooth";
           const deliveredWinner=isComboDelivered ? "Bush" : isEmeraldDelivered ? "Roman" : giveaway.winnerName;
-          const deliveredImage=isEmeraldDelivered
+          const deliveredImage=isTigerDelivered ? "Survival Tiger.png" : isEmeraldDelivered
             ? "gloves hydra emerald.png"
             : isLotusDelivered
               ? "M4a1 black lotus.png"
@@ -1601,7 +1605,7 @@ function DeliveredGiveaways({now}:{now:number}){
           return (
             <article className="delivered-giveaway-card" key={"auto-delivered-"+giveaway.id}>
               <div className="delivered-clip-wrap">
-                {isEmeraldDelivered || isLotusDelivered || isMulberryDelivered ? (
+                {deliveredWinner && !isComboDelivered ? (
                   <div className={`delivered-history-preview${isLotusDelivered ? " delivered-history-lotus" : ""}`} aria-label={pick("Resumo do giveaway entregue","Delivered giveaway summary")}>
                     <div className="delivered-history-smoke" aria-hidden="true" />
                     <div className="delivered-history-art" aria-hidden="true">
@@ -1662,9 +1666,13 @@ function DeliveredGiveaways({now}:{now:number}){
     <section className="delivered-giveaways" aria-labelledby="delivered-giveaways-title">
       <header className="delivered-giveaways-heading">
         <h2 id="delivered-giveaways-title">{pick("ENTREGUES","DELIVERED")}</h2>
+        <button type="button" className="delivered-motion" onClick={()=>setPaused(value=>!value)}
+          aria-label={paused?pick("Retomar carrossel","Resume carousel"):pick("Pausar carrossel","Pause carousel")}>
+          {paused?"▶":"Ⅱ"}
+        </button>
       </header>
       <div className="delivered-giveaways-viewport">
-        <div className="delivered-giveaways-track" style={{animationDuration:`${Math.max(32,(autoDelivered.length+1)*8)}s`}}>
+        <div className="delivered-giveaways-track" data-paused={paused} style={{animationDuration:`${(autoDelivered.length+1)*3}s`}}>
           <div className="delivered-giveaways-grid">{deliveredCards}</div>
           <div className="delivered-giveaways-grid" aria-hidden="true" inert>{deliveredCards}</div>
         </div>
