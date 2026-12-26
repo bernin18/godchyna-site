@@ -460,6 +460,11 @@ function parseGiveawayDate(date:string){
   return {day,month,year};
 }
 
+function formatGiveawayPrice(price:string){
+  const match=/^(\$|€)(\d+(?:[.,]\d+)?)$/.exec(price.trim());
+  return match ? match[1]+Math.ceil(Number(match[2].replace(",","."))) : price;
+}
+
 function formatDeliveredDate(date?:string){
   if(!date) return "";
   const parsed=parseGiveawayDate(date);
@@ -843,7 +848,7 @@ function GiveawayCard({giveaway}:{giveaway:Giveaway}) {
   const galleryCondition=isChristmasLoadout && galleryIndex>0
     ? activeGalleryImage.condition ?? ""
     : giveaway.condition;
-  const galleryPrice=isChristmasLoadout && galleryIndex>0 ? "" : giveaway.price;
+  const galleryPrice=isChristmasLoadout && galleryIndex>0 ? "" : formatGiveawayPrice(giveaway.price);
 
   const changeGallery=(direction:number)=>{
     setGalleryIndex(current=>(current+direction+galleryImages.length)%galleryImages.length);
@@ -1207,7 +1212,7 @@ function ActiveGiveawayPopup(){
           <span className="active-giveaway-popup-kicker">{pick("GIVEAWAY ATIVO","ACTIVE GIVEAWAY")}</span>
           <h2>{giveaway.title}</h2>
           {giveaway.condition && <p className="active-giveaway-popup-condition">{giveaway.condition}</p>}
-          <strong className="active-giveaway-popup-price">{giveaway.price}</strong>
+          <strong className="active-giveaway-popup-price">{formatGiveawayPrice(giveaway.price)}</strong>
 
           {(giveaway.startDate || giveaway.drawDate) && (
             <div className="active-giveaway-popup-dates">
@@ -1618,7 +1623,7 @@ function DeliveredGiveaways({now}:{now:number}){
                       <strong><span>{pick("VENCEDOR","WINNER")}: </span><b>{deliveredWinner}</b></strong>
                       <span>{giveaway.title}{isLotusDelivered ? " · StatTrak™ FT" : ""}</span>
                     </div>
-                    <b className="delivered-history-value">{giveaway.price.replace("$", "$ ")}</b>
+                    <b className="delivered-history-value">{formatGiveawayPrice(giveaway.price)}</b>
                   </div>
                 ) : (
                   <div className="delivered-clip-frame delivered-clip-pending">
@@ -1641,7 +1646,7 @@ function DeliveredGiveaways({now}:{now:number}){
                 <div className="delivered-prize-copy">
                   <h3>{isComboDelivered ? <>Sport Gloves ★ <span style={{color:"#f4bf2f"}}>Omega FT</span> &amp; Bayonet ★ <span style={{color:"#f4bf2f"}}>Lore FT</span></> : giveaway.title}</h3>
                   {giveaway.condition && <p>{giveaway.condition}</p>}
-                  <strong>{giveaway.price}</strong>
+                  <strong>{formatGiveawayPrice(giveaway.price)}</strong>
                 </div>
                 {deliveredWinner ? (
                   <div className="delivered-winner">
