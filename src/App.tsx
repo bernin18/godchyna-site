@@ -1549,7 +1549,6 @@ function DeliveredGiveaways({now}:{now:number}){
   const { pick } = useLanguage();
   const clipId="AggressiveAthleticCobblerDancingBanana-6fbd-lIcvCYjzRU6";
   const clipSrc="https://clips.twitch.tv/embed?clip="+clipId+"&parent=godchyna.com&parent=www.godchyna.com&autoplay=false";
-  const [paused,setPaused]=useState(false);
   const autoDelivered=giveaways
     .filter(giveaway=>giveaway.enabled!==false && isGiveawayDrawReached(giveaway,now))
     .sort((a,b)=>(getGiveawayDrawTimestamp(a) ?? 0)-(getGiveawayDrawTimestamp(b) ?? 0));
@@ -1666,13 +1665,9 @@ function DeliveredGiveaways({now}:{now:number}){
     <section className="delivered-giveaways" aria-labelledby="delivered-giveaways-title">
       <header className="delivered-giveaways-heading">
         <h2 id="delivered-giveaways-title">{pick("ENTREGUES","DELIVERED")}</h2>
-        <button type="button" className="delivered-motion" onClick={()=>setPaused(value=>!value)}
-          aria-label={paused?pick("Retomar carrossel","Resume carousel"):pick("Pausar carrossel","Pause carousel")}>
-          {paused?"▶":"Ⅱ"}
-        </button>
       </header>
       <div className="delivered-giveaways-viewport">
-        <div className="delivered-giveaways-track" data-paused={paused} style={{animationDuration:`${(autoDelivered.length+1)*3}s`}}>
+        <div className="delivered-giveaways-track" style={{animationDuration:`${(autoDelivered.length+1)*3}s`}}>
           <div className="delivered-giveaways-grid">{deliveredCards}</div>
           <div className="delivered-giveaways-grid" aria-hidden="true" inert>{deliveredCards}</div>
         </div>

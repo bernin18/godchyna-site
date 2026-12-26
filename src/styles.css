@@ -3721,16 +3721,9 @@ footer{max-width:1500px;margin:auto;padding:32px 50px 28px}
   from{transform:translate3d(0,0,0)}
   to{transform:translate3d(-50%,0,0)}
 }
-.delivered-giveaways-track[data-paused="true"]{animation-play-state:paused}
 @media(any-hover:hover){
   .delivered-giveaways-viewport:hover .delivered-giveaways-track{animation-play-state:paused}
 }
-.delivered-giveaways-heading{display:flex;align-items:center;gap:14px}
-.delivered-motion{
-  width:34px;height:34px;border-radius:50%;background:#101e24;
-  border:1px solid #32514d;color:#55efb1;cursor:pointer;font-weight:700;
-}
-.delivered-motion:hover,.delivered-motion:focus-visible{border-color:currentColor}
 @media(max-width:620px){
   .delivered-giveaways-grid .delivered-giveaway-card{
     flex-basis:280px;
