@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 820" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="gold">
+      <stop stop-color="#985009"/><stop offset=".14" stop-color="#ffd766"/><stop offset=".31" stop-color="#fff9ce"/><stop offset=".49" stop-color="#ffce4a"/><stop offset=".8" stop-color="#b4690c"/><stop offset="1" stop-color="#ffdf75"/>
+    </linearGradient>
+    <linearGradient id="mint">
+      <stop stop-color="#027553"/><stop offset=".16" stop-color="#10d895"/><stop offset=".32" stop-color="#9affd6"/><stop offset=".58" stop-color="#22eca5"/><stop offset=".84" stop-color="#057250"/><stop offset="1" stop-color="#54edac"/>
+    </linearGradient>
+    <g id="curl">
+      <path fill="currentColor" d="M12 51C19 31 88 40 84 11L84 26C88 52 15 49 12 68Z M4 127C11 104 72 108 74 81L74 97C72 121 10 121 4 143Z M24 204C22 183 87 182 87 159L87 176C88 196 23 199 24 220Z"/>
+      <path d="M-5 -52C-8 -13 84 -19 84 11L84 26C68 -4 -12 5 -5 -52Z M12 51C16 71 71 60 74 81L74 97C64 78 7 89 12 68Z M4 127C9 150 86 134 87 159L87 176C74 151 2 167 4 143Z M24 204C27 225 95 213 77 260C76 230 18 244 24 220Z"/>
+      <path fill="none" stroke="white" opacity=".46" stroke-width="1" d="M12 51C16 71 71 60 74 81 M4 127C9 150 86 134 87 159 M24 204C27 225 95 213 77 260"/>
+    </g>
+    <g id="spark">
+      <path fill="#fff2b0" d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10"/>
+    </g>
+  </defs>
+  <g fill="url(#gold)" color="#92500f">
+    <use xlink:href="#curl" transform="translate(9 -10) rotate(7) scale(.86 1.04)"/>
+    <use xlink:href="#curl" transform="translate(87 611) rotate(-6) scale(.54 .74)"/>
+    <use xlink:href="#curl" transform="translate(35 408) rotate(16) scale(.34 .43)"/>
+  </g>
+  <g fill="url(#mint)" color="#005c45">
+    <use xlink:href="#curl" transform="translate(139 11) scale(-.42 .62) rotate(-9)"/>
+    <use xlink:href="#curl" transform="translate(-19 660) rotate(-5) scale(.83 1.04)"/>
+  </g>
+  <path fill="none" stroke="url(#gold)" stroke-width="2.2" d="M-4 9C88 98 -27 121 97 173S-15 234 44 315M-3 520C66 596 -40 617 84 681S-31 745 52 860"/>
+  <g>
+    <use xlink:href="#spark" x="92" y="66"/>
+    <use xlink:href="#spark" x="56" y="239"/>
+    <use xlink:href="#spark" x="115" y="551"/>
+    <use xlink:href="#spark" x="47" y="621"/>
+    <use xlink:href="#spark" x="78" y="758"/>
+  </g>
+</svg>

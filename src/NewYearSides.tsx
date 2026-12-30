@@ -120,6 +120,8 @@ export default function NewYearSides(){
     return ()=>{stopLeft?.();stopRight?.();};
   },[]);
   return <>
+    <div aria-hidden="true" className="ny27-side ny27-left ny27-ribbons"/>
+    <div aria-hidden="true" className="ny27-side ny27-right ny27-ribbons"/>
     <canvas aria-hidden="true" ref={left} className="ny27-side ny27-left"/>
     <canvas aria-hidden="true" ref={right} className="ny27-side ny27-right"/>
   </>;

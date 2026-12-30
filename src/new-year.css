@@ -181,3 +181,30 @@
   from{transform:translateY(0)}
   to{transform:translateY(calc(100vh + 24px))}
 }
+
+.ny27-ribbons{
+  max-width:220px;
+  overflow:hidden;
+}
+.ny27-ribbons::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("./ny27-streamers.svg") center/100% 100% no-repeat;
+  transform-origin:top center;
+  animation:ny27-sway 6s ease-in-out infinite alternate;
+}
+.ny27-ribbons.ny27-right{transform:scaleX(-1)}
+.ny27-ribbons.ny27-right::before{
+  top:-4%;
+  bottom:-6%;
+  animation-delay:-4s;
+  animation-duration:7.5s;
+}
+@keyframes ny27-sway{
+  from{transform:translateX(-3%) rotate(-.35deg)}
+  to{transform:translateX(3%) rotate(.35deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ny27-ribbons::before{animation:none}
+}
