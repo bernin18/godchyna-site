@@ -1594,7 +1594,7 @@ function DeliveredGiveaways({now}:{now:number}){
             <article className="delivered-giveaway-card" key={"auto-delivered-"+giveaway.id}>
               <div className="delivered-clip-wrap">
                 {isComboDelivered || isLoadout ? (
-                  <div className="delivered-clip-frame delivered-clip-pending">
+                  <div className="delivered-clip-frame delivered-clip-pending" style={{backgroundImage:`linear-gradient(#0005,#0005), url("${asset(isComboDelivered ? "Clips/clip-bayonet-omega.jpg" : "Clips/clip-loadout-branco.jpg")}")`,backgroundSize:"cover",backgroundPosition:"center"}}>
                     <button type="button" onClick={()=>setPlayingClip(isComboDelivered ? "Clips/clip-bayonet-omega.mp4" : "Clips/clip-loadout-branco.mp4")} style={{cursor:"pointer",padding:"12px 22px",border:"1px solid #eac45e",borderRadius:8,background:"#10251d",color:"#fff",fontWeight:800}}>▶ {pick("VER CLIP","WATCH CLIP")}</button>
                   </div>
                 ) : deliveredWinner ? (
