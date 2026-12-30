@@ -804,7 +804,6 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
   const [configuring, setConfiguring] = useState(false);
   const [isTestGiveaway, setIsTestGiveaway] = useState(false);
   const [monthlyGiveawayMode, setMonthlyGiveawayMode] = useState(false);
-  const christmasTest = monthlyGiveawayMode && isTestGiveaway;
   const participantMultiplierLimit = monthlyGiveawayMode ? MAX_MONTHLY_PARTICIPANT_MULTIPLIER : MAX_PARTICIPANT_MULTIPLIER;
   const [monthlyWheelRotation, setMonthlyWheelRotation] = useState(0);
   const [monthlyPointerRotation, setMonthlyPointerRotation] = useState(0);
@@ -849,6 +848,10 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
   const [monthlyPrizeDraftSaving, setMonthlyPrizeDraftSaving] = useState(false);
   const [monthlyPrizeDraftMessage, setMonthlyPrizeDraftMessage] = useState("");
   const [monthlyPrizeDraftEditing, setMonthlyPrizeDraftEditing] = useState(true);
+  const christmasPrize = !monthlyPrizeDraftEditing && Boolean(monthlyPrizeDraftImagePath) &&
+    monthlyPrizeDraftName.trim().toUpperCase() === "WHITE LOADOUT CHRISTMAS 2026" &&
+    Number(monthlyPrizeDraftValue) === 800;
+  const christmasMode = monthlyGiveawayMode && christmasPrize;
   const [winnerGiveawayPrizeName, setWinnerGiveawayPrizeName] = useState("");
   const [winnerGiveawayPrizeImageUrl, setWinnerGiveawayPrizeImageUrl] = useState("");
   const [winnerGiveawayPrizeCleanupPath, setWinnerGiveawayPrizeCleanupPath] = useState<string | null>(null);
@@ -863,9 +866,9 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
     const image = new Image();
     setMonthlyPointerReady(false);
     image.onload = () => setMonthlyPointerReady(true);
-    image.src = wheelAsset(christmasTest ? "monthly-ice-star.svg" : MONTHLY_POINTER_IMAGE);
+    image.src = wheelAsset(christmasMode ? "monthly-ice-star.svg" : MONTHLY_POINTER_IMAGE);
     return () => { image.onload = null; };
-  }, [christmasTest]);
+  }, [christmasMode]);
   const monthlyDrawRef = useRef<{ segments: MonthlySegment[]; expectedName: string; finalRotation: number } | null>(null);
   const monthlyDrawTimersRef = useRef<number[]>([]);
   const monthlyDrawFinishRef = useRef<() => void>(() => {});
@@ -1588,7 +1591,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
     stopMonthlyGiveawayAudio();
 
     const track = new Audio(
-      wheelAsset(christmasTest ? "audio/Natal-10s.m4a" : "audio/Ravyn_Lenae_Love_Me_Not_00m21s-01m10s (1).mp3"),
+      wheelAsset(christmasMode ? "audio/Natal-10s.m4a" : "audio/Ravyn_Lenae_Love_Me_Not_00m21s-01m10s (1).mp3"),
     );
     track.preload = "auto";
     track.volume = 0.38;
@@ -1670,7 +1673,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
   }
 
   async function saveMonthlyGiveawayPrize() {
-    if (christmasTest) return;
+    if (christmasMode) return;
     if (!session?.user.id || account?.role !== "admin" || monthlyPrizeDraftSaving) return;
 
     const normalizedValue = monthlyPrizeDraftValue.trim().replace(",", ".");
@@ -1715,7 +1718,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
   }
 
   async function uploadMonthlyGiveawayPrizeImage(event: ChangeEvent<HTMLInputElement>) {
-    if (christmasTest) return;
+    if (christmasMode) return;
     const file = event.target.files?.[0];
     event.target.value = "";
 
@@ -1798,7 +1801,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
   }
 
   async function removeMonthlyGiveawayPrize() {
-    if (christmasTest) return;
+    if (christmasMode) return;
     if (!session?.user.id || account?.role !== "admin" || monthlyPrizeDraftSaving) return;
 
     setMonthlyPrizeDraftSaving(true);
@@ -3700,8 +3703,8 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
   function spinMonthlyGiveaway() {
     if (
       !monthlyPointerReady || monthlyDrawRef.current || monthlyLaunching || monthlySpinning || monthlyWinner ||
-      participants.length < 1 || monthlyPrizeDraftSaving || (!christmasTest && (monthlyPrizeDraftEditing ||
-      !monthlyPrizeDraftName.trim() || !monthlyPrizeDraftImageUrl || monthlyPrizeNumericValue() === null))
+      participants.length < 1 || monthlyPrizeDraftSaving || monthlyPrizeDraftEditing ||
+      !monthlyPrizeDraftName.trim() || !monthlyPrizeDraftImageUrl || monthlyPrizeNumericValue() === null
     ) return;
 
     const selectedName = participants[randomParticipantIndex(participants.length)];
@@ -3715,7 +3718,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
       finalRotation: monthlyTargetRotation(selectedSegment, MONTHLY_POINTER_FINAL_ROTATION),
     };
     monthlyDrawRef.current = draw;
-    const sourceRect = christmasTest ? undefined : monthlyPrizeImageRef.current?.getBoundingClientRect();
+    const sourceRect = christmasMode ? undefined : monthlyPrizeImageRef.current?.getBoundingClientRect();
     setMonthlyLaunching(true);
     setMonthlyKnifeDocked(false);
     setMonthlyWheelRotation(0);
@@ -3740,7 +3743,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
       setMonthlyKnifeFlightStyle(null);
       setMonthlyLaunching(false);
       setMonthlySpinning(true);
-      if (!christmasTest) startMonthlyGiveawayAudio();
+      if (!christmasMode) startMonthlyGiveawayAudio();
       window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
         if (monthlyDrawRef.current !== draw) return;
         setMonthlyWheelRotation(draw.finalRotation);
@@ -3757,13 +3760,13 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
           monthlyDrawTimersRef.current = [];
           stopMonthlyGiveawayAudio();
           setParticipantMessage(pick(
-            "O alinhamento da ponta não foi confirmado. Nenhum vencedor foi anunciado. Repete o teste.",
+            "O alinhamento da ponta não foi confirmado. Nenhum vencedor foi anunciado. Tenta novamente.",
             "The blade tip alignment could not be confirmed. No winner was announced. Please retry.",
           ));
         }, MONTHLY_SPIN_DURATION_MS + 500));
       }));
     };
-    if (!christmasTest) {
+    if (!christmasMode) {
       monthlyDrawTimersRef.current.push(window.setTimeout(launchRotor, sourceRect ? 1000 : 250));
       return;
     }
@@ -3817,13 +3820,13 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
 
   if (monthlyGiveawayMode && session && account?.role === "admin") {
     const uniqueMonthlyParticipants = uniqueParticipantNames(participants).length;
-    const monthlyPrizeImageUrl = christmasTest ? wheelAsset("godchyna_arsenal_natal_png_real.png") : monthlyPrizeDraftImageUrl;
-    const monthlyWheelPointerImageUrl = wheelAsset(christmasTest ? "monthly-ice-star.svg" : MONTHLY_POINTER_IMAGE);
-    const monthlyPrizeName = christmasTest ? pick("Loadout branco completo","Full white loadout") : monthlyPrizeDraftName.trim()
+    const monthlyPrizeImageUrl = christmasMode ? wheelAsset("godchyna_arsenal_natal_png_real.png") : monthlyPrizeDraftImageUrl;
+    const monthlyWheelPointerImageUrl = wheelAsset(christmasMode ? "monthly-ice-star.svg" : MONTHLY_POINTER_IMAGE);
+    const monthlyPrizeName = christmasMode ? pick("Loadout branco completo","Full white loadout") : monthlyPrizeDraftName.trim()
       ? formatKnifeGloveName(monthlyPrizeDraftName.trim())
       : pick("SEM SKIN CONFIGURADA", "NO SKIN CONFIGURED");
-    const monthlyPrizeValue = christmasTest ? 800 : monthlyPrizeNumericValue();
-    const monthlyPrizeReady = christmasTest || Boolean(
+    const monthlyPrizeValue = monthlyPrizeNumericValue();
+    const monthlyPrizeReady = Boolean(
       monthlyPrizeDraftName.trim() &&
       monthlyPrizeDraftImageUrl &&
       monthlyPrizeValue !== null &&
@@ -3866,19 +3869,18 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
       const prizeValue = monthlyPrizeValue;
       const prizeImageUrl = monthlyPrizeImageUrl;
 
-      // Test draws never finalize, archive, or consume the configured monthly prize.
-      if (isTestGiveaway) {
-        stopMonthlyGiveawayAudio();
-        setMonthlyPrizeDraftSaving(false);
-        setMonthlyWinner(null);
-
-        setMonthlyWheelRotation(0);
-        setMonthlyLaunching(false);
-        setMonthlySpinning(false);
-        setMonthlyKnifeDocked(false);
-        setMonthlyKnifeFlightStyle(null);
-        setMonthlyPrizeDraftMessage("");
-        return;
+      if (christmasMode) {
+        const { data: rows, error: checkError } = await supabase.rpc("get_monthly_giveaway_prize");
+        const prize = rows?.[0];
+        if (checkError || !prize?.is_saved || prize.image_path !== monthlyPrizeDraftImagePath ||
+            prize.skin_name !== monthlyPrizeDraftName || Number(prize.skin_value) !== prizeValue) {
+          setMonthlyPrizeDraftSaving(false);
+          setMonthlyPrizeDraftMessage(pick(
+            "Não foi possível confirmar o prémio. Verifica a configuração antes de guardar.",
+            "Unable to confirm the prize. Check the settings before saving.",
+          ));
+          return;
+        }
       }
 
       const { data, error } = await supabase.rpc("finalize_monthly_giveaway", {
@@ -3936,8 +3938,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
     }
 
     return (
-      <main className={`monthly-giveaway-page${monthlyLocked ? " is-focus" : ""}${christmasTest ? " xmas-monthly" : ""}${monthlyLaunching ? " gathering" : ""}${monthlyKnifeDocked ? " docked" : ""}`}>
-        {christmasTest && <div className="xmas-test-label">{pick("ENSAIO DE NATAL · SEM REGISTO","CHRISTMAS TEST · NOT SAVED")}</div>}
+      <main className={`monthly-giveaway-page${monthlyLocked ? " is-focus" : ""}${christmasMode ? " xmas-monthly" : ""}${monthlyLaunching ? " gathering" : ""}${monthlyKnifeDocked ? " docked" : ""}`}>
         <div className="monthly-page-watermark" aria-hidden="true">
           {Array.from({ length: 96 }, (_, index) => (
             <span key={index}>GIVEAWAY</span>
@@ -3967,12 +3968,12 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
 
           <div className="monthly-brand">
             <span>TOPSKIN . SPECIAL EVENT</span>
-            <strong>{pick("GIVEAWAY MENSAL", "MONTHLY GIVEAWAY")}</strong>
+            <strong>{christmasMode ? pick("GIVEAWAY DE NATAL", "CHRISTMAS GIVEAWAY") : pick("GIVEAWAY MENSAL", "MONTHLY GIVEAWAY")}</strong>
           </div>
 
           <MonthlyDrawWheel
-            segments={christmasTest ? monthlyWheelSegments.map((s,i)=>({...s,color:christmasSectorColor(i,monthlyWheelSegments.length)})) : monthlyWheelSegments}
-            ornaments={christmasTest && !monthlyKnifeDocked ? (
+            segments={christmasMode ? monthlyWheelSegments.map((s,i)=>({...s,color:christmasSectorColor(i,monthlyWheelSegments.length)})) : monthlyWheelSegments}
+            ornaments={christmasMode && !monthlyKnifeDocked ? (
               <div ref={christmasRingRef} className="xmas-ring" aria-hidden="true">
                 <img className="xmas-sack" src={wheelAsset("Saco de prendas de Natal aberto.png")} alt=""/>
                 <img className="xmas-sack xmas-sack-front" src={wheelAsset("Saco de prendas de Natal aberto.png")} alt=""/>
@@ -4009,20 +4010,8 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
 
           <div className="participants-panel-head monthly-panel-head">
             <div>
-              {!isTestGiveaway && (
-                <button type="button" className="monthly-christmas-test-entry"
-                  disabled={monthlyLocked}
-                  onClick={() => {
-                    if (monthlyLocked || monthlyDrawRef.current) return;
-                    setIsTestGiveaway(true);
-                  }}>
-                  ❄ {pick("TESTE DE NATAL", "CHRISTMAS TEST")}
-                </button>
-              )}
-              {isTestGiveaway && (
-                <span className="participants-test-mode monthly-test-mode">
-                  {pick("MODO TESTE · NÃO ENTRA NO HISTÓRICO", "TEST MODE · NOT SAVED TO HISTORY")}
-                </span>
+              {christmasMode && (
+                <span className="monthly-christmas-label">❄ {pick("GIVEAWAY DE NATAL", "CHRISTMAS GIVEAWAY")}</span>
               )}
               <h2><Users /> {pick("PARTICIPANTES", "PARTICIPANTS")}</h2>
 
@@ -4069,7 +4058,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
                 onKeyDown={(event) => {
                   if (event.key === "Enter") addQuickParticipant();
                 }}
-                placeholder="Chyna"
+                placeholder={pick("Nome", "Name")}
                 disabled={monthlyLocked}
               />
             </div>
@@ -4127,8 +4116,8 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
               setParticipantMessage("");
             }}
             placeholder={pick(
-              "Um nome por linha...\nChyna 100x\nRui 25x\nMiguel\nMáximo: 5000x por nome",
-              "One name per line...\nChyna 100x\nRui 25x\nMiguel\nMaximum: 5000x per name",
+              "Um nome por linha...\nMáximo: 5000x por nome",
+              "One name per line...\nMaximum: 5000x per name",
             )}
             spellCheck={false}
             disabled={monthlyLocked}
@@ -4251,7 +4240,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
             onChange={uploadMonthlyGiveawayPrizeImage}
           />
 
-          {christmasTest ? (
+          {christmasMode ? (
             <>
               <div className="monthly-prize-card-media"><img src={monthlyPrizeImageUrl} alt={monthlyPrizeName}/></div>
               <strong>{pick("Loadout branco completo","Full white loadout")}</strong>
@@ -4366,7 +4355,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
             </>
           )}
 
-          {!christmasTest && monthlyPrizeDraftEditing && monthlyPrizeDraftMessage && !monthlyWinner && (
+          {!christmasMode && monthlyPrizeDraftEditing && monthlyPrizeDraftMessage && !monthlyWinner && (
             <small className="monthly-prize-ready-note">{monthlyPrizeDraftMessage}</small>
           )}
         </aside>
@@ -4396,8 +4385,8 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
                 {monthlyAudioMuted ? <VolumeX /> : <Volume2 />}
               </button>
 
-              <span>{christmasTest ? pick("VENCEDOR DE TESTE","TEST WINNER") : pick("TEMOS VENCEDOR", "WE HAVE A WINNER")}</span>
-              {christmasTest ? <div className="xmas-reveal">
+              <span>{pick("TEMOS VENCEDOR", "WE HAVE A WINNER")}</span>
+              {christmasMode ? <div className="xmas-reveal">
                 {christmasSkins.map(([file,name],i)=><img key={file} src={wheelAsset(file)} alt={name} style={{"--unwrap":i*65+"ms"} as CSSProperties}/>)}
               </div> : <img src={monthlyPrizeImageUrl} alt={monthlyPrizeName} />}
               <strong>{monthlyWinner}</strong>
@@ -4428,12 +4417,10 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
                 >
                   {monthlyPrizeDraftSaving
                     ? pick("A GUARDAR...", "SAVING...")
-                    : isTestGiveaway
-                      ? pick("REPETIR TESTE", "REPEAT TEST")
-                      : pick("VER NO HISTÓRICO", "VIEW IN HISTORY")} {!monthlyPrizeDraftSaving && <ArrowRight />}
+                    : pick("VER NO HISTÓRICO", "VIEW IN HISTORY")} {!monthlyPrizeDraftSaving && <ArrowRight />}
                 </button>
               </div>
-              {!christmasTest && monthlyPrizeDraftMessage && (
+              {monthlyPrizeDraftMessage && (
                 <p className="monthly-winner-save-error">{monthlyPrizeDraftMessage}</p>
               )}
             </div>
@@ -6402,7 +6389,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
                       onClick={openMonthlyGiveaway}
                       disabled={busy || loadingAccount}
                     >
-                      {pick("GIVEAWAY MENSAL", "MONTHLY GIVEAWAY")} <ArrowRight />
+                      {christmasPrize ? pick("GIVEAWAY DE NATAL", "CHRISTMAS GIVEAWAY") : pick("GIVEAWAY MENSAL", "MONTHLY GIVEAWAY")} <ArrowRight />
                     </button>
                     <button
                       className="wheel-test-btn"
