@@ -47,12 +47,13 @@
 .ny27 a{
   display:inline-flex;align-items:center;justify-content:center;gap:1cqw;
   font:800 1.32cqw/1 Inter,sans-serif;
-  color:#031811;background:#12eca4;
+  color:#031811;
+  background:linear-gradient(90deg,#12eca4 0%,#36f0ab 30%,#f9d36a 70%,#f5bf43 100%);
   padding:0 1.85cqw;height:3.55cqw;border-radius:.4cqw;
-  transition:background .2s,box-shadow .2s;
+  transition:filter .2s,box-shadow .2s;
 }
 .ny27 a span{font-size:1.6em;font-weight:600}
-.ny27 a:hover,.ny27 a:focus-visible{background:#52ffc0;box-shadow:0 0 22px #15e9a444}
+.ny27 a:hover,.ny27 a:focus-visible{filter:brightness(1.09);box-shadow:-7px 0 18px #15e9a435,7px 0 18px #f5bf4335}
 .ny27 small{font:500 max(10px,1cqw)/1.3 Inter,sans-serif;margin-top:.9cqw;color:#efece2}
 @media(max-width:850px){
   .ny27{
