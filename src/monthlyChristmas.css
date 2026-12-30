@@ -1,9 +1,12 @@
-.monthly-giveaway-page.xmas-monthly,
-.monthly-giveaway-page.xmas-monthly .monthly-wheel-stage{
+.monthly-giveaway-page.xmas-monthly{
   background:radial-gradient(ellipse at center,#123b40,#061920 56%,#020b11)!important;
 }
 .xmas-monthly .monthly-page-watermark{display:none!important}
-.xmas-monthly .monthly-wheel-stage::after{
+.monthly-giveaway-page.xmas-monthly .monthly-wheel-stage{
+  background:transparent!important;
+}
+.monthly-giveaway-page.xmas-monthly::before{
+  z-index:-1;
   content:"";position:absolute;inset:0;pointer-events:none;
   background-image:radial-gradient(circle,#fff9 1px,transparent 2px),radial-gradient(circle,#b9f3ff99 1.5px,transparent 2px);
   background-size:103px 117px,149px 177px;

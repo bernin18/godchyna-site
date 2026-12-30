@@ -14,6 +14,14 @@ import "./wheel.css";
 import "./monthlyChristmas.css";
 
 const SPIRAL_MS = 3600;
+const christmasPalette = ["#10534c", "#872336", "#143949", "#a53342"];
+function christmasSectorColor(index: number, count: number) {
+  // Close the circle with gold when the last sector would repeat the first.
+  return index > 0 && index === count - 1 && index % christmasPalette.length === 0
+    ? "#966922"
+    : christmasPalette[index % christmasPalette.length];
+}
+
 const christmasSkins = [
   [
     "glock trace.png",
@@ -3923,7 +3931,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
           </div>
 
           <MonthlyDrawWheel
-            segments={christmasTest ? monthlyWheelSegments.map((s,i)=>({...s,color:["#10534c","#872336","#143949","#a53342"][i%4]})) : monthlyWheelSegments}
+            segments={christmasTest ? monthlyWheelSegments.map((s,i)=>({...s,color:christmasSectorColor(i,monthlyWheelSegments.length)})) : monthlyWheelSegments}
             ornaments={christmasTest && !monthlyKnifeDocked ? (
               <div className="xmas-ring" aria-hidden="true">
                 {christmasSkins.map(([file,name],i)=>(
