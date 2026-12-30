@@ -76,18 +76,28 @@
   .ny27 small{margin-top:10px;font-size:11px}
 }
 
-/* Keep the canvases outside the 1600px home content, even on scroll. */
-.ny27-side{
-  position:fixed;
-  top:75px;
-  width:max(0px,calc(50% - 804px));
-  height:calc(100% - 75px);
-  z-index:1;
-  pointer-events:none;
-  mask-image:linear-gradient(transparent,#000 5%,#000 96%,transparent);
-}
-.ny27-left{left:0}
-.ny27-right{right:0}
-@media(max-width:1691px),(prefers-reduced-motion:reduce){
-  .ny27-side{display:none}
+/* Use one gutter measurement for the home content and both fixed effects. */
+.ny27-side{display:none}
+@media(min-width:1024px){
+  .ny27-side, #inicio{
+    --ny-gutter:max(5%,calc(50% - 800px));
+  }
+  #inicio{
+    padding-inline:var(--ny-gutter);
+  }
+  #inicio .ny27{width:100%}
+  .ny27-side{
+    display:block;
+    position:fixed;
+    top:75px;
+    bottom:0;
+    width:calc(var(--ny-gutter) - 3px);
+    height:calc(100% - 75px);
+    z-index:2;
+    pointer-events:none;
+    -webkit-mask-image:linear-gradient(transparent,#000 5%,#000 96%,transparent);
+    mask-image:linear-gradient(transparent,#000 5%,#000 96%,transparent);
+  }
+  .ny27-left{left:0}
+  .ny27-right{right:0}
 }
