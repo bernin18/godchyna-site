@@ -1,10 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 const random = (min:number, max:number) => min + Math.random() * (max-min);
 const gold = ["#ffce63", "#fff1b3", "#ffa82e", "#ffe794"];
 
-function startDisplay(canvas:HTMLCanvasElement, delay?:number) {
-  const rain = delay === undefined;
+function startDisplay(canvas:HTMLCanvasElement, delay:number) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -16,18 +15,13 @@ function startDisplay(canvas:HTMLCanvasElement, delay?:number) {
       canvas.width = canvas.height = 0;
       return;
     }
-    const scale = Math.min(rain ? 1.25 : 2, window.devicePixelRatio || 1);
+    const scale = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(w*scale);
     canvas.height = Math.round(h*scale);
     const pen = ctx!;
     pen.scale(scale,scale);
     pen.lineCap = "round";
     const size = Math.min(1, w/105);
-    const density = w < 768 ? 13000 : 9800;
-    const flakes = Array.from({length:rain ? Math.min(210, Math.max(18, Math.ceil(w*h/density))) : 0},()=>({
-      x:random(0,w), y:random(0,h), r:random(1.1,3.1), speed:random(28,69),
-      phase:random(0,6.28), spin:random(.9,2.5), color:gold[Math.floor(random(0,4))]
-    }));
     function glow(x:number,y:number,r:number,strength:number){
       const light = pen.createRadialGradient(x,y,0,x,y,r);
       light.addColorStop(0,"#fff7cd");
@@ -87,8 +81,8 @@ function startDisplay(canvas:HTMLCanvasElement, delay?:number) {
         pen.globalCompositeOperation="source-over";
       };
     }
-    let elapsed=0, last=performance.now(), next=delay ?? Infinity;
-    let burst=rain ? undefined : firework(-1.7);
+    let elapsed=0, last=performance.now(), next=delay;
+    let burst=firework(-1.7);
     function draw(now:number){
       if(!reduced.matches) frame=requestAnimationFrame(draw);
       if(elapsed>0 && now-last<1000/32) return;
@@ -96,27 +90,11 @@ function startDisplay(canvas:HTMLCanvasElement, delay?:number) {
       last=now;
       elapsed+=dt;
       pen.clearRect(0,0,w,h);
-      for(const flake of flakes){
-        flake.y+=dt*flake.speed;
-        if(flake.y>h+5){flake.y=-5;flake.x=random(0,w);}
-        const angle=elapsed*flake.spin+flake.phase;
-        const px=flake.x+Math.sin(angle*.55)*Math.min(13,w*.08);
-        const r=flake.r*(.65+.35*size);
-        const shine=Math.abs(Math.cos(angle));
-        if(r>1.8) glow(px,flake.y,r*3,.18*shine);
-        pen.save();
-        pen.translate(px,flake.y);
-        pen.rotate(angle*.65);
-        pen.globalAlpha=(.36+.64*shine)*Math.min(1,w/60);
-        pen.fillStyle=flake.color;
-        pen.fillRect(-r,-r*shine*.42,2*r,r*shine*.84+.3);
-        pen.restore();
-      }
       if(elapsed>=next){
         burst=firework(elapsed);
         next=elapsed+random(4.2,6.2);
       }
-      burst?.(elapsed);
+      burst(elapsed);
     }
     draw(last+1);
   }
@@ -148,9 +126,23 @@ export default function NewYearSides(){
 }
 
 export function GoldRain(){
-  const canvas=useRef<HTMLCanvasElement>(null);
-  useEffect(()=>{
-    if(canvas.current) return startDisplay(canvas.current);
-  },[]);
-  return <canvas aria-hidden="true" ref={canvas} className="ny27-rain"/>;
+  return (
+    <div className="ny27-rain" aria-hidden="true">
+      {Array.from({length:84},(_,i)=>{
+        const duration=10+(i*7)%13;
+        const phase=(i*43+17)%89/89;
+        return <i key={i} style={{
+          left: ((i*37+9)%100)+"%",
+          backgroundColor:gold[i%gold.length],
+          width:(3+i%5)+"px",
+          height:(2+i%3)+"px",
+          opacity:.55+(i%5)*.1,
+          "--rest": (phase*100)+"%",
+          "--fall":duration+"s",
+          "--offset":(-duration*phase)+"s",
+          "--drift":((i%2?1:-1)*(18+i%39))+"px"
+        } as CSSProperties}/>;
+      })}
+    </div>
+  );
 }
