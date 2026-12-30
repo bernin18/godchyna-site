@@ -44,6 +44,12 @@
 .ny27-stats strong{font-size:4cqw;color:#14efa8}
 .ny27-stats strong.ny27-long{font-size:2.6cqw}
 .ny27-stats .ny27-count{color:#f5c453}
+@property --ny27-angle{
+  syntax:"<angle>";
+  initial-value:30deg;
+  inherits:false;
+}
+.ny27-copy{isolation:isolate}
 .ny27 a{
   display:inline-flex;align-items:center;justify-content:center;gap:1cqw;
   font:800 1.32cqw/1 Inter,sans-serif;
@@ -51,38 +57,42 @@
   background:linear-gradient(90deg,#12eca4 0%,#36f0ab 30%,#f9d36a 70%,#f5bf43 100%);
   padding:0 1.85cqw;height:3.55cqw;border-radius:.4cqw;
   position:relative;
-  transition:filter .2s,box-shadow .2s;
+  transition:box-shadow .2s;
 }
+/* Keep both full-width light layers behind the opaque button face. */
 .ny27 a::before,.ny27 a::after{
   content:"";
   position:absolute;
-  inset:-1px;
   pointer-events:none;
-  border-radius:inherit;
-  box-shadow:0 0 0 1px currentColor,0 0 9px 2px currentColor,0 0 24px 3px currentColor;
-  animation:ny27-button-pulse 2.2s ease-in-out infinite;
+  inset:-2px;
+  border-radius:calc(.4cqw + 2px);
+  background:
+    conic-gradient(from var(--ny27-angle,30deg),transparent 0deg,#fffbe3 24deg,transparent 52deg,transparent 180deg,#fff 204deg,transparent 232deg),
+    linear-gradient(90deg,#00ffae 10%,#83ffbf 40%,#ffe77b 62%,#ffb516 90%);
+  animation:ny27-orbit 3s linear infinite;
+  z-index:-1;
 }
 .ny27 a::before{
-  color:#25f4ab;
-  clip-path:inset(-36px 50% -36px -36px);
+  z-index:-2;
+  inset:-5px;
+  filter:blur(10px);
+  animation:ny27-orbit 3s linear infinite,ny27-button-pulse 1.9s ease-in-out infinite;
 }
-.ny27 a::after{
-  color:#ffca49;
-  clip-path:inset(-36px -36px -36px 50%);
+.ny27 a::after{filter:blur(.45px)}
+@keyframes ny27-orbit{
+  from{--ny27-angle:30deg}
+  to{--ny27-angle:390deg}
 }
 @keyframes ny27-button-pulse{
-  0%,100%{opacity:.12}
-  50%{opacity:.88}
+  0%,100%{opacity:.52;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.03,1.09)}
 }
 @media(prefers-reduced-motion:reduce){
-  .ny27 a::before,.ny27 a::after{animation-duration:4s;animation-name:ny27-button-soft}
-}
-@keyframes ny27-button-soft{
-  0%,100%{opacity:.24}
-  50%{opacity:.66}
+  .ny27 a::before{animation:ny27-button-pulse 3.5s ease-in-out infinite}
+  .ny27 a::after{animation:none}
 }
 .ny27 a span{font-size:1.6em;font-weight:600}
-.ny27 a:hover,.ny27 a:focus-visible{filter:brightness(1.09);box-shadow:-10px 0 24px -4px #15e9a480,10px 0 24px -4px #f5bf4380}
+.ny27 a:hover,.ny27 a:focus-visible{box-shadow:inset 0 0 18px #ffffff85,0 0 14px #fff9be88}
 .ny27 small{font:500 max(10px,1cqw)/1.3 Inter,sans-serif;margin-top:.9cqw;color:#efece2}
 @media(max-width:850px){
   .ny27{
