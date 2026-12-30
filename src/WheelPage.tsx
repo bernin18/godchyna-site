@@ -11,6 +11,48 @@ import { readMonthlyLanding } from "./monthlyWheelDom";
 import type { MonthlySegment } from "./monthlyWheel";
 import { parseParticipantInput, MAX_PARTICIPANT_MULTIPLIER, MAX_MONTHLY_PARTICIPANT_MULTIPLIER } from "./participantEntries";
 import "./wheel.css";
+import "./monthlyChristmas.css";
+
+const CHRISTMAS_TEST = true;
+const SPIRAL_MS = 3600;
+const christmasSkins = [
+  [
+    "glock trace.png",
+    "Glock | Trace Lock"
+  ],
+  [
+    "usp print.webp",
+    "USP-S | Printstream"
+  ],
+  [
+    "m4a1 printstream.webp",
+    "M4A1-S | Printstream"
+  ],
+  [
+    "awp print.png",
+    "AWP | Printstream"
+  ],
+  [
+    "tec white.png",
+    "Tec-9 | Whiteout"
+  ],
+  [
+    "deagle print.png",
+    "Desert Eagle | Printstream"
+  ],
+  [
+    "Ak inheri.png",
+    "AK-47 | Inheritance"
+  ],
+  [
+    "gloves snow.png",
+    "Driver Gloves ★ Snow Leopard FT"
+  ],
+  [
+    "talon damas.png",
+    "Talon Knife ★ Damascus Steel FN"
+  ]
+] as const;
 
 type WheelPageProps = {
   Header: ComponentType;
@@ -810,7 +852,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
   useEffect(() => {
     const image = new Image();
     image.onload = () => setMonthlyPointerReady(true);
-    image.src = wheelAsset(MONTHLY_POINTER_IMAGE);
+    image.src = wheelAsset(CHRISTMAS_TEST ? "monthly-ice-star.svg" : MONTHLY_POINTER_IMAGE);
     return () => { image.onload = null; };
   }, []);
   const monthlyDrawRef = useRef<{ segments: MonthlySegment[]; expectedName: string; finalRotation: number } | null>(null);
@@ -1076,6 +1118,15 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
       return;
     }
 
+    if (CHRISTMAS_TEST) {
+      setMonthlyPrizeDraftName("Loadout branco completo");
+      setMonthlyPrizeDraftValue("800");
+      setMonthlyPrizeDraftImagePath(null);
+      setMonthlyPrizeDraftImageUrl(wheelAsset("godchyna_arsenal_natal_png_real.png"));
+      setMonthlyPrizeDraftEditing(false);
+      setMonthlyPrizeDraftMessage("");
+      return;
+    }
     let cancelled = false;
 
     async function loadMonthlyGiveawayPrize() {
@@ -1558,7 +1609,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
   function openMonthlyGiveaway() {
     if (!account || loadingAccount || account.role !== "admin") return;
 
-    setIsTestGiveaway(false);
+    setIsTestGiveaway(CHRISTMAS_TEST);
     setConfiguring(false);
 
     setMonthlyWheelRotation(0);
@@ -1573,7 +1624,8 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
   }
 
   function closeMonthlyGiveaway() {
-    if (monthlySpinning) return;
+    if (monthlyLaunching || monthlySpinning) return;
+    setIsTestGiveaway(false);
     stopMonthlyGiveawayAudio();
     setMonthlyGiveawayMode(false);
     setMonthlyWinner(null);
@@ -1614,6 +1666,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
   }
 
   async function saveMonthlyGiveawayPrize() {
+    if (CHRISTMAS_TEST) return;
     if (!session?.user.id || account?.role !== "admin" || monthlyPrizeDraftSaving) return;
 
     const normalizedValue = monthlyPrizeDraftValue.trim().replace(",", ".");
@@ -1658,6 +1711,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
   }
 
   async function uploadMonthlyGiveawayPrizeImage(event: ChangeEvent<HTMLInputElement>) {
+    if (CHRISTMAS_TEST) return;
     const file = event.target.files?.[0];
     event.target.value = "";
 
@@ -1740,6 +1794,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
   }
 
   async function removeMonthlyGiveawayPrize() {
+    if (CHRISTMAS_TEST) return;
     if (!session?.user.id || account?.role !== "admin" || monthlyPrizeDraftSaving) return;
 
     setMonthlyPrizeDraftSaving(true);
@@ -3656,7 +3711,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
       finalRotation: monthlyTargetRotation(selectedSegment, MONTHLY_POINTER_FINAL_ROTATION),
     };
     monthlyDrawRef.current = draw;
-    const sourceRect = monthlyPrizeImageRef.current?.getBoundingClientRect();
+    const sourceRect = CHRISTMAS_TEST ? undefined : monthlyPrizeImageRef.current?.getBoundingClientRect();
     setMonthlyLaunching(true);
     setMonthlyKnifeDocked(false);
     setMonthlyWheelRotation(0);
@@ -3703,7 +3758,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
           ));
         }, MONTHLY_SPIN_DURATION_MS + 500));
       }));
-    }, sourceRect ? 1000 : 250));
+    }, CHRISTMAS_TEST ? SPIRAL_MS : sourceRect ? 1000 : 250));
   }
 
   const soundToggle = (
@@ -3723,7 +3778,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
   if (monthlyGiveawayMode && session && account?.role === "admin") {
     const uniqueMonthlyParticipants = uniqueParticipantNames(participants).length;
     const monthlyPrizeImageUrl = monthlyPrizeDraftImageUrl;
-    const monthlyWheelPointerImageUrl = wheelAsset(MONTHLY_POINTER_IMAGE);
+    const monthlyWheelPointerImageUrl = wheelAsset(CHRISTMAS_TEST ? "monthly-ice-star.svg" : MONTHLY_POINTER_IMAGE);
     const monthlyPrizeName = monthlyPrizeDraftName.trim()
       ? formatKnifeGloveName(monthlyPrizeDraftName.trim())
       : pick("SEM SKIN CONFIGURADA", "NO SKIN CONFIGURED");
@@ -3772,7 +3827,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
       const prizeImageUrl = monthlyPrizeImageUrl;
 
       // Test draws never finalize, archive, or consume the configured monthly prize.
-      if (isTestGiveaway) {
+      if (CHRISTMAS_TEST || isTestGiveaway) {
         stopMonthlyGiveawayAudio();
         setMonthlyPrizeDraftSaving(false);
         setMonthlyWinner(null);
@@ -3841,7 +3896,8 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
     }
 
     return (
-      <main className={`monthly-giveaway-page${monthlyLocked ? " is-focus" : ""}`}>
+      <main className={`monthly-giveaway-page${monthlyLocked ? " is-focus" : ""}${CHRISTMAS_TEST ? " xmas-monthly" : ""}${monthlyLaunching ? " gathering" : ""}${monthlyKnifeDocked ? " docked" : ""}`}>
+        {CHRISTMAS_TEST && <div className="xmas-test-label">{pick("ENSAIO DE NATAL · SEM REGISTO","CHRISTMAS TEST · NOT SAVED")}</div>}
         <div className="monthly-page-watermark" aria-hidden="true">
           {Array.from({ length: 96 }, (_, index) => (
             <span key={index}>GIVEAWAY</span>
@@ -3875,7 +3931,16 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
           </div>
 
           <MonthlyDrawWheel
-            segments={monthlyWheelSegments}
+            segments={CHRISTMAS_TEST ? monthlyWheelSegments.map((s,i)=>({...s,color:["#10534c","#872336","#143949","#a53342"][i%4]})) : monthlyWheelSegments}
+            ornaments={CHRISTMAS_TEST && !monthlyKnifeDocked ? (
+              <div className="xmas-ring" aria-hidden="true">
+                {christmasSkins.map(([file,name],i)=>(
+                  <div className="xmas-orbit" key={file} style={{"--bearing":(i*40)+"deg","--delay":(i*85)+"ms"} as CSSProperties}>
+                    <div className="xmas-token"><img src={wheelAsset(file)} alt={name}/></div>
+                  </div>
+                ))}
+              </div>
+            ) : null}
             rotation={monthlyWheelRotation}
             pointerRotation={monthlyPointerRotation}
             spinning={monthlySpinning}
@@ -4113,7 +4178,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
             type="button"
             className="monthly-start-btn"
             onClick={spinMonthlyGiveaway}
-            disabled={monthlyLocked || participants.length < 1}
+            disabled={!monthlyPointerReady || monthlyLocked || !monthlyPrizeReady || participants.length < 1}
           >
             {pick("SORTEAR VENCEDOR", "DRAW WINNER")} <ArrowRight />
           </button>
@@ -4135,7 +4200,13 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
             onChange={uploadMonthlyGiveawayPrizeImage}
           />
 
-          {monthlyPrizeDraftEditing ? (
+          {CHRISTMAS_TEST ? (
+            <>
+              <div className="monthly-prize-card-media"><img src={monthlyPrizeImageUrl} alt={monthlyPrizeName}/></div>
+              <strong>{pick("Loadout branco completo","Full white loadout")}</strong>
+              <b className="monthly-prize-value">9 SKINS · $800</b>
+            </>
+          ) : monthlyPrizeDraftEditing ? (
             <div className="monthly-prize-editor">
               <div className={`monthly-prize-card-media${monthlyPrizeDraftImageUrl ? "" : " is-empty"}`}>
                 {monthlyPrizeDraftImageUrl ? (
@@ -4274,8 +4345,10 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
                 {monthlyAudioMuted ? <VolumeX /> : <Volume2 />}
               </button>
 
-              <span>{pick("TEMOS VENCEDOR", "WE HAVE A WINNER")}</span>
-              <img src={monthlyPrizeImageUrl} alt={monthlyPrizeName} />
+              <span>{CHRISTMAS_TEST ? pick("VENCEDOR DE TESTE","TEST WINNER") : pick("TEMOS VENCEDOR", "WE HAVE A WINNER")}</span>
+              {CHRISTMAS_TEST ? <div className="xmas-reveal">
+                {christmasSkins.map(([file,name],i)=><img key={file} src={wheelAsset(file)} alt={name} style={{"--unwrap":i*65+"ms"} as CSSProperties}/>)}
+              </div> : <img src={monthlyPrizeImageUrl} alt={monthlyPrizeName} />}
               <strong>{monthlyWinner}</strong>
               <p className="monthly-winner-summary">
                 {pick("Ganhou o giveaway da ", "Won the giveaway for the ")}
@@ -6278,7 +6351,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
                       onClick={openMonthlyGiveaway}
                       disabled={busy || loadingAccount}
                     >
-                      {pick("GIVEAWAY MENSAL", "MONTHLY GIVEAWAY")} <ArrowRight />
+                      {pick("GIVEAWAY MENSAL", "MONTHLY GIVEAWAY")}{CHRISTMAS_TEST && pick(" · TESTE"," · TEST")} <ArrowRight />
                     </button>
                     <button
                       className="wheel-test-btn"

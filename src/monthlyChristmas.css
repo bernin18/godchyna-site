@@ -1,0 +1,64 @@
+.monthly-giveaway-page.xmas-monthly,
+.monthly-giveaway-page.xmas-monthly .monthly-wheel-stage{
+  background:radial-gradient(ellipse at center,#123b40,#061920 56%,#020b11)!important;
+}
+.xmas-monthly .monthly-page-watermark{display:none!important}
+.xmas-monthly .monthly-wheel-stage::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,#fff9 1px,transparent 2px),radial-gradient(circle,#b9f3ff99 1.5px,transparent 2px);
+  background-size:103px 117px,149px 177px;
+  animation:monthlySnow 14s linear infinite;
+}
+@keyframes monthlySnow{to{background-position:103px 468px,-149px 354px}}
+.xmas-test-label{
+  position:fixed;z-index:99999;top:12px;left:50%;transform:translateX(-50%);
+  padding:7px 14px;color:#ffe3a1;background:#051820ed;border:1px solid #d9b97877;
+  font:800 11px Inter,sans-serif;letter-spacing:.12em;border-radius:24px;pointer-events:none;
+}
+.xmas-monthly.monthly-giveaway-page .monthly-wheel-shell{
+  overflow:visible!important;border-color:#143e39!important;
+  box-shadow:0 0 0 2px #f9d485,0 0 65px #37dabe48!important;
+}
+.xmas-monthly.monthly-giveaway-page:not(.docked) .monthly-wheel-shell{
+  --monthly-wheel-size:min(57vh,39vw,640px);
+  --monthly-label-radius:calc(var(--monthly-wheel-size) * .408);
+  min-width:0!important;min-height:0!important;
+  width:var(--monthly-wheel-size)!important;height:var(--monthly-wheel-size)!important;
+  flex-basis:var(--monthly-wheel-size)!important;
+}
+.xmas-monthly.monthly-giveaway-page.gathering .monthly-wheel-shell{
+  --monthly-wheel-size:min(59vmin,700px);
+}
+.xmas-monthly .monthly-wheel-shell:before{
+  content:"";position:absolute;inset:-9px;border-radius:50%;pointer-events:none;
+  border:5px dotted #ffdb92;filter:drop-shadow(0 0 5px #ffca62);
+}
+.xmas-ring,.xmas-orbit{position:absolute;inset:0;pointer-events:none}
+.xmas-ring{z-index:15}
+.xmas-orbit{transform:rotate(var(--bearing))}
+.xmas-token{
+  position:absolute;width:32%;height:24%;left:34%;top:-26%;
+  transform:rotate(calc(-1 * var(--bearing)));
+  background:radial-gradient(ellipse,#8fdbff35,transparent 68%);
+}
+.xmas-token img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px #000) drop-shadow(0 0 8px #a9eaff66)}
+.gathering .xmas-orbit{animation:loadoutIn 2.78s cubic-bezier(.48,.02,.88,.55) var(--delay) both}
+@keyframes loadoutIn{
+  from{transform:rotate(var(--bearing)) scale(1)}
+  70%{opacity:1}
+  to{transform:rotate(calc(var(--bearing) + 560deg)) scale(0);opacity:0}
+}
+.gathering .xmas-ring:after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,#c6fcffbb 16%,transparent 69%);
+  animation:loadoutFlash 3.6s both;
+}
+@keyframes loadoutFlash{0%,65%{opacity:0;transform:scale(.12)}94%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(2)}}
+.xmas-monthly .monthly-winner-card .xmas-reveal{
+  width:min(54vh,100%);margin:12px auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;
+}
+.xmas-monthly .monthly-winner-card .xmas-reveal img{
+  width:100%!important;height:9vh!important;object-fit:contain;margin:0!important;
+  animation:xmasUnwrap .48s ease-out backwards!important;animation-delay:var(--unwrap)!important;
+}
+@keyframes xmasUnwrap{from{opacity:0;transform:scale(.2) translateY(12px)}to{opacity:1;transform:none}}
