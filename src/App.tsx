@@ -962,7 +962,7 @@ function NewYearBanner(){
         <h2 id="ny27-title">{pick("NOVO ANO.","NEW YEAR.")}<br/><span>{pick("NOVAS SKINS.","NEW SKINS.")}</span></h2>
         <div className="ny27-stats">
           {total && <strong className={total.length>7?"ny27-long":undefined}>{total}</strong>}
-          <span>{total && pick("EM ","IN ")}{count} {count===1 ? pick("GIVEAWAY ATIVO","ACTIVE GIVEAWAY") : pick("GIVEAWAYS ATIVOS","ACTIVE GIVEAWAYS")}</span>
+          <span>{total && pick("EM ","IN ")}<span className="ny27-count">{count}</span> {count===1 ? pick("GIVEAWAY ATIVO","ACTIVE GIVEAWAY") : pick("GIVEAWAYS ATIVOS","ACTIVE GIVEAWAYS")}</span>
         </div>
         <a href="./giveaways#ativos">{pick("VER GIVEAWAYS","VIEW GIVEAWAYS")} <span aria-hidden="true">→</span></a>
         <small>18+ · {pick("Consulta as condições de participação","Check participation requirements")}</small>

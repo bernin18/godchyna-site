@@ -43,6 +43,7 @@
 }
 .ny27-stats strong{font-size:4cqw;color:#14efa8}
 .ny27-stats strong.ny27-long{font-size:2.6cqw}
+.ny27-stats .ny27-count{color:#f5c453}
 .ny27 a{
   display:inline-flex;align-items:center;justify-content:center;gap:1cqw;
   font:800 1.32cqw/1 Inter,sans-serif;
