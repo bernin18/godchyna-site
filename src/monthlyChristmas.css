@@ -30,7 +30,7 @@
   flex-basis:var(--monthly-wheel-size)!important;
 }
 .xmas-monthly.monthly-giveaway-page.gathering .monthly-wheel-shell{
-  --monthly-wheel-size:min(59vmin,700px);
+  --monthly-wheel-size:min(62vmin,736px);
 }
 .xmas-monthly .monthly-wheel-shell:before{
   content:"";position:absolute;inset:-9px;border-radius:50%;pointer-events:none;
@@ -50,14 +50,15 @@
   --approach:clamp(0,calc((var(--progress) - .78) / .16),1);
   --drop:clamp(0,calc((var(--progress) - .94) / .06),1);
   --radius:calc((1 - var(--progress) * var(--progress)) * (1 - var(--drop)));
-  transform:translateY(calc(-15% * var(--approach) + 10% * var(--drop))) rotate(calc(var(--bearing) + var(--turn,0deg))) scale(var(--radius));
+  transform:translateY(calc(-11.55% * var(--approach) + 7.7% * var(--drop))) rotate(calc(var(--bearing) + var(--turn,0deg))) scale(var(--radius));
   opacity:clamp(0,calc((1 - var(--progress)) * 50),1);
 }
+.xmas-monthly.gathering .xmas-token{top:-24%}
 .xmas-monthly.gathering .xmas-token img{
   transform:scale(calc(1 + var(--approach) * 1.7 + var(--drop) * 3));
 }
 .xmas-sack{
-  display:none;position:absolute;width:26%;height:26%;left:37%;top:37%;
+  display:none;position:absolute;width:20%;height:20%;left:40%;top:40%;
   object-fit:contain;pointer-events:none;
 }
 .xmas-monthly.gathering .monthly-wheel-center{visibility:hidden}
