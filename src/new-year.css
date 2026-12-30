@@ -127,10 +127,10 @@
   to{transform:translate3d(0,calc(100vh + 24px),0) rotate(420deg)}
 }
 @media(max-width:767px){
-  .ny27-rain i:nth-child(n+33){display:none}
+  .ny27-rain i:nth-child(n+57){display:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .ny27-rain i:nth-child(n+25){display:none}
+  .ny27-rain i:nth-child(n+65){display:none}
   .ny27-rain i{
     animation-name:ny27-gold-drift;
     animation-duration:calc(var(--fall) * 1.6);

@@ -128,11 +128,11 @@ export default function NewYearSides(){
 export function GoldRain(){
   return (
     <div className="ny27-rain" aria-hidden="true">
-      {Array.from({length:84},(_,i)=>{
+      {Array.from({length:150},(_,i)=>{
         const duration=10+(i*7)%13;
         const phase=(i*43+17)%89/89;
         return <i key={i} style={{
-          left: ((i*37+9)%100)+"%",
+          left: ((i*37.17+9)%100)+"%",
           backgroundColor:gold[i%gold.length],
           width:(3+i%5)+"px",
           height:(2+i%3)+"px",
