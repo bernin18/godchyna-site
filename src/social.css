@@ -60,6 +60,12 @@
   box-shadow:0 0 16px rgba(88,101,242,.24);
 }
 
+.social-icons a.social-icon.faceit{
+  background:#ff5500;
+  border-color:#ff7633;
+  box-shadow:0 0 15px rgba(255,85,0,.22);
+}
+
 .social-icons a.social-icon:hover{
   color:inherit;
   transform:translateY(-2px) scale(1.06);

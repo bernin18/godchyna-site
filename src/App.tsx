@@ -29,6 +29,7 @@ const asset = (name: string) => `${import.meta.env.BASE_URL}${name}`;
 
 
 const socials = {
+  faceit: "https://www.faceit.com/pt/inv/bTYaKrg",
   twitch: "https://www.twitch.tv/godchyna",
   tiktok: "https://www.tiktok.com/@godchyna",
   instagram: "https://www.instagram.com/godchyna_/",
@@ -37,6 +38,7 @@ const socials = {
 };
 
 const socialIconUrls = {
+  faceit: "https://cdn.simpleicons.org/faceit/FFFFFF",
   instagram: "https://cdn.simpleicons.org/instagram/FFFFFF",
   twitch: "https://cdn.simpleicons.org/twitch/FFFFFF",
   tiktok: "https://cdn.simpleicons.org/tiktok/FFFFFF",
@@ -516,6 +518,8 @@ function BrandGlyph({network,className=""}:{network:SocialName;className?:string
 }
 
 function SocialIcons() {
+  const { pick } = useLanguage();
+  const faceitLabel = pick("Comunidade FACEIT", "FACEIT community");
   return (
     <div className="social-icons">
       <a className="social-icon instagram" href={socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><BrandGlyph network="instagram" /></a>
@@ -523,6 +527,7 @@ function SocialIcons() {
       <a className="social-icon tiktok" href={socials.tiktok} target="_blank" rel="noreferrer" aria-label="TikTok"><BrandGlyph network="tiktok" /></a>
       <a className="social-icon x" href={socials.x} target="_blank" rel="noreferrer" aria-label="X"><BrandGlyph network="x" /></a>
       <a className="social-icon discord" href={socials.discord} target="_blank" rel="noreferrer" aria-label="Discord"><BrandGlyph network="discord" /></a>
+      <a className="social-icon faceit" href={socials.faceit} target="_blank" rel="noopener noreferrer" aria-label={faceitLabel} title={faceitLabel}><BrandGlyph network="faceit" /></a>
     </div>
   );
 }
