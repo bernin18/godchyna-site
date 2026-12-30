@@ -13,7 +13,9 @@ import { parseParticipantInput, MAX_PARTICIPANT_MULTIPLIER, MAX_MONTHLY_PARTICIP
 import "./wheel.css";
 import "./monthlyChristmas.css";
 
-const SPIRAL_MS = 3600;
+// Natal-10s starts at 00:10 of the original track.
+const SPIRAL_MS = 40_000;
+const CHRISTMAS_SPIN_MS = SPIRAL_MS + 5_000;
 const christmasPalette = ["#10534c", "#872336", "#143949", "#a53342"];
 function christmasSectorColor(index: number, count: number) {
   // Close the circle with gold when the last sector would repeat the first.
@@ -879,6 +881,8 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
     monthlyDrawTimersRef.current.forEach(timer => window.clearTimeout(timer));
   }, []);
   const monthlyAudioRef = useRef<HTMLAudioElement | null>(null);
+  const christmasRingRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => () => { monthlyAudioRef.current?.pause(); }, []);
   const monthlyAudioStopTimeoutRef = useRef<number | null>(null);
   const [monthlyAudioMuted, setMonthlyAudioMuted] = useState(false);
   const [rotation, setRotation] = useState(0);
@@ -1584,7 +1588,7 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
     stopMonthlyGiveawayAudio();
 
     const track = new Audio(
-      wheelAsset("audio/Ravyn_Lenae_Love_Me_Not_00m21s-01m10s (1).mp3"),
+      wheelAsset(christmasTest ? "audio/Natal-10s.m4a" : "audio/Ravyn_Lenae_Love_Me_Not_00m21s-01m10s (1).mp3"),
     );
     track.preload = "auto";
     track.volume = 0.38;
@@ -3730,13 +3734,13 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
       }));
     }
 
-    monthlyDrawTimersRef.current.push(window.setTimeout(() => {
+    const launchRotor = () => {
       if (monthlyDrawRef.current !== draw) return;
       setMonthlyKnifeDocked(true);
       setMonthlyKnifeFlightStyle(null);
       setMonthlyLaunching(false);
       setMonthlySpinning(true);
-      startMonthlyGiveawayAudio();
+      if (!christmasTest) startMonthlyGiveawayAudio();
       window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
         if (monthlyDrawRef.current !== draw) return;
         setMonthlyWheelRotation(draw.finalRotation);
@@ -3758,7 +3762,43 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
           ));
         }, MONTHLY_SPIN_DURATION_MS + 500));
       }));
-    }, christmasTest ? SPIRAL_MS : sourceRect ? 1000 : 250));
+    };
+    if (!christmasTest) {
+      monthlyDrawTimersRef.current.push(window.setTimeout(launchRotor, sourceRect ? 1000 : 250));
+      return;
+    }
+
+    startMonthlyGiveawayAudio();
+    let track = monthlyAudioRef.current;
+    let lastAdvance = performance.now();
+    let elapsed = 0;
+    const tick = () => {
+      if (monthlyDrawRef.current !== draw) return;
+      const now = performance.now();
+      if (track && monthlyAudioRef.current === track && !track.error && track.currentTime * 1000 > elapsed) {
+        elapsed = track.currentTime * 1000;
+        lastAdvance = now;
+      } else if (!track || track.error || monthlyAudioRef.current !== track || now - lastAdvance > 6000) {
+        // A muted rehearsal or failed download must never lock the admin screen.
+        if (track) {
+          track.pause();
+          if (monthlyAudioRef.current === track) monthlyAudioRef.current = null;
+          track = null;
+        }
+        elapsed += now - lastAdvance;
+        lastAdvance = now;
+      }
+      const ring = christmasRingRef.current;
+      if (ring) {
+        const progress = Math.min(1, elapsed / SPIRAL_MS);
+        ring.style.setProperty("--turn", (1080 * (.55 * progress + .45 * progress ** 2)) + "deg");
+        ring.style.setProperty("--time", String(progress));
+        ring.style.setProperty("--flash-time", (SPIRAL_MS - elapsed) + "ms");
+      }
+      if (elapsed >= CHRISTMAS_SPIN_MS) launchRotor();
+      else window.requestAnimationFrame(tick);
+    };
+    window.requestAnimationFrame(tick);
   }
 
   const soundToggle = (
@@ -3933,9 +3973,9 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
           <MonthlyDrawWheel
             segments={christmasTest ? monthlyWheelSegments.map((s,i)=>({...s,color:christmasSectorColor(i,monthlyWheelSegments.length)})) : monthlyWheelSegments}
             ornaments={christmasTest && !monthlyKnifeDocked ? (
-              <div className="xmas-ring" aria-hidden="true">
+              <div ref={christmasRingRef} className="xmas-ring" aria-hidden="true">
                 {christmasSkins.map(([file,name],i)=>(
-                  <div className="xmas-orbit" key={file} style={{"--bearing":(i*40)+"deg","--delay":(i*85)+"ms"} as CSSProperties}>
+                  <div className="xmas-orbit" key={file} style={{"--bearing":(i*40)+"deg","--arrival":.9+i*.0125} as CSSProperties}>
                     <div className="xmas-token"><img src={wheelAsset(file)} alt={name}/></div>
                   </div>
                 ))}
