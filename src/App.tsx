@@ -1,5 +1,4 @@
 import MaintenanceGate from "./MaintenanceGate";
-import ChristmasCountdown, { ChristmasSnow, ChristmasOrnaments, CHRISTMAS_DEADLINE } from "./ChristmasCountdown";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeftRight,
@@ -26,29 +25,6 @@ import "./extra-pages.css";
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}${name}`;
 
-
-// Christmas garland section separators use the three existing tinsel assets.
-// Phase-shifted waves make the red, gold and green strands cross like a braid.
-// Repeat the original high-resolution PNG without distorting its proportions.
-// On phones, CSS displays a single tile; larger screens show three joined tiles.
-function ChristmasGarlandDivider({ header=false }: { header?:boolean }) {
-  return (
-    <div className={`christmas-garland-divider${header?" christmas-garland-header":""}`} aria-hidden="true">
-      <div className="christmas-garland-strip">
-        {Array.from({length:header ? 4 : 3}, (_,index) => (
-          <img
-            key={index}
-            className="christmas-garland-image"
-            src={asset("godchyna_grinalda_natal_transparente.png")}
-            alt=""
-            loading={header?"eager":"lazy"}
-            decoding="async"
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 const socials = {
   twitch: "https://www.twitch.tv/godchyna",
@@ -269,9 +245,8 @@ const giveaways:Giveaway[] = [
     price:"$800",
     minDeposit:"€10",
     image:"godchyna_arsenal_natal_png_real.png",
-    imageAlt:"Loadout completo de Natal GODCHYNA com nove skins CS2",
+    imageAlt:"Loadout branco completo com nove skins CS2",
     galleryImages:[
-      {src:"godchyna_arsenal_natal_png_real.png",alt:"Conjunto completo com as nove skins CS2 do giveaway"},
       {src:"glock trace.png",alt:"Glock Trace Lock Factory New",name:"Glock | Trace Lock",condition:"Factory New (FN)"},
       {src:"usp print.webp",alt:"USP-S Printstream Field-Tested",name:"USP-S | Printstream",condition:"Field-Tested (FT)"},
       {src:"m4a1 printstream.webp",alt:"M4A1-S Printstream Field-Tested",name:"M4A1-S | Printstream",condition:"Field-Tested (FT)"},
@@ -289,10 +264,9 @@ const giveaways:Giveaway[] = [
     requiresProof:true,
     startDate:"18/11/26",
     drawDate:"30/12/2026",
-    // Use the exact same 23:59 clock and timezone as the Christmas hero.
-    deadlineTimestamp:CHRISTMAS_DEADLINE,
-    warningPt:"Para participares, envia a prova de depósito pelo Discord. Sem essa prova, não estarás elegível para o giveaway!",
-    warningEn:"To enter, send proof of your deposit via Discord. Without that proof, you won't be eligible for the giveaway!",
+    deliveredDate:"30/12/2026",
+    winnerName:"Bush(PT)",
+    deadlineTimestamp:Date.parse("2026-12-30T14:27:20.205Z"),
   },
   {
     id:"bayonet-lore-gloves-omega",
@@ -497,6 +471,7 @@ function getGiveawayDrawTimestamp(giveaway:Giveaway){
 }
 
 function isGiveawayDrawReached(giveaway:Giveaway,now=Date.now()){
+  if(giveaway.deliveredDate) return true;
   const target=getGiveawayDrawTimestamp(giveaway);
   return target!==null && now>=target;
 }
@@ -526,11 +501,10 @@ function GiveawayCountdown({giveaway}:{giveaway:Giveaway}){
   return <span className="giveaway-countdown"><b>{pick("TERMINA EM","ENDS IN")}</b><strong>{days>0?days+"d "+clock:clock}</strong></span>;
 }
 
-function Brand({ festive=false }: { festive?:boolean } = {}) {
+function Brand() {
   return (
-    <a className={festive?"brand brand-christmas":"brand"} href="./">
+    <a className="brand" href="./">
       CHYNA
-      {festive && <img className="brand-santa-hat" src={asset("chyna-santa-hat.svg")} alt="" aria-hidden="true" />}
     </a>
   );
 }
@@ -697,7 +671,7 @@ function Header() {
     }
   }
   return (
-    <header className={isHome?"topbar topbar-christmas":"topbar"}>
+    <header className="topbar">
       <div className="topbar-inner">
         <div
           className="brand-lockup"
@@ -710,7 +684,7 @@ function Header() {
             paddingTop:"8px",
           }}
         >
-          <Brand festive />
+          <Brand />
           <span
             className="brand-beta"
             style={{
@@ -766,7 +740,6 @@ function Header() {
           {open ? <X/> : <Menu/>}
         </button>
       </div>
-      {isHome && <ChristmasGarlandDivider header />}
     </header>
   );
 }
@@ -806,7 +779,6 @@ function PartnerCard({partner}:{partner:typeof partners[number]}) {
 function GiveawayCard({giveaway}:{giveaway:Giveaway}) {
   const { pick } = useLanguage();
   const isTopskin=giveaway.provider==="topskin";
-  const isChristmasLoadout=giveaway.id==="christmas-loadout-2026";
   const isKitGiveaway=giveaway.id==="bayonet-lore-gloves-omega";
   const isWildfire=giveaway.id==="awp-wildfire";
   const isTiger=giveaway.id==="survival-tiger-tooth";
@@ -842,13 +814,9 @@ function GiveawayCard({giveaway}:{giveaway:Giveaway}) {
 
   const hasGallery=galleryImages.length>1;
   const activeGalleryImage=galleryImages[galleryIndex] ?? galleryImages[0];
-  const galleryName=isChristmasLoadout && galleryIndex>0
-    ? activeGalleryImage.name ?? giveaway.title
-    : giveaway.title;
-  const galleryCondition=isChristmasLoadout && galleryIndex>0
-    ? activeGalleryImage.condition ?? ""
-    : giveaway.condition;
-  const galleryPrice=isChristmasLoadout && galleryIndex>0 ? "" : formatGiveawayPrice(giveaway.price);
+  const galleryName=giveaway.title;
+  const galleryCondition=giveaway.condition;
+  const galleryPrice=formatGiveawayPrice(giveaway.price);
 
   const changeGallery=(direction:number)=>{
     setGalleryIndex(current=>(current+direction+galleryImages.length)%galleryImages.length);
@@ -856,14 +824,7 @@ function GiveawayCard({giveaway}:{giveaway:Giveaway}) {
 
   return (
     <article className={`giveaway-card giveaway-${giveaway.provider} giveaway-${giveaway.id}`}>
-      <div className={`knife-stage${isChristmasLoadout?" loadout-stage":""}${isChristmasLoadout && galleryIndex===0?" loadout-stage-all":""}${isChristmasLoadout && galleryIndex>0?" loadout-stage-single":""}${isWildfire?" wildfire-stage":""}${isTiger?" tiger-stage":""}${isLotus?" lotus-stage":""}${isEmerald?" emerald-stage":""}${isKukriSlaughter?" kukri-slaughter-stage":""}${isNewCsgoDrop?" new-csgo-stage":""}${isKitGiveaway?" kit-stage rare-stage":""}`}>
-        {isChristmasLoadout && galleryIndex===0 && (
-          <div
-            className="loadout-stage-backdrop"
-            style={{ backgroundImage: `url("${asset(activeGalleryImage.src)}")` }}
-            aria-hidden="true"
-          />
-        )}
+      <div className={`knife-stage${isWildfire?" wildfire-stage":""}${isTiger?" tiger-stage":""}${isLotus?" lotus-stage":""}${isEmerald?" emerald-stage":""}${isKukriSlaughter?" kukri-slaughter-stage":""}${isNewCsgoDrop?" new-csgo-stage":""}${isKitGiveaway?" kit-stage rare-stage":""}`}>
         <div className="knife-ambient-glow" />
         <div className="knife-shine" />
         <div className="knife-sparkle sparkle-1" />
@@ -880,7 +841,7 @@ function GiveawayCard({giveaway}:{giveaway:Giveaway}) {
           </button>
         )}
         <img
-          className={`giveaway-prize-image giveaway-preview-trigger${isChristmasLoadout?" loadout-gallery-image":""}${isKitGiveaway?` kit-gallery-image kit-gallery-image-${galleryIndex}`:""}${isWildfire && galleryIndex===0?" wildfire-arms-image stage-image-static":""}${isWildfire && galleryIndex>0?" stage-image-floating":""}${isTiger && galleryIndex===0?" tiger-single-image stage-image-floating":""}${isTiger && galleryIndex>0?" tiger-arms-image stage-image-static":""}${isUrsus && galleryIndex===0?" ursus-single-image stage-image-floating":""}${isUrsus && galleryIndex>0?" ursus-arms-image":""}${isLotus && galleryIndex===0?" lotus-single-image stage-image-floating":""}${isLotus && galleryIndex>0?" lotus-arms-image stage-image-static":""}${isEmerald && galleryIndex===0?" hydra-single-image stage-image-floating":""}${isEmerald && galleryIndex>0?" hydra-arms-image stage-image-static":""}${isKukriSlaughter && galleryIndex===0?" kukri-single-image stage-image-floating":""}${isKukriSlaughter && galleryIndex>0?" kukri-arms-image stage-image-static":""}${isNewCsgoDrop && galleryIndex===0?" new-csgo-single stage-image-floating":""}${isNewCsgoDrop && galleryIndex>0?" new-csgo-arms stage-image-static":""}${isKitGiveaway && galleryIndex===0?" stage-image-static":""}${isKitGiveaway && galleryIndex>0?" stage-image-floating":""}`}
+          className={`giveaway-prize-image giveaway-preview-trigger${isKitGiveaway?` kit-gallery-image kit-gallery-image-${galleryIndex}`:""}${isWildfire && galleryIndex===0?" wildfire-arms-image stage-image-static":""}${isWildfire && galleryIndex>0?" stage-image-floating":""}${isTiger && galleryIndex===0?" tiger-single-image stage-image-floating":""}${isTiger && galleryIndex>0?" tiger-arms-image stage-image-static":""}${isUrsus && galleryIndex===0?" ursus-single-image stage-image-floating":""}${isUrsus && galleryIndex>0?" ursus-arms-image":""}${isLotus && galleryIndex===0?" lotus-single-image stage-image-floating":""}${isLotus && galleryIndex>0?" lotus-arms-image stage-image-static":""}${isEmerald && galleryIndex===0?" hydra-single-image stage-image-floating":""}${isEmerald && galleryIndex>0?" hydra-arms-image stage-image-static":""}${isKukriSlaughter && galleryIndex===0?" kukri-single-image stage-image-floating":""}${isKukriSlaughter && galleryIndex>0?" kukri-arms-image stage-image-static":""}${isNewCsgoDrop && galleryIndex===0?" new-csgo-single stage-image-floating":""}${isNewCsgoDrop && galleryIndex>0?" new-csgo-arms stage-image-static":""}${isKitGiveaway && galleryIndex===0?" stage-image-static":""}${isKitGiveaway && galleryIndex>0?" stage-image-floating":""}`}
           src={asset(activeGalleryImage.src)}
           alt={activeGalleryImage.alt}
           role="button"
@@ -983,9 +944,6 @@ function GiveawayCard({giveaway}:{giveaway:Giveaway}) {
 }
 
 function sortActiveGiveawaysByValue(a:Giveaway,b:Giveaway){
-  // Christmas loadout is always first, regardless of its price.
-  if(a.id==="christmas-loadout-2026") return b.id==="christmas-loadout-2026"?0:-1;
-  if(b.id==="christmas-loadout-2026") return 1;
   const amount=(giveaway:Giveaway)=>Number(giveaway.price.replace(/[^\d.]/g,""))||0;
   return amount(b)-amount(a);
 }
@@ -1048,7 +1006,7 @@ function ActiveGiveawayPopup(){
 
   useEffect(()=>{
     if(launchRef.current===null){
-      const active=giveaways.filter(item=>item.id!=="christmas-loadout-2026" && item.enabled!==false && !isGiveawayDrawReached(item,Date.now()));
+      const active=giveaways.filter(item=>item.enabled!==false && !isGiveawayDrawReached(item,Date.now()));
       const navEntry=window.performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
       const isRefresh=navEntry?.type==="reload";
       let isInternalNavigation=false;
@@ -1465,8 +1423,7 @@ function Home(){
   return (
     <>
       <Header/>
-      <main className="christmas-home">
-        <ChristmasCountdown/>
+      <main id="inicio">
         <section
           className="hero"
           style={{
@@ -1502,7 +1459,6 @@ function Home(){
             <StreamStatus />
           </div>
         </section>
-        <ChristmasGarlandDivider />
 
         <section className="section skins-section">
           <div className="skins-copy">
@@ -1523,22 +1479,18 @@ function Home(){
             </div>
           </div>
         </section>
-        <ChristmasGarlandDivider />
 
         <ReputationSection />
-        <ChristmasGarlandDivider />
 
         <section id="parcerias" className="section">
           <header className="section-title"><h2>{pick("PARCERIAS","PARTNERS")}</h2><p>{pick("Usa os meus códigos e apoia o canal!","Use my codes and support the channel!")}</p></header>
           <div className="partners-grid">{partners.map(p=><PartnerCard key={p.name} partner={p}/>)}</div>
         </section>
-        <ChristmasGarlandDivider />
 
         <section id="giveaway" className="section">
           <header className="section-title"><h2>{pick("GIVEAWAYS EM CURSO","ACTIVE GIVEAWAYS")}</h2><p>{pick("Participa e tem a oportunidade de ganhar!","Enter for a chance to win!")}</p></header>
           <HomeGiveawayRotator/>
         </section>
-        <ChristmasGarlandDivider />
       </main>
       <Footer/>
     </>
@@ -1594,6 +1546,7 @@ function DeliveredGiveaways({now}:{now:number}){
         </article>
 
         {autoDelivered.map(giveaway=>{
+          const isLoadout=giveaway.id==="christmas-loadout-2026";
           const isEmeraldDelivered=giveaway.id==="hydra-gloves-emerald";
           const isComboDelivered=giveaway.id==="bayonet-lore-gloves-omega";
           const isLotusDelivered=giveaway.id==="m4a1s-black-lotus";
@@ -1609,7 +1562,7 @@ function DeliveredGiveaways({now}:{now:number}){
           return (
             <article className="delivered-giveaway-card" key={"auto-delivered-"+giveaway.id}>
               <div className="delivered-clip-wrap">
-                {deliveredWinner && !isComboDelivered ? (
+                {deliveredWinner && !isComboDelivered && !isLoadout ? (
                   <div className={`delivered-history-preview${isLotusDelivered ? " delivered-history-lotus" : ""}`} aria-label={pick("Resumo do giveaway entregue","Delivered giveaway summary")}>
                     <div className="delivered-history-smoke" aria-hidden="true" />
                     <div className="delivered-history-art" aria-hidden="true">
@@ -1641,7 +1594,13 @@ function DeliveredGiveaways({now}:{now:number}){
                 )}
                 <div className="delivered-prize-visual">
                   <div className="delivered-prize-glow" />
-                  <img src={asset(deliveredImage)} alt={giveaway.imageAlt} />
+                  {isLoadout ? (
+                    <div className="delivered-loadout-grid" role="img" aria-label={giveaway.imageAlt}>
+                      {giveaway.galleryImages?.map(skin=>(
+                        <img key={skin.src} src={asset(skin.src)} alt="" loading="lazy" />
+                      ))}
+                    </div>
+                  ) : <img src={asset(deliveredImage)} alt={giveaway.imageAlt} />}
                 </div>
                 <div className="delivered-prize-copy">
                   <h3>{isComboDelivered ? <>Sport Gloves ★ <span style={{color:"#f4bf2f"}}>Omega FT</span> &amp; Bayonet ★ <span style={{color:"#f4bf2f"}}>Lore FT</span></> : giveaway.title}</h3>
@@ -1995,7 +1954,7 @@ function StorePage(){
 
             <div className="store-content">
               <section id="store-skins" className="store-category-section">
-                <header className="store-category-heading store-category-heading-wallet store-christmas-heading">
+                <header className="store-category-heading store-category-heading-wallet">
                   <div>
                     <h2>SKINS</h2>
                   </div>
@@ -2014,24 +1973,6 @@ function StorePage(){
                       </div>
                     </div>
                   </div>
-                  <img
-                    className="store-christmas-snow"
-                    src={asset("Neve.png")}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                  />
-                  <img
-                    className="store-christmas-santa"
-                    src={asset("pai natal.png")}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                  />
                 </header>
 
                 <section className="store-grid" aria-label={pick("Skins da loja","Shop skins")}>
@@ -2371,5 +2312,5 @@ function RoutedSite(){
 }
 
 export default function App(){
-  return <MaintenanceGate><RoutedSite/><ChristmasSnow/><ChristmasOrnaments/></MaintenanceGate>;
+  return <MaintenanceGate><RoutedSite/></MaintenanceGate>;
 }
