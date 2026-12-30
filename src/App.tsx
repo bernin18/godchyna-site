@@ -673,29 +673,8 @@ function Header() {
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        <div
-          className="brand-lockup"
-          style={{
-            position:"relative",
-            display:"inline-flex",
-            flexDirection:"row",
-            alignItems:"center",
-            justifyContent:"center",
-            paddingTop:"8px",
-          }}
-        >
+        <div className="brand-lockup">
           <Brand />
-          <span
-            className="brand-beta"
-            style={{
-              position:"absolute",
-              top:"-3px",
-              left:"1px",
-              margin:0,
-            }}
-          >
-            BETA
-          </span>
         </div>
         <nav className={open ? "nav open" : "nav"}>
           <a className={isHome?"active":""} href="./#inicio" onClick={()=>setOpen(false)}>{pick("INÍCIO","HOME")}</a>
