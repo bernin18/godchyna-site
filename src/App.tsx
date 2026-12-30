@@ -240,12 +240,12 @@ const giveaways:Giveaway[] = [
   {
     id:"christmas-loadout-2026",
     enabled:true,
-    title:"Loadout branco completo",
+    title:"Christmas 2026",
     condition:"",
     price:"$800",
     minDeposit:"€10",
     image:"godchyna_arsenal_natal_png_real.png",
-    imageAlt:"Loadout branco completo com nove skins CS2",
+    imageAlt:"Christmas 2026 — 9 skins CS2",
     galleryImages:[
       {src:"glock trace.png",alt:"Glock Trace Lock Factory New",name:"Glock | Trace Lock",condition:"Factory New (FN)"},
       {src:"usp print.webp",alt:"USP-S Printstream Field-Tested",name:"USP-S | Printstream",condition:"Field-Tested (FT)"},
