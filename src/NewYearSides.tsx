@@ -137,7 +137,6 @@ export function GoldRain(){
           width:(3+i%5)+"px",
           height:(2+i%3)+"px",
           opacity:.55+(i%5)*.1,
-          "--rest": (phase*100)+"%",
           "--fall":duration+"s",
           "--offset":(-duration*phase)+"s",
           "--drift":((i%2?1:-1)*(18+i%39))+"px"

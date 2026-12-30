@@ -115,7 +115,11 @@
   border-radius:35%;
   box-shadow:0 0 5px #ffba3980;
   pointer-events:none;
-  animation:ny27-gold-fall var(--fall) linear var(--offset) infinite;
+  animation-name:ny27-gold-fall;
+  animation-duration:var(--fall);
+  animation-delay:var(--offset);
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
 }
 @keyframes ny27-gold-fall{
   from{transform:translate3d(0,0,0) rotate(0deg)}
@@ -126,5 +130,14 @@
   .ny27-rain i:nth-child(n+33){display:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .ny27-rain i{animation:none;top:var(--rest);transform:rotate(30deg)}
+  .ny27-rain i:nth-child(n+25){display:none}
+  .ny27-rain i{
+    animation-name:ny27-gold-drift;
+    animation-duration:calc(var(--fall) * 1.6);
+    animation-delay:calc(var(--offset) * 1.6);
+  }
+}
+@keyframes ny27-gold-drift{
+  from{transform:translateY(0)}
+  to{transform:translateY(calc(100vh + 24px))}
 }
