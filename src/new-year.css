@@ -50,8 +50,36 @@
   color:#031811;
   background:linear-gradient(90deg,#12eca4 0%,#36f0ab 30%,#f9d36a 70%,#f5bf43 100%);
   padding:0 1.85cqw;height:3.55cqw;border-radius:.4cqw;
-  box-shadow:-8px 0 18px -5px #15e9a45c,8px 0 18px -5px #f5bf435c;
+  position:relative;
   transition:filter .2s,box-shadow .2s;
+}
+.ny27 a::before,.ny27 a::after{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  pointer-events:none;
+  border-radius:inherit;
+  box-shadow:0 0 0 1px currentColor,0 0 9px 2px currentColor,0 0 24px 3px currentColor;
+  animation:ny27-button-pulse 2.2s ease-in-out infinite;
+}
+.ny27 a::before{
+  color:#25f4ab;
+  clip-path:inset(-36px 50% -36px -36px);
+}
+.ny27 a::after{
+  color:#ffca49;
+  clip-path:inset(-36px -36px -36px 50%);
+}
+@keyframes ny27-button-pulse{
+  0%,100%{opacity:.12}
+  50%{opacity:.88}
+}
+@media(prefers-reduced-motion:reduce){
+  .ny27 a::before,.ny27 a::after{animation-duration:4s;animation-name:ny27-button-soft}
+}
+@keyframes ny27-button-soft{
+  0%,100%{opacity:.24}
+  50%{opacity:.66}
 }
 .ny27 a span{font-size:1.6em;font-weight:600}
 .ny27 a:hover,.ny27 a:focus-visible{filter:brightness(1.09);box-shadow:-10px 0 24px -4px #15e9a480,10px 0 24px -4px #f5bf4380}
