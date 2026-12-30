@@ -21,7 +21,6 @@
   justify-content:center;
   padding-top:2.4cqw;
 }
-.ny27-tag{font:800 1.12cqw/1.2 Inter,sans-serif;letter-spacing:.32em;color:#36efb2;margin-bottom:1.1cqw}
 .ny27 h2,.ny27-stats strong{
   font:italic 900 4.45cqw/.96 "Exo 2",sans-serif;
   letter-spacing:-.04em;
@@ -68,7 +67,6 @@
     position:relative;inset:auto;width:100%;
     padding:50cqw 12px 20px;align-items:center;text-align:center;
   }
-  .ny27-tag{font-size:clamp(10px,2.7cqw,13px);margin-bottom:10px}
   .ny27 h2{font-size:clamp(30px,10.5cqw,54px)}
   .ny27-stats{font-size:clamp(11px,3cqw,15px);gap:6px 10px;margin:14px 0;justify-content:center}
   .ny27-stats strong{font-size:clamp(26px,8.5cqw,42px)}

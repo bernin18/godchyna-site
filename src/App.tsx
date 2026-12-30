@@ -958,7 +958,6 @@ function NewYearBanner(){
     <section className="ny27" aria-labelledby="ny27-title">
       <img className="ny27-art" src={asset("new-year-2027.webp")} width="2172" height="724" alt="" />
       <div className="ny27-copy">
-        <div className="ny27-tag">GODCHYNA · NEW YEAR</div>
         <h2 id="ny27-title">{pick("NOVO ANO.","NEW YEAR.")}<br/><span>{pick("NOVAS SKINS.","NEW SKINS.")}</span></h2>
         <div className="ny27-stats">
           {total && <strong className={total.length>7?"ny27-long":undefined}>{total}</strong>}
