@@ -3974,6 +3974,8 @@ export default function WheelPage({ Header, Footer }: WheelPageProps) {
             segments={christmasTest ? monthlyWheelSegments.map((s,i)=>({...s,color:christmasSectorColor(i,monthlyWheelSegments.length)})) : monthlyWheelSegments}
             ornaments={christmasTest && !monthlyKnifeDocked ? (
               <div ref={christmasRingRef} className="xmas-ring" aria-hidden="true">
+                <img className="xmas-sack" src={wheelAsset("Saco de prendas de Natal aberto.png")} alt=""/>
+                <img className="xmas-sack xmas-sack-front" src={wheelAsset("Saco de prendas de Natal aberto.png")} alt=""/>
                 {christmasSkins.map(([file,name],i)=>(
                   <div className="xmas-orbit" key={file} style={{"--bearing":(i*40)+"deg","--arrival":.9+i*.0125} as CSSProperties}>
                     <div className="xmas-token"><img src={wheelAsset(file)} alt={name}/></div>

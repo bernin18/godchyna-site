@@ -47,10 +47,37 @@
 .xmas-token img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px #000) drop-shadow(0 0 8px #a9eaff66)}
 .xmas-monthly.gathering .xmas-orbit{
   --progress:clamp(0,calc(var(--time,0) / var(--arrival)),1);
-  transform:rotate(calc(var(--bearing) + var(--turn,0deg))) scale(calc(1 - var(--progress) * var(--progress)));
-  opacity:clamp(0,calc((1 - var(--progress)) * 9),1);
+  --approach:clamp(0,calc((var(--progress) - .78) / .16),1);
+  --drop:clamp(0,calc((var(--progress) - .94) / .06),1);
+  --radius:calc((1 - var(--progress) * var(--progress)) * (1 - var(--drop)));
+  transform:translateY(calc(-15% * var(--approach) + 10% * var(--drop))) rotate(calc(var(--bearing) + var(--turn,0deg))) scale(var(--radius));
+  opacity:clamp(0,calc((1 - var(--progress)) * 50),1);
+}
+.xmas-monthly.gathering .xmas-token img{
+  transform:scale(calc(1 + var(--approach) * 1.7 + var(--drop) * 3));
+}
+.xmas-sack{
+  display:none;position:absolute;width:26%;height:26%;left:37%;top:37%;
+  object-fit:contain;pointer-events:none;
+}
+.xmas-monthly.gathering .monthly-wheel-center{visibility:hidden}
+.xmas-monthly.gathering .xmas-sack{
+  display:block;
+  animation:sackIntoLight 5s ease-in-out var(--flash-time,40s) both paused;
+}
+.xmas-sack:not(.xmas-sack-front){filter:drop-shadow(0 5px 12px #0009) drop-shadow(0 0 14px #ffd77d66)}
+.xmas-sack-front{
+  z-index:2;
+  clip-path:polygon(0 20%,21% 23%,27% 28%,38% 32%,50% 34%,62% 32%,73% 28%,79% 23%,100% 20%,100% 100%,0 100%);
+}
+@keyframes sackIntoLight{
+  0%{opacity:1;transform:scale(1)}
+  48%{opacity:1;transform:scale(1.07)}
+  74%,100%{opacity:0;transform:scale(.3)}
+
 }
 .xmas-monthly.gathering .xmas-ring:after{
+  z-index:3;
   content:"";position:absolute;inset:-50%;border-radius:50%;
   background:radial-gradient(circle,#fff 0%,#c6fcffbb 16%,transparent 69%);
   animation:loadoutFlash 5s ease-in-out var(--flash-time,40s) both paused;
