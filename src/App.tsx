@@ -23,6 +23,7 @@ import { useLanguage } from "./i18n";
 import "./about.css";
 import "./extra-pages.css";
 import "./new-year.css";
+import NewYearSides from "./NewYearSides";
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}${name}`;
 
@@ -1443,6 +1444,7 @@ function Home(){
   return (
     <>
       <Header/>
+      <NewYearSides/>
       <main id="inicio">
         <NewYearBanner/>
         <section

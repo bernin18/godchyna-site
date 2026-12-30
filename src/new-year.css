@@ -74,3 +74,19 @@
   .ny27 a{height:45px;padding:0 25px;font-size:14px;gap:12px;border-radius:6px}
   .ny27 small{margin-top:10px;font-size:11px}
 }
+
+/* Keep the canvases outside the 1600px home content, even on scroll. */
+.ny27-side{
+  position:fixed;
+  top:75px;
+  width:max(0px,calc(50% - 804px));
+  height:calc(100% - 75px);
+  z-index:1;
+  pointer-events:none;
+  mask-image:linear-gradient(transparent,#000 5%,#000 96%,transparent);
+}
+.ny27-left{left:0}
+.ny27-right{right:0}
+@media(max-width:1691px),(prefers-reduced-motion:reduce){
+  .ny27-side{display:none}
+}
