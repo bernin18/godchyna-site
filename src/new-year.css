@@ -1,0 +1,78 @@
+.ny27{
+  container-type:inline-size;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  width:min(1600px,calc(100% - 24px));
+  margin:10px auto;
+  aspect-ratio:3;
+  background:#010e09;
+  border-radius:1.5vw;
+  color:#fff;
+}
+.ny27-art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.ny27-copy{
+  position:absolute;
+  inset:0 auto 0 5.6%;
+  width:32%;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  padding-top:2.4cqw;
+}
+.ny27-tag{font:800 1.12cqw/1.2 Inter,sans-serif;letter-spacing:.32em;color:#36efb2;margin-bottom:1.1cqw}
+.ny27 h2,.ny27-stats strong{
+  font:italic 900 4.45cqw/.96 "Exo 2",sans-serif;
+  letter-spacing:-.04em;
+  white-space:nowrap;
+  margin:0;
+}
+.ny27 h2 span{
+  background:linear-gradient(#ffedb0,#eeb630);
+  background-clip:text;
+  color:transparent;
+  padding-right:.12em;
+}
+.ny27-stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.35cqw .95cqw;
+  align-items:center;
+  margin:1.55cqw 0;
+  font:800 1.33cqw/1.15 Inter,sans-serif;
+}
+.ny27-stats strong{font-size:4cqw;color:#14efa8}
+.ny27-stats strong.ny27-long{font-size:2.6cqw}
+.ny27 a{
+  display:inline-flex;align-items:center;justify-content:center;gap:1cqw;
+  font:800 1.32cqw/1 Inter,sans-serif;
+  color:#031811;background:#12eca4;
+  padding:0 1.85cqw;height:3.55cqw;border-radius:.4cqw;
+  transition:background .2s,box-shadow .2s;
+}
+.ny27 a span{font-size:1.6em;font-weight:600}
+.ny27 a:hover,.ny27 a:focus-visible{background:#52ffc0;box-shadow:0 0 22px #15e9a444}
+.ny27 small{font:500 max(10px,1cqw)/1.3 Inter,sans-serif;margin-top:.9cqw;color:#efece2}
+@media(max-width:850px){
+  .ny27{
+    width:min(550px,calc(100% - 24px));aspect-ratio:auto;
+    border:1px solid #be9b4c;border-radius:16px;
+  }
+  .ny27-art{
+    inset:0 0 auto auto;width:158%;height:auto;max-width:none;
+    transform:translate(1%,-2%);
+    mask-image:linear-gradient(black 82%,transparent 98%);
+  }
+  .ny27-copy{
+    position:relative;inset:auto;width:100%;
+    padding:50cqw 12px 20px;align-items:center;text-align:center;
+  }
+  .ny27-tag{font-size:clamp(10px,2.7cqw,13px);margin-bottom:10px}
+  .ny27 h2{font-size:clamp(30px,10.5cqw,54px)}
+  .ny27-stats{font-size:clamp(11px,3cqw,15px);gap:6px 10px;margin:14px 0;justify-content:center}
+  .ny27-stats strong{font-size:clamp(26px,8.5cqw,42px)}
+  .ny27-stats strong.ny27-long{font-size:6cqw}
+  .ny27 a{height:45px;padding:0 25px;font-size:14px;gap:12px;border-radius:6px}
+  .ny27 small{margin-top:10px;font-size:11px}
+}

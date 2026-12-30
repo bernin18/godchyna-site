@@ -22,6 +22,7 @@ import { supabase } from "./supabase";
 import { useLanguage } from "./i18n";
 import "./about.css";
 import "./extra-pages.css";
+import "./new-year.css";
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}${name}`;
 
@@ -927,12 +928,53 @@ function sortActiveGiveawaysByValue(a:Giveaway,b:Giveaway){
   return amount(b)-amount(a);
 }
 
+function activeGiveawaysAt(now:number){
+  return giveaways
+    .filter(giveaway=>giveaway.enabled!==false && !isGiveawayDrawReached(giveaway,now))
+    .sort(sortActiveGiveawaysByValue);
+}
+
+function campaignTotal(items:Giveaway[],lang:string){
+  const amounts=new Map<string,number>();
+  for(const item of items){
+    const price=formatGiveawayPrice(item.price);
+    const match=/^([$€])(\d+)$/.exec(price);
+    if(!match) return "";
+    amounts.set(match[1],(amounts.get(match[1]) ?? 0)+Number(match[2]));
+  }
+  return Array.from(amounts,([symbol,value])=>
+    symbol+String(value).replace(/\B(?=(\d{3})+(?!\d))/g,lang==="pt"?".":",")
+  ).join(" + ");
+}
+
+function NewYearBanner(){
+  const {lang,pick}=useLanguage();
+  const now=useNowTick();
+  const active=activeGiveawaysAt(now);
+  const count=active.length;
+  if(!count) return null;
+  const total=campaignTotal(active,lang);
+  return (
+    <section className="ny27" aria-labelledby="ny27-title">
+      <img className="ny27-art" src={asset("new-year-2027.webp")} width="2172" height="724" alt="" />
+      <div className="ny27-copy">
+        <div className="ny27-tag">GODCHYNA · NEW YEAR</div>
+        <h2 id="ny27-title">{pick("NOVO ANO.","NEW YEAR.")}<br/><span>{pick("NOVAS SKINS.","NEW SKINS.")}</span></h2>
+        <div className="ny27-stats">
+          {total && <strong className={total.length>7?"ny27-long":undefined}>{total}</strong>}
+          <span>{total && pick("EM ","IN ")}{count} {count===1 ? pick("GIVEAWAY ATIVO","ACTIVE GIVEAWAY") : pick("GIVEAWAYS ATIVOS","ACTIVE GIVEAWAYS")}</span>
+        </div>
+        <a href="./giveaways#ativos">{pick("VER GIVEAWAYS","VIEW GIVEAWAYS")} <span aria-hidden="true">→</span></a>
+        <small>18+ · {pick("Consulta as condições de participação","Check participation requirements")}</small>
+      </div>
+    </section>
+  );
+}
+
 function HomeGiveawayRotator(){
   const { pick } = useLanguage();
   const now=useNowTick();
-  const activeGiveaways=giveaways
-    .filter(giveaway=>giveaway.enabled!==false && !isGiveawayDrawReached(giveaway,now))
-    .sort(sortActiveGiveawaysByValue);
+  const activeGiveaways=activeGiveawaysAt(now);
   const [activeIndex,setActiveIndex]=useState(0);
 
   useEffect(()=>{
@@ -1403,6 +1445,7 @@ function Home(){
     <>
       <Header/>
       <main id="inicio">
+        <NewYearBanner/>
         <section
           className="hero"
           style={{
@@ -1622,9 +1665,7 @@ function DeliveredGiveaways({now}:{now:number}){
 function GiveawaysPage(){
   const { pick } = useLanguage();
   const now=useNowTick();
-  const activeGiveaways=giveaways
-    .filter(giveaway=>giveaway.enabled!==false && !isGiveawayDrawReached(giveaway,now))
-    .sort(sortActiveGiveawaysByValue);
+  const activeGiveaways=activeGiveawaysAt(now);
   return (
     <>
       <Header/>
