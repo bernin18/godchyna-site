@@ -1,4 +1,4 @@
-import type { CSSProperties, Ref, TransitionEvent } from "react";
+import type { CSSProperties, ReactNode, Ref, TransitionEvent } from "react";
 import { MONTHLY_POINTER_TIP, MONTHLY_POINTER_WIDTH_RATIO, MONTHLY_SPIN_DURATION_MS, monthlyNameKey } from "./monthlyWheel";
 import type { MonthlySegment } from "./monthlyWheel";
 
@@ -12,7 +12,7 @@ export function MonthlyPointerArtwork({ imageUrl }: { imageUrl: string }) {
 
 export function MonthlyDrawWheel({
   segments, rotation, pointerRotation = 0, spinning, docked, locked, winner, imageUrl,
-  disabled, onSpin, onSettled, rotorRef, tipRef, drawLabel,
+  disabled, onSpin, onSettled, rotorRef, tipRef, drawLabel, ornaments,
 }: {
   segments: MonthlySegment[];
   rotation: number;
@@ -28,6 +28,7 @@ export function MonthlyDrawWheel({
   rotorRef: Ref<HTMLDivElement>;
   tipRef: Ref<HTMLSpanElement>;
   drawLabel: string;
+  ornaments?: ReactNode;
 }) {
   const background = segments.length
     ? `conic-gradient(${segments.map(s => `${s.color} ${s.startAngle}deg ${s.endAngle}deg`).join(",")})`
@@ -37,6 +38,7 @@ export function MonthlyDrawWheel({
   }
   return (
     <div className="monthly-wheel-shell">
+      {ornaments}
       <div
         ref={rotorRef}
         className={`monthly-wheel-rotor${spinning ? " is-spinning" : ""}`}
