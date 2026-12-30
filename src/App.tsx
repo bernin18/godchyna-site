@@ -1532,6 +1532,9 @@ function PartnersPage(){
 
 function DeliveredGiveaways({now}:{now:number}){
   const { pick } = useLanguage();
+  const [playingClip,setPlayingClip]=useState<string|null>(null);
+  const clipDialog=useRef<HTMLDialogElement>(null);
+  useEffect(()=>{if(playingClip && !clipDialog.current?.open) clipDialog.current?.showModal();},[playingClip]);
   const clipId="AggressiveAthleticCobblerDancingBanana-6fbd-lIcvCYjzRU6";
   const clipSrc="https://clips.twitch.tv/embed?clip="+clipId+"&parent=godchyna.com&parent=www.godchyna.com&autoplay=false";
   const autoDelivered=giveaways
@@ -1590,7 +1593,11 @@ function DeliveredGiveaways({now}:{now:number}){
           return (
             <article className="delivered-giveaway-card" key={"auto-delivered-"+giveaway.id}>
               <div className="delivered-clip-wrap">
-                {deliveredWinner && !isComboDelivered && !isLoadout ? (
+                {isComboDelivered || isLoadout ? (
+                  <div className="delivered-clip-frame delivered-clip-pending">
+                    <button type="button" onClick={()=>setPlayingClip(isComboDelivered ? "Clips/clip-bayonet-omega.mp4" : "Clips/clip-loadout-branco.mp4")} style={{cursor:"pointer",padding:"12px 22px",border:"1px solid #eac45e",borderRadius:8,background:"#10251d",color:"#fff",fontWeight:800}}>▶ {pick("VER CLIP","WATCH CLIP")}</button>
+                  </div>
+                ) : deliveredWinner ? (
                   <div className={`delivered-history-preview${isLotusDelivered ? " delivered-history-lotus" : ""}`} aria-label={pick("Resumo do giveaway entregue","Delivered giveaway summary")}>
                     <div className="delivered-history-smoke" aria-hidden="true" />
                     <div className="delivered-history-art" aria-hidden="true">
@@ -1664,6 +1671,10 @@ function DeliveredGiveaways({now}:{now:number}){
           <div className="delivered-giveaways-grid" aria-hidden="true" inert>{deliveredCards}</div>
         </div>
       </div>
+      <dialog ref={clipDialog} onClose={()=>setPlayingClip(null)} style={{position:"fixed",inset:0,margin:"auto",width:"min(960px,94vw)",maxWidth:"94vw",maxHeight:"94vh",padding:12,background:"#07110e",color:"#fff",border:"1px solid #eac45e",borderRadius:12}}>
+        <button type="button" onClick={()=>clipDialog.current?.close()} style={{display:"block",margin:"0 0 8px auto",cursor:"pointer",color:"#fff",background:"#24352e",border:0,borderRadius:6,padding:"8px 14px"}}>{pick("Fechar","Close")} ×</button>
+        {playingClip && <video key={playingClip} src={asset(playingClip)} controls autoPlay playsInline style={{display:"block",width:"100%",maxHeight:"75vh"}} />}
+      </dialog>
     </section>
   );
 }
