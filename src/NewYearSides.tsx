@@ -3,7 +3,8 @@ import { useEffect, useRef } from "react";
 const random = (min:number, max:number) => min + Math.random() * (max-min);
 const gold = ["#ffce63", "#fff1b3", "#ffa82e", "#ffe794"];
 
-function startDisplay(canvas:HTMLCanvasElement, delay:number) {
+function startDisplay(canvas:HTMLCanvasElement, delay?:number) {
+  const rain = delay === undefined;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -15,14 +16,15 @@ function startDisplay(canvas:HTMLCanvasElement, delay:number) {
       canvas.width = canvas.height = 0;
       return;
     }
-    const scale = Math.min(2, window.devicePixelRatio || 1);
+    const scale = Math.min(rain ? 1.25 : 2, window.devicePixelRatio || 1);
     canvas.width = Math.round(w*scale);
     canvas.height = Math.round(h*scale);
     const pen = ctx!;
     pen.scale(scale,scale);
     pen.lineCap = "round";
     const size = Math.min(1, w/105);
-    const flakes = Array.from({length:Math.min(95, Math.max(18, Math.ceil(w*h/3350)))},()=>({
+    const density = w < 768 ? 13000 : 9800;
+    const flakes = Array.from({length:rain ? Math.min(210, Math.max(18, Math.ceil(w*h/density))) : 0},()=>({
       x:random(0,w), y:random(0,h), r:random(1.1,3.1), speed:random(28,69),
       phase:random(0,6.28), spin:random(.9,2.5), color:gold[Math.floor(random(0,4))]
     }));
@@ -85,9 +87,8 @@ function startDisplay(canvas:HTMLCanvasElement, delay:number) {
         pen.globalCompositeOperation="source-over";
       };
     }
-    let elapsed=0, last=performance.now(), next=delay;
-    const initial=firework(-1.7);
-    let burst=initial;
+    let elapsed=0, last=performance.now(), next=delay ?? Infinity;
+    let burst=rain ? undefined : firework(-1.7);
     function draw(now:number){
       if(!reduced.matches) frame=requestAnimationFrame(draw);
       if(elapsed>0 && now-last<1000/32) return;
@@ -115,7 +116,7 @@ function startDisplay(canvas:HTMLCanvasElement, delay:number) {
         burst=firework(elapsed);
         next=elapsed+random(4.2,6.2);
       }
-      burst(elapsed);
+      burst?.(elapsed);
     }
     draw(last+1);
   }
@@ -144,4 +145,12 @@ export default function NewYearSides(){
     <canvas aria-hidden="true" ref={left} className="ny27-side ny27-left"/>
     <canvas aria-hidden="true" ref={right} className="ny27-side ny27-right"/>
   </>;
+}
+
+export function GoldRain(){
+  const canvas=useRef<HTMLCanvasElement>(null);
+  useEffect(()=>{
+    if(canvas.current) return startDisplay(canvas.current);
+  },[]);
+  return <canvas aria-hidden="true" ref={canvas} className="ny27-rain"/>;
 }

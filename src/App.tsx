@@ -23,7 +23,7 @@ import { useLanguage } from "./i18n";
 import "./about.css";
 import "./extra-pages.css";
 import "./new-year.css";
-import NewYearSides from "./NewYearSides";
+import NewYearSides, { GoldRain } from "./NewYearSides";
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}${name}`;
 
@@ -2329,7 +2329,7 @@ function RoutedSite(){
   else if(path.endsWith("/cliente")) page = <AdminUserProfilePage Header={Header} Footer={Footer}/>;
   else if(path.endsWith("/perfil")) page = <ProfilePage Header={Header} Footer={Footer}/>;
 
-  return <>{page}<ActiveGiveawayPopup/></>;
+  return <>{page}<GoldRain/><ActiveGiveawayPopup/></>;
 }
 
 export default function App(){
