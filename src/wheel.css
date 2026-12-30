@@ -5921,69 +5921,9 @@ linear-gradient(180deg,#071014,#050a0d);display:flex;flex-direction:column}
 
 
 
-/* Snow resting on the upper border, under the reindeer's hooves.
-   The 2172x724 PNG includes generous transparent margins, so scaling it by
-   width and translating ~55% aligns the real snowbank with the card rim. */
-.wheel-page .giveaway-history-snowcap{
-  position:absolute;
-  z-index:5;
-  left:-8px;
-  top:0;
-  display:block;
-  width:calc(100% + 16px);
-  max-width:none;
-  height:auto;
-  object-fit:contain;
-  object-position:center top;
-  transform:translateY(-55%);
-  filter:drop-shadow(0 3px 4px rgba(175,207,234,.20));
-  pointer-events:none;
-  user-select:none;
-  -webkit-user-drag:none;
-}
-
-/* Christmas: reindeer perched directly above the giveaway-winners history.
-   Keep it outside the panel without changing history height or rolling cards. */
-.wheel-page .giveaway-history{
-  position:relative;
-  overflow:visible;
-}
-.wheel-page .giveaway-history-reindeer{
-  position:absolute;
-  z-index:6;
-  left:50%;
-  bottom:calc(100% - 3px);
-  display:block;
-  width:min(250px,86%);
-  height:clamp(104px,9vw,145px);
-  max-width:100%;
-  object-fit:contain;
-  object-position:center bottom;
-  transform:translateX(-50%);
-  filter:drop-shadow(0 5px 7px rgba(0,0,0,.5));
-  pointer-events:none;
-  user-select:none;
-  -webkit-user-drag:none;
-}
-@media(max-width:1500px){
-  .wheel-page .giveaway-history-reindeer{
-    width:min(212px,84%);
-    height:120px;
-  }
-}
-
 /* Regular wheel: one slow spin for a direct winner, 2–15 unique people. */
 .giveaway-wheel-rotor.is-spinning.is-direct{
   transition:transform 11s cubic-bezier(.12,.66,.055,1)!important;
 }
 
-/* Hide the hanging Christmas baubles only while CHYNAO CASE is open.
-   The global Christmas decorations remain visible everywhere else. */
-body:has(.case-page) .site-christmas-ornaments{
-  display:none!important;
-}
 
-/* Daily giveaway and Test setup: keep left baubles, hide right baubles over the participants HUD. */
-body:has(.wheel-page-config) .site-ornament-right{
-  display:none!important;
-}
