@@ -41,8 +41,14 @@ radial-gradient(circle at 50% 48%,rgba(32,243,154,.085),transparent 36%),
 
 .cs-config-section{padding:42px 50px 70px}
 .configs-head{align-items:center}
-.configs-head>a{min-height:39px;padding:0 15px;border:1px solid #284139;border-radius:7px;background:#091311;color:#b9c8c4;display:inline-flex;align-items:center;justify-content:center;font-family:"Chakra Petch",sans-serif;font-size:9px;font-weight:800;letter-spacing:.08em;transition:.2s ease}
-.configs-head>a:hover{color:#fff;border-color:rgba(32,243,154,.48);box-shadow:0 0 18px rgba(32,243,154,.07);transform:translateY(-1px)}
+.config-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:100%}
+.crosshair-copy{display:inline-flex;align-items:center;gap:10px;padding:0 10px 0 0;border:1px solid #284139;border-radius:7px;background:#091311;color:#b9c8c4;cursor:pointer;position:relative;transition:.2s ease}
+.crosshair-copy img{display:block;width:78px;height:37px;border-radius:6px 0 0 6px}
+.crosshair-copy:hover,.crosshair-copy:focus-visible,.crosshair-copy.is-copied{color:var(--green);border-color:var(--green)}
+.crosshair-copy [role="status"]{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);background:#091311;color:var(--green);padding:4px 9px;border-radius:5px;font-size:12px;white-space:nowrap;pointer-events:none}
+.crosshair-copy [role="status"]:empty{padding:0}
+.configs-head a{min-height:39px;padding:0 15px;border:1px solid #284139;border-radius:7px;background:#091311;color:#b9c8c4;display:inline-flex;align-items:center;justify-content:center;font-family:"Chakra Petch",sans-serif;font-size:9px;font-weight:800;letter-spacing:.08em;transition:.2s ease}
+.configs-head a:hover{color:#fff;border-color:rgba(32,243,154,.48);box-shadow:0 0 18px rgba(32,243,154,.07);transform:translateY(-1px)}
 
 .config-subtabs{display:flex;gap:9px;flex-wrap:wrap;padding:0 0 18px;border-bottom:1px solid #17282d}
 .config-subtabs button{min-height:38px;padding:0 15px;border:1px solid #22343a;border-radius:7px;background:#081015;color:#77878a;font-family:"Chakra Petch",sans-serif;font-size:10px;font-weight:800;letter-spacing:.055em;cursor:pointer;transition:.18s ease}
@@ -83,7 +89,7 @@ radial-gradient(circle at 50% 48%,rgba(32,243,154,.085),transparent 36%),
   .gear-section,.cs-config-section{padding:34px 24px 54px}
   .gear-section-head{align-items:flex-start;flex-direction:column;gap:8px}
   .gear-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .configs-head>a{align-self:flex-start}
+  .configs-head a{align-self:flex-start}
 }
 
 @media(max-width:520px){
