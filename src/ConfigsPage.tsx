@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Check, Copy } from "lucide-react";
 import type { ComponentType } from "react";
 import "./configs.css";
 import { useLanguage } from "./i18n";
@@ -224,6 +225,40 @@ function GearCard({ item }: { item: GearItem }) {
   );
 }
 
+const crosshairCode = "CSoEqHiKPpZ8bqPBJy7JLPKn2ZFyEXyUQLCw4prfMPoUBa";
+const crosshairPreview = "data:image/webp;base64,UklGRiwDAABXRUJQVlA4WAoAAAAgAAAATQAAJAAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggPgEAAFAJAJ0BKk4AJQA+bTCVSCQioiGolAi4gA2JZwDJHBRknC0XhmLDGUfG2xy4AbcIrThy+VqsayRlfuK4e2ZJsmXT1clTGKQ30k2OsgnZ5f6ukwUAAP7wmEyofQJG7MrQUmq/AkrVm6VpEHiZLS0ILolPqnCN99wVj+PpHPaYysoeIhkpVs82vrJ6IN4QjbkmllFtPiGJYhCkN+DCa7qCGk8gdlH09ttqiJlLqM0PF+K5vJCs/dy5rbLrPissuztXzBoO6VKFN1ecot4QyLuMQTCIjN17v3w/589UNvFOOVe6D0TWCDTXw/JGt+DpjUPlbH0tmir7lM9EeScGaPBJ4vj8f7+IDOPr/OHZFhuwO9PUqsz481ToM3qs2egFLKkg/kxRV9mFieA+AOz3gDhL18Hsa+8DgNiKtWKBoH3QAA==";
+
+function CrosshairCopy() {
+  const { pick } = useLanguage();
+  const [copied, setCopied] = useState(false);
+  const label = pick("Copiar código da mira", "Copy crosshair code");
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 1800);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
+  async function copyCrosshair() {
+    try {
+      await navigator.clipboard.writeText(crosshairCode);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+      window.prompt(label, crosshairCode);
+    }
+  }
+
+  return (
+    <button type="button" className={copied ? "crosshair-copy is-copied" : "crosshair-copy"}
+      title={label} aria-label={label} onClick={copyCrosshair}>
+      <img src={crosshairPreview} alt="" width="78" height="37" />
+      {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
+      <span role="status">{copied ? pick("Copiado!", "Copied!") : ""}</span>
+    </button>
+  );
+}
+
 function Cs2Configs() {
   const { lang, pick } = useLanguage();
   const [configTab, setConfigTab] = useState<ConfigTab>("Mouse");
@@ -270,7 +305,10 @@ function Cs2Configs() {
           <span>COUNTER-STRIKE 2</span>
           <h2>CS2 CONFIG</h2>
         </div>
-        <a href={downloadUrl} rel="noopener noreferrer">{pick("DESCARREGAR CONFIG","DOWNLOAD CONFIG")}</a>
+        <div className="config-actions">
+          <CrosshairCopy />
+          <a href={downloadUrl} rel="noopener noreferrer">{pick("DESCARREGAR CONFIG","DOWNLOAD CONFIG")}</a>
+        </div>
       </div>
 
       <div className="config-subtabs" role="tablist" aria-label={pick("Parâmetros CS2","CS2 settings")}>
