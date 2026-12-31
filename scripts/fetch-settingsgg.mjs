@@ -9,7 +9,7 @@ const outputPath = new URL("../public/settingsgg.json", import.meta.url);
 
 const fallback = {
   sourceUrl: urls[0],
-  downloadUrl: `https://gg.settings.gg/api/download/cs2/${profileId}`,
+  downloadUrl: `https://settings.gg/api/download/cs2/${profileId}`,
   updatedAt: null,
   tabs: {
     Mouse: [
@@ -199,7 +199,7 @@ try {
 
   const data = {
     sourceUrl: url,
-    downloadUrl: `https://gg.settings.gg/api/download/cs2/${profileId}`,
+    downloadUrl: `https://settings.gg/api/download/cs2/${profileId}`,
     updatedAt: new Date().toISOString(),
     tabs: {
       Mouse: [...mouseRows, ...knownMouseExtras],
