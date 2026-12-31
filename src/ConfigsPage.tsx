@@ -186,7 +186,7 @@ const fallbackData: Record<ConfigTab, ConfigRow[]> = {
   ],
 };
 
-const fallbackDownloadUrl = "https://gg.settings.gg/api/download/cs2/58493090";
+const fallbackDownloadUrl = "https://settings.gg/api/download/cs2/58493090";
 
 function GearCard({ item }: { item: GearItem }) {
   const { lang, pick } = useLanguage();
