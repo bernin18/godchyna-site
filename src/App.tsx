@@ -1769,6 +1769,7 @@ function GiveawaysPage(){
 function StorePage(){
   const { pick } = useLanguage();
   const { user, loading: authLoading } = useAuthSession();
+  const [storeAccess, setStoreAccess] = useState<"loading"|"admin"|"maintenance">("loading");
   const [storeWp, setStoreWp] = useState(0);
   const [storeWalletLoading, setStoreWalletLoading] = useState(true);
 
@@ -1829,6 +1830,40 @@ function StorePage(){
     };
   }, [user?.id]);
 
+  useEffect(() => {
+    let cancelled = false;
+
+    async function resolveStoreAccess() {
+      if (authLoading) return;
+
+      if (!user?.id) {
+        if (!cancelled) setStoreAccess("maintenance");
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (cancelled) return;
+
+      if (error) {
+        console.warn("Unable to resolve store access", error);
+        setStoreAccess("maintenance");
+        return;
+      }
+
+      setStoreAccess(data?.role === "admin" ? "admin" : "maintenance");
+    }
+
+    void resolveStoreAccess();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [authLoading, user?.id]);
 
   const wpPerEur = 5000;
 
@@ -1848,6 +1883,7 @@ function StorePage(){
   const requests = useRef(new Map<string,string>());
 
   useEffect(()=>{
+    if(storeAccess!=="admin" || !user?.id) return;
     let cancelled=false;
     let version=0;
     async function refresh(){
@@ -1860,10 +1896,10 @@ function StorePage(){
     void refresh();
     window.addEventListener("focus",refresh);
     return ()=>{ cancelled=true; window.removeEventListener("focus",refresh); };
-  },[user?.id]);
+  },[storeAccess,user?.id]);
 
   async function redeem(item:StoreItem){
-    if(!user || inFlight.current) return;
+    if(!user || inFlight.current || storeAccess!=="admin") return;
     const key=item.item_key;
     const cost=formatStoreWp(item.price_wp)+" WP";
     const partner=key.startsWith("csgoskins-") || key.startsWith("topskin-");
@@ -1917,8 +1953,7 @@ function StorePage(){
 
   function renderStoreAction(key:string,priceWp:number){
     const item=catalog[key];
-    if (!authLoading && !user) return <a className="store-redeem-btn store-action-redeem" href={`${import.meta.env.BASE_URL}perfil`}>{pick("INICIA SESSÃO PARA RESGATAR","LOG IN TO REDEEM")}</a>;
-    const ready=!!user && !authLoading && !!item && !catalogError && !storeWalletLoading && item.stock!==0 && item.price_wp===priceWp && storeWp>=priceWp;
+    const ready=!!item && !catalogError && !storeWalletLoading && item.stock!==0 && item.price_wp===priceWp && storeWp>=priceWp;
     const label=sending===key ? pick("A RESGATAR…","REDEEMING…")
       : catalogError ? pick("INDISPONÍVEL","UNAVAILABLE")
       : !item || storeWalletLoading ? pick("A CARREGAR…","LOADING…")
@@ -1932,6 +1967,28 @@ function StorePage(){
         style={ready && !sending ? {cursor:"pointer",color:"#57ffba",borderColor:"#29b685"} : undefined}>
         <ShoppingCart/>{label}
       </button>
+    );
+  }
+
+  if (storeAccess !== "admin") {
+    return (
+      <>
+        <Header/>
+        <main className="store-page store-maintenance-page">
+          <section className="store-maintenance-card">
+            <span className="store-maintenance-dot" aria-hidden="true"/>
+            <span className="store-maintenance-kicker">{pick("LOJA","SHOP")}</span>
+            <h1>{pick("EM MANUTENÇÃO","UNDER MAINTENANCE")}</h1>
+            <p>
+              {pick(
+                "Estamos a preparar a loja. Volta em breve.",
+                "We're preparing the shop. Check back soon.",
+              )}
+            </p>
+          </section>
+        </main>
+        <Footer/>
+      </>
     );
   }
 
@@ -1987,7 +2044,7 @@ function StorePage(){
                     <div className="store-wallet-mini" aria-label={pick("Saldo da loja","Store balance")}>
                       <span className="store-wallet-mini-label">{pick("SALDO","BALANCE")}</span>
                       <div className="store-wallet-mini-wp">
-                        <strong>{!user || storeWalletLoading ? "—" : formatStoreWp(storeWp)}</strong>
+                        <strong>{storeWalletLoading ? "—" : formatStoreWp(storeWp)}</strong>
                         <b>WP</b>
                       </div>
                     </div>
