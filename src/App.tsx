@@ -1766,53 +1766,16 @@ function GiveawaysPage(){
   );
 }
 
-function DepositPage(){
-  const { pick } = useLanguage();
-
-  return (
-    <>
-      <Header/>
-      <main className="store-page store-deposit-page">
-        <section className="store-shell">
-          <header className="store-hero">
-            <h1>{pick("DEPOSITAR CHY","DEPOSIT CHY")}</h1>
-            <p>
-              {pick(
-                "Adiciona CHY ao teu saldo para completares compras na loja.",
-                "Add CHY to your balance to complete purchases in the shop.",
-              )}
-            </p>
-          </header>
-
-          <section className="store-deposit-card">
-            <img src={asset("CHY coin.png")} alt="CHY"/>
-            <div>
-              <span>{pick("CONVERSÃO","CONVERSION")}</span>
-              <strong>1 EUR = 1,20 CHY</strong>
-              <p>{pick("O checkout de depósitos será ligado aqui.","The deposit checkout will be connected here.")}</p>
-            </div>
-            <a href={`${import.meta.env.BASE_URL}loja`}>{pick("VOLTAR À LOJA","BACK TO SHOP")}</a>
-          </section>
-        </section>
-      </main>
-      <Footer/>
-    </>
-  );
-}
-
 function StorePage(){
   const { pick } = useLanguage();
   const { user, loading: authLoading } = useAuthSession();
   const [storeAccess, setStoreAccess] = useState<"loading"|"admin"|"maintenance">("loading");
-  const [storeWallet, setStoreWallet] = useState<{watch_points:number;chy_balance:number|string}>({
-    watch_points: 0,
-    chy_balance: 0,
-  });
+  const [storeWp, setStoreWp] = useState(0);
   const [storeWalletLoading, setStoreWalletLoading] = useState(true);
 
   useEffect(() => {
     if (!user?.id) {
-      setStoreWallet({ watch_points: 0, chy_balance: 0 });
+      setStoreWp(0);
       setStoreWalletLoading(false);
       return;
     }
@@ -1822,7 +1785,7 @@ function StorePage(){
     async function loadStoreWallet() {
       const { data, error } = await supabase
         .from("viewer_rewards")
-        .select("watch_points,chy_balance")
+        .select("watch_points")
         .eq("user_id", user!.id)
         .maybeSingle();
 
@@ -1834,10 +1797,7 @@ function StorePage(){
         return;
       }
 
-      setStoreWallet({
-        watch_points: Number(data?.watch_points ?? 0),
-        chy_balance: data?.chy_balance ?? 0,
-      });
+      setStoreWp(Number(data?.watch_points ?? 0));
       setStoreWalletLoading(false);
     }
 
@@ -1854,12 +1814,9 @@ function StorePage(){
           filter: `user_id=eq.${user.id}`,
         },
         payload => {
-          const next = payload.new as {watch_points?:number;chy_balance?:number|string} | undefined;
-          if (!next || typeof next !== "object") return;
-          setStoreWallet(current => ({
-            watch_points: Number(next.watch_points ?? current.watch_points ?? 0),
-            chy_balance: next.chy_balance ?? current.chy_balance ?? 0,
-          }));
+          const next = payload.new as {watch_points?:number} | undefined;
+          if (next?.watch_points == null) return;
+          setStoreWp(Number(next.watch_points));
           setStoreWalletLoading(false);
         }
       )
@@ -1906,25 +1863,17 @@ function StorePage(){
     };
   }, [authLoading, user?.id]);
 
-  const storeWp = Number(storeWallet.watch_points ?? 0);
-  const storeChy = Number(storeWallet.chy_balance ?? 0);
-  const wpPerChy = 6000;
-  const maxWpShare = 0.25;
+  const wpPerEur = 5000;
 
   function formatStoreWp(value:number) {
     return Math.max(0, Math.ceil(value)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  }
-
-  function formatStoreChy(value:number) {
-    if (Number.isInteger(value)) return String(value);
-    return value.toFixed(2).replace(".", ",").replace(/0+$/, "").replace(/,$/, "");
   }
 
   function parseStoreWp(value:string) {
     return Number(value.replace(/\./g, ""));
   }
 
-  type StoreAction = { mode:"redeem"|"deposit"|"locked"|"loading"; label:string };
+  type StoreAction = { mode:"redeem"|"locked"|"loading"; label:string };
 
   function getWpStoreAction(priceWp:number):StoreAction {
     if (storeWalletLoading) return { mode:"loading", label:pick("A CARREGAR…","LOADING…") };
@@ -1935,37 +1884,7 @@ function StorePage(){
     };
   }
 
-  function getChyStoreAction(priceChy:number, fullWpPrice?:number):StoreAction {
-    if (storeWalletLoading) return { mode:"loading", label:pick("A CARREGAR…","LOADING…") };
-
-    if (storeChy >= priceChy || (fullWpPrice && storeWp >= fullWpPrice)) {
-      return { mode:"redeem", label:pick("RESGATAR","REDEEM") };
-    }
-
-    const missingChy = Math.max(0, priceChy - storeChy);
-    const wpNeeded = Math.ceil(missingChy * wpPerChy);
-    const maxWpAllowed = Math.floor(priceChy * wpPerChy * maxWpShare);
-
-    if (storeChy > 0 && wpNeeded > 0 && wpNeeded <= maxWpAllowed && storeWp >= wpNeeded) {
-      return {
-        mode:"redeem",
-        label:`${pick("RESGATAR","REDEEM")} · ${formatStoreChy(storeChy)} CHY + ${formatStoreWp(wpNeeded)} WP`,
-      };
-    }
-
-    return { mode:"deposit", label:pick("DEPOSITAR","DEPOSIT") };
-  }
-
   function renderStoreAction(action:StoreAction) {
-    if (action.mode === "deposit") {
-      return (
-        <a className="store-redeem-btn store-action-deposit" href={`${import.meta.env.BASE_URL}depositar`}>
-          <ShoppingCart/>
-          {action.label}
-        </a>
-      );
-    }
-
     return (
       <button
         className={`store-redeem-btn store-action-${action.mode}`}
@@ -2009,18 +1928,16 @@ function StorePage(){
             <h1>{pick("LOJA","SHOP")}</h1>
             <p>
               {pick(
-                "Resgata skins com CHY. Os Watch Points aparecem como valor equivalente e poderão complementar compras.",
-                "Redeem skins with CHY. Watch Points are shown as an equivalent value and can complement purchases.",
+                "Usa os teus Watch Points para resgatar skins e recompensas.",
+              "Use your Watch Points to redeem skins and rewards.",
               )}
             </p>
           </header>
 
-          <div className="store-economy-reference" aria-label={pick("Conversão da moeda da loja","Store currency conversion")}>
-            <span className="store-economy-label">{pick("REFERÊNCIA","REFERENCE")}</span>
+          <div className="store-economy-reference" aria-label={pick("Referência de preços das skins","Skin pricing reference")}>
+            <span className="store-economy-label">SKINS</span>
             <div className="store-economy-values">
-              <strong>1 EUR <span>=</span> 1,20 CHY</strong>
-              <i aria-hidden="true"/>
-              <strong>1 CHY <span>=</span> 6.000 WP</strong>
+              <strong>1 EUR <span>=</span> {formatStoreWp(wpPerEur)} WP</strong>
             </div>
           </div>
 
@@ -2053,11 +1970,6 @@ function StorePage(){
                   <div className="store-category-heading-right">
                     <div className="store-wallet-mini" aria-label={pick("Saldo da loja","Store balance")}>
                       <span className="store-wallet-mini-label">{pick("SALDO","BALANCE")}</span>
-                      <div className="store-wallet-mini-chy">
-                        <img src={asset("CHY coin.png")} alt="" aria-hidden="true"/>
-                        <strong>{storeWalletLoading ? "—" : formatStoreChy(storeChy)}</strong>
-                        <b>CHY</b>
-                      </div>
                       <div className="store-wallet-mini-wp">
                         <strong>{storeWalletLoading ? "—" : formatStoreWp(storeWp)}</strong>
                         <b>WP</b>
@@ -2102,8 +2014,7 @@ function StorePage(){
                     { id:"m4a1s-black-lotus-fn", weapon:"M4A1-S", name:"Black Lotus", wear:"FN", image:"M4a1 black lotus.png", eur:10, rarity:"pink" },
                     { id:"ak-nouveau-rouge-ft", weapon:"AK-47", name:"Nouveau Rouge", wear:"FT", image:"ak nouveau.png", eur:10, rarity:"pink" },
                   ].map((skin)=>{
-                    const priceChy = skin.eur * 1.2;
-                    const priceWp = priceChy * wpPerChy;
+                    const priceWp = skin.eur * wpPerEur;
 
                     return (
                       <article key={skin.id} className={`store-product-card store-product-${skin.rarity}`}>
@@ -2136,21 +2047,13 @@ function StorePage(){
 
                           <div className="store-product-divider"/>
 
-                          <div className="store-price-row">
+                          <div className="store-price-row store-price-row-single">
                             <div className="store-price-primary">
-                              <span>{pick("PREÇO","PRICE")}</span>
-                              <strong className="store-chy-value">
-                                <img src={asset("CHY coin.png")} alt="" aria-hidden="true"/>
-                                {formatStoreChy(priceChy)}
-                              </strong>
-                            </div>
-                            <div className="store-price-secondary">
-                              <span>{pick("VALOR EQUIVALENTE","EQUIVALENT VALUE")}</span>
-                              <strong>{formatStoreWp(priceWp)} <b>WP</b></strong>
+                              <strong className="store-wp-only-value">{formatStoreWp(priceWp)} <b>WP</b></strong>
                             </div>
                           </div>
 
-                          {renderStoreAction(getChyStoreAction(priceChy))}
+                          {renderStoreAction(getWpStoreAction(priceWp))}
                         </div>
                       </article>
                     );
@@ -2234,19 +2137,12 @@ function StorePage(){
                         <h2>{title}</h2>
                         <p className="store-service-description">{description}</p>
                         <div className="store-product-divider"/>
-                        <div className={id === "demo-review" ? "store-price-row store-service-prices" : "store-price-row"}>
-                          {id === "demo-review" && <div className="store-price-primary">
-                            <strong className="store-chy-value"><img src={asset("CHY coin.png")} alt="" aria-hidden="true"/>6 <b>CHY</b></strong>
-                          </div>}
-                          <div className="store-price-secondary">
+                        <div className="store-price-row store-price-row-single">
+                          <div className="store-price-primary">
                             <strong className="store-wp-only-value">{price} <b>WP</b></strong>
                           </div>
                         </div>
-                        {renderStoreAction(
-                          id === "demo-review"
-                            ? getChyStoreAction(6, parseStoreWp(price))
-                            : getWpStoreAction(parseStoreWp(price))
-                        )}
+                        {renderStoreAction(getWpStoreAction(parseStoreWp(price)))}
                       </div>
                     </article>
                   ))}
@@ -2393,8 +2289,7 @@ function RoutedSite(){
   else if(path.endsWith("/configs")) page = <ConfigsPage Header={Header} Footer={Footer}/>;
   else if(path.endsWith("/parcerias")) page = <PartnersPage/>;
   else if(path.endsWith("/giveaways")) page = <GiveawaysPage/>;
-  else if(path.endsWith("/loja")) page = <StorePage/>;
-  else if(path.endsWith("/depositar")) page = <DepositPage/>;
+  else if(path.endsWith("/loja") || path.endsWith("/depositar")) page = <StorePage/>;
   else if(path.endsWith("/resgates")) page = <AdminRedemptionsPage Header={Header} Footer={Footer}/>;
   else if(path.endsWith("/cliente")) page = <AdminUserProfilePage Header={Header} Footer={Footer}/>;
   else if(path.endsWith("/perfil")) page = <ProfilePage Header={Header} Footer={Footer}/>;
