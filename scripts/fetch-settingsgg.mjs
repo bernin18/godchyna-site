@@ -22,7 +22,7 @@ const fallback = {
       { label: "Zoom sensitivity", value: "1" },
       { label: "m_yaw", value: "0.022" },
     ],
-    Video: [],
+    Video: [{ label: "Refresh Rate", value: "400 Hz" }],
     Viewmodel: [],
     HUD: [],
     Radar: [],
@@ -189,7 +189,10 @@ try {
   ];
 
   const videoRows = videoLabels
-    .map((label) => ({ label, value: cleanValue(valueAfter(text, label)) }))
+    .map((label) => ({
+      label,
+      value: label === "Refresh Rate" ? "400 Hz" : cleanValue(valueAfter(text, label)),
+    }))
     .filter((row) => row.value && !row.value.startsWith("Binds"));
 
   const viewmodel = commandRows(between(text, "Viewmodel", "HUD"));
