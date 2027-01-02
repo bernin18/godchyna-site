@@ -59,7 +59,7 @@
 .profile-logout{display:flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid #28383d;border-radius:7px;background:#091013;color:#8f9da0;font-size:10px;font-weight:800;cursor:pointer}
 .profile-logout svg{width:15px}
 
-.profile-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.profile-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 .profile-stat-card{min-height:145px;padding:20px;border:1px solid #1c2d31;border-radius:13px;background:linear-gradient(145deg,#0a1114,#070b0d)}
 .profile-stat-card>span{color:#7c898b;font-family:"Chakra Petch",sans-serif;font-size:9px;font-weight:900;letter-spacing:.13em}
 .profile-stat-card>strong{display:block;margin:13px 0 16px;color:#f4f7f6;font-family:"Chakra Petch",sans-serif;font-size:31px;line-height:1}
@@ -244,3 +244,5 @@
   color:#b56cff!important;
   filter:drop-shadow(0 0 10px rgba(181,108,255,.50));
 }
+
+@media(max-width:980px){.profile-stat-grid>.profile-stat-card.green:first-child:nth-last-child(3){grid-column:1/-1}}
