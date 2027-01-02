@@ -1782,6 +1782,8 @@ function StorePage(){
 
     let cancelled = false;
 
+    setStoreWalletLoading(true);
+    setStoreWp(0);
     async function loadStoreWallet() {
       const { data, error } = await supabase
         .from("viewer_rewards")
@@ -1873,26 +1875,97 @@ function StorePage(){
     return Number(value.replace(/\./g, ""));
   }
 
-  type StoreAction = { mode:"redeem"|"locked"|"loading"; label:string };
+  type StoreItem = { item_key:string; item_name:string; price_wp:number; stock:number|null };
+  const [catalog,setCatalog] = useState<Record<string,StoreItem>>({});
+  const [catalogError,setCatalogError] = useState(false);
+  const [sending,setSending] = useState("");
+  const inFlight = useRef(false);
+  const requests = useRef(new Map<string,string>());
 
-  function getWpStoreAction(priceWp:number):StoreAction {
-    if (storeWalletLoading) return { mode:"loading", label:pick("A CARREGAR…","LOADING…") };
-    if (storeWp >= priceWp) return { mode:"redeem", label:pick("RESGATAR","REDEEM") };
-    return {
-      mode:"locked",
-      label:`${pick("FALTAM","NEED")} ${formatStoreWp(priceWp - storeWp)} WP`,
-    };
+  useEffect(()=>{
+    if(storeAccess!=="admin" || !user?.id) return;
+    let cancelled=false;
+    let version=0;
+    async function refresh(){
+      const current=++version;
+      const {data,error}=await supabase.from("store_wp_catalog").select("item_key,item_name,price_wp,stock");
+      if(cancelled || current!==version) return;
+      setCatalogError(!!error || !data?.length);
+      if(data) setCatalog(Object.fromEntries(data.map(row=>[row.item_key,row])));
+    }
+    void refresh();
+    window.addEventListener("focus",refresh);
+    return ()=>{ cancelled=true; window.removeEventListener("focus",refresh); };
+  },[storeAccess,user?.id]);
+
+  async function redeem(item:StoreItem){
+    if(!user || inFlight.current || storeAccess!=="admin") return;
+    const key=item.item_key;
+    const cost=formatStoreWp(item.price_wp)+" WP";
+    const partner=key.startsWith("csgoskins-") || key.startsWith("topskin-");
+    const note=partner ? pick("\nConfirmo que já usei o código GODCHYNA neste parceiro.","\nI confirm I have used the GODCHYNA code with this partner.") : "";
+    if(!window.confirm(pick(
+      "Resgatar "+item.item_name+" por "+cost+"?\nOs pontos serão descontados agora e o pedido ficará pendente de entrega.",
+      "Redeem "+item.item_name+" for "+cost+"?\nPoints will be deducted now and delivery will be pending."
+    )+note)) return;
+    inFlight.current=true;
+    setSending(key);
+    const token="store-request:"+user.id+":"+key;
+    try{
+      let request=requests.current.get(token);
+      try { request=request || sessionStorage.getItem(token) || undefined; } catch {}
+      if(!request) request=crypto.randomUUID();
+      requests.current.set(token,request);
+      try { sessionStorage.setItem(token,request); } catch {}
+      const {data,error}=await supabase.rpc("redeem_wp_item",{p_item:key,p_price:item.price_wp,p_request:request});
+      if(error || !data?.id){
+        if(error?.message==="SOLD_OUT") {
+          setCatalog(prev=>({...prev,[key]:{...item,stock:0}}));
+          window.alert(pick("Este artigo esgotou.","This item is out of stock."));
+        } else if(error?.message==="LOW_WP"){
+          window.alert(pick("Saldo insuficiente. Atualiza a página para veres o saldo atual.","Insufficient points. Refresh to see your balance."));
+        } else if(error?.message==="PRICE_CHANGED"){
+          window.alert(pick("O preço mudou. Atualiza a página.","Price changed. Refresh the page."));
+        } else throw error;
+        return;
+      }
+      requests.current.delete(token);
+      try { sessionStorage.removeItem(token); } catch {}
+      setStoreWp(Number(data.balance));
+      if(item.stock!==null) setCatalog(prev=>({...prev,[key]:{...item,stock:Math.max(0,item.stock!-1)}}));
+      window.dispatchEvent(new Event("godchyna:redemptions-changed"));
+      window.alert(pick("Pedido #"+data.id+" registado. Acompanha a entrega no perfil.","Request #"+data.id+" recorded. Track delivery in your profile."));
+    } catch {
+      window.alert(pick("Não foi possível confirmar o resgate. Verifica o histórico no perfil antes de repetires o pedido.","Could not confirm redemption. Check your profile history before trying again."));
+    } finally {
+      setSending("");
+      inFlight.current=false;
+    }
   }
 
-  function renderStoreAction(action:StoreAction) {
+  function renderStock(key:string){
+    const stock=catalog[key]?.stock;
+    return <div className="store-stock-row">
+      {stock!=null && stock>0 && <span className="store-stock-dot" aria-hidden="true"/>}
+      <span>{stock==null ? "—" : stock===0 ? pick("ESGOTADO","SOLD OUT") : stock+pick(" DISPONÍVEL"," AVAILABLE")}</span>
+    </div>;
+  }
+
+  function renderStoreAction(key:string,priceWp:number){
+    const item=catalog[key];
+    const ready=!!item && !catalogError && !storeWalletLoading && item.stock!==0 && item.price_wp===priceWp && storeWp>=priceWp;
+    const label=sending===key ? pick("A RESGATAR…","REDEEMING…")
+      : catalogError ? pick("INDISPONÍVEL","UNAVAILABLE")
+      : !item || storeWalletLoading ? pick("A CARREGAR…","LOADING…")
+      : item.stock===0 ? pick("ESGOTADO","SOLD OUT")
+      : item.price_wp!==priceWp ? pick("ATUALIZA A PÁGINA","REFRESH PAGE")
+      : ready ? pick("RESGATAR","REDEEM")
+      : pick("FALTAM ","NEED ")+formatStoreWp(priceWp-storeWp)+" WP";
     return (
-      <button
-        className={`store-redeem-btn store-action-${action.mode}`}
-        type="button"
-        disabled
-      >
-        <ShoppingCart/>
-        {action.label}
+      <button type="button" className={"store-redeem-btn store-action-"+(ready?"redeem":"locked")}
+        disabled={!ready || !!sending} onClick={()=>void redeem(item)}
+        style={ready && !sending ? {cursor:"pointer",color:"#57ffba",borderColor:"#29b685"} : undefined}>
+        <ShoppingCart/>{label}
       </button>
     );
   }
@@ -2040,10 +2113,7 @@ function StorePage(){
                             <span className={`store-condition-inline store-condition-${skin.rarity}`}>{skin.wear}</span>
                           </h2>
 
-                          <div className="store-stock-row" aria-label={pick("1 skin disponível","1 skin available")}>
-                            <span className="store-stock-dot" aria-hidden="true"/>
-                            <span>{pick("1 DISPONÍVEL","1 AVAILABLE")}</span>
-                          </div>
+                          {renderStock(skin.id)}
 
                           <div className="store-product-divider"/>
 
@@ -2053,7 +2123,7 @@ function StorePage(){
                             </div>
                           </div>
 
-                          {renderStoreAction(getWpStoreAction(priceWp))}
+                          {renderStoreAction(skin.id,priceWp)}
                         </div>
                       </article>
                     );
@@ -2077,7 +2147,6 @@ function StorePage(){
                   ].map(({id, value, price})=>(
                     <article key={id} className="store-product-card store-product-mbway">
                       <div className="store-product-visual store-mbway-visual">
-                        <span className="store-demo-badge">DEMO</span>
                         <div className="store-product-glow"/>
                         <div className="store-mbway-card-art">
                           <img src={asset("mbway2.webp")} alt="MB Way"/>
@@ -2087,10 +2156,7 @@ function StorePage(){
                       <div className="store-product-body">
                         <h2>MB WAY <span className="store-condition-inline store-condition-mbway">{value}</span></h2>
 
-                        <div className="store-stock-row" aria-label={pick("1 MB Way disponível","1 MB Way available")}>
-                          <span className="store-stock-dot" aria-hidden="true"/>
-                          <span>{pick("1 DISPONÍVEL","1 AVAILABLE")}</span>
-                        </div>
+                        {renderStock(id)}
 
                         <div className="store-product-divider"/>
 
@@ -2100,7 +2166,7 @@ function StorePage(){
                           </div>
                         </div>
 
-                        {renderStoreAction(getWpStoreAction(parseStoreWp(price)))}
+                        {renderStoreAction(id,parseStoreWp(price))}
                       </div>
                     </article>
                   ))}
@@ -2130,7 +2196,6 @@ function StorePage(){
                   ].map(({id, title, description, price})=>(
                     <article key={id} className="store-product-card store-service-card">
                       <div className="store-product-visual">
-                        <span className="store-demo-badge">DEMO</span>
                         <StoreServiceMotion kind={id} asset={asset} label={title}/>
                       </div>
                       <div className="store-product-body">
@@ -2142,7 +2207,7 @@ function StorePage(){
                             <strong className="store-wp-only-value">{price} <b>WP</b></strong>
                           </div>
                         </div>
-                        {renderStoreAction(getWpStoreAction(parseStoreWp(price)))}
+                        {renderStoreAction(id,parseStoreWp(price))}
                       </div>
                     </article>
                   ))}
@@ -2153,7 +2218,6 @@ function StorePage(){
                   ].map(({id, value, price})=>(
                     <article key={id} className="store-product-card store-product-steam">
                       <div className="store-product-visual store-steam-visual">
-                        <span className="store-demo-badge">DEMO</span>
                         <div className="store-product-glow"/>
                         <div className="store-steam-card-art store-steam-card-art-clean">
                           <img
@@ -2167,10 +2231,7 @@ function StorePage(){
                       <div className="store-product-body">
                         <h2>Steam Gift Card <span className="store-condition-inline store-condition-steam">{value}</span></h2>
 
-                        <div className="store-stock-row" aria-label={pick("1 gift card disponível","1 gift card available")}>
-                          <span className="store-stock-dot" aria-hidden="true"/>
-                          <span>{pick("1 DISPONÍVEL","1 AVAILABLE")}</span>
-                        </div>
+                        {renderStock(id)}
 
                         <div className="store-product-divider"/>
 
@@ -2180,7 +2241,7 @@ function StorePage(){
                           </div>
                         </div>
 
-                        {renderStoreAction(getWpStoreAction(parseStoreWp(price)))}
+                        {renderStoreAction(id,parseStoreWp(price))}
                       </div>
                     </article>
                   ))}
@@ -2191,7 +2252,6 @@ function StorePage(){
                   ].map(({id, value, price})=>(
                     <article key={id} className="store-product-card store-product-csgoskins">
                       <div className="store-product-visual store-csgoskins-visual">
-                        <span className="store-demo-badge">DEMO</span>
                         <div className="store-product-glow"/>
                         <div className="store-csgoskins-card-art">
                           <img src={asset("csgoskins-logo.png")} alt="CSGOSKINS"/>
@@ -2201,10 +2261,7 @@ function StorePage(){
                       <div className="store-product-body">
                         <h2>CSGOSKINS Gift Card <span className="store-condition-inline store-condition-csgoskins">{value}</span></h2>
 
-                        <div className="store-stock-row" aria-label={pick("1 gift card disponível","1 gift card available")}>
-                          <span className="store-stock-dot" aria-hidden="true"/>
-                          <span>{pick("1 DISPONÍVEL","1 AVAILABLE")}</span>
-                        </div>
+                        {renderStock(id)}
 
                         <p className="store-csgoskins-warning">
                           {pick(
@@ -2221,7 +2278,7 @@ function StorePage(){
                           </div>
                         </div>
 
-                        {renderStoreAction(getWpStoreAction(parseStoreWp(price)))}
+                        {renderStoreAction(id,parseStoreWp(price))}
                       </div>
                     </article>
                   ))}
@@ -2232,7 +2289,6 @@ function StorePage(){
                   ].map(({id, value, price})=>(
                     <article key={id} className="store-product-card store-product-topskin">
                       <div className="store-product-visual store-topskin-visual">
-                        <span className="store-demo-badge">DEMO</span>
                         <div className="store-product-glow"/>
                         <div className="store-topskin-card-art">
                           <img src={asset("topskin-logo.png")} alt="TOPSKIN"/>
@@ -2242,10 +2298,7 @@ function StorePage(){
                       <div className="store-product-body">
                         <h2>TOPSKIN Gift Card <span className="store-condition-inline store-condition-topskin">{value}</span></h2>
 
-                        <div className="store-stock-row" aria-label={pick("1 gift card disponível","1 gift card available")}>
-                          <span className="store-stock-dot" aria-hidden="true"/>
-                          <span>{pick("1 DISPONÍVEL","1 AVAILABLE")}</span>
-                        </div>
+                        {renderStock(id)}
 
                         <p className="store-topskin-warning">
                           {pick(
@@ -2262,7 +2315,7 @@ function StorePage(){
                           </div>
                         </div>
 
-                        {renderStoreAction(getWpStoreAction(parseStoreWp(price)))}
+                        {renderStoreAction(id,parseStoreWp(price))}
                       </div>
                     </article>
                   ))}
