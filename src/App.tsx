@@ -106,7 +106,49 @@ type Giveaway = {
   enabled?:boolean;
 };
 
+const januaryCsgoDrop = {
+    enabled:true,
+    condition:"Field-Tested / FT",
+    provider:"csgoskins",
+    providerName:"CSGO-SKINS",
+    providerLogo:"csgoskins-logo.png?v=3",
+    url:"https://csgo-skins.com/?ref=GODCHYNA",
+    requiresProof:true,
+    partnerNotePt:"A data do sorteio é determinada pelo parceiro. O giveaway será enviado automaticamente pelo CSGO-SKINS ao vencedor, de forma a permitir a verificação da legitimidade do sorteio.",
+    partnerNoteEn:"The draw date is determined by the partner. The giveaway will be sent automatically by CSGO-SKINS to the winner, allowing the legitimacy of the draw to be verified.",
+} as const;
+
 const giveaways:Giveaway[] = [
+  {
+    ...januaryCsgoDrop,
+    id:"sport-gloves-amphibious-ft",
+    title:"Sport Gloves ★ Amphibious",
+    price:"$350",
+    minDeposit:"$5",
+    image:"amphibious.png",
+    imageAlt:"Sport Gloves ★ Amphibious Field-Tested",
+    startDate:"02/01/2027 00:47",
+  },
+  {
+    ...januaryCsgoDrop,
+    id:"ak-47-vulcan-ft",
+    title:"AK-47 | Vulcan",
+    price:"$207",
+    minDeposit:"$5",
+    image:"ak vulcan.png",
+    imageAlt:"AK-47 | Vulcan Field-Tested",
+    startDate:"02/01/2027 00:47",
+  },
+  {
+    ...januaryCsgoDrop,
+    id:"shadow-daggers-urban-masked-ft",
+    title:"Shadow Daggers ★ Urban Masked",
+    price:"$47",
+    minDeposit:"$2",
+    image:"shadow daggers urban.webp",
+    imageAlt:"Shadow Daggers ★ Urban Masked Field-Tested",
+    startDate:"02/01/2027 00:57",
+  },
   {
     id:"awp-neo-noir-2026",
     enabled:true,
@@ -772,7 +814,7 @@ function GiveawayCard({giveaway}:{giveaway:Giveaway}) {
   const isLotus=giveaway.id==="m4a1s-black-lotus";
   const isEmerald=giveaway.id==="hydra-gloves-emerald";
   const isKukriSlaughter=giveaway.id==="kukri-slaughter-ft";
-  const isNewCsgoDrop=["deagle-mulberry-mw","driver-gloves-wave-chaser-ft","m9-bayonet-doppler-phase-3-fn","karambit-lore-ft","awp-neo-noir-2026"].includes(giveaway.id);
+  const isNewCsgoDrop=["sport-gloves-amphibious-ft","ak-47-vulcan-ft","shadow-daggers-urban-masked-ft","deagle-mulberry-mw","driver-gloves-wave-chaser-ft","m9-bayonet-doppler-phase-3-fn","karambit-lore-ft","awp-neo-noir-2026"].includes(giveaway.id);
   const galleryImages:NonNullable<Giveaway["galleryImages"]>=giveaway.galleryImages?.length
     ? giveaway.galleryImages
     : [{src:giveaway.image,alt:giveaway.imageAlt}];
