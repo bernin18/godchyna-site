@@ -306,8 +306,8 @@ export default function AdminRedemptionsPage({
 
                       <div className="admin-redemption-cost">
                         <span>{pick("VALOR", "VALUE")}</span>
-                        <strong>{Number(row.chy_used).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} CHY</strong>
-                        {row.wp_used > 0 && <small>+ {Number(row.wp_used).toLocaleString("pt-PT")} WP</small>}
+                        <strong>{Number(row.wp_used).toLocaleString("pt-PT")} WP</strong>
+                        {Number(row.chy_used)>0 && <small>+ {Number(row.chy_used).toLocaleString("pt-PT")} CHY</small>}
                       </div>
 
                       <div className="admin-redemption-action">
