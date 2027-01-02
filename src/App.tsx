@@ -220,7 +220,7 @@ const giveaways:Giveaway[] = [
   {
     id:"driver-gloves-wave-chaser-ft",
     enabled:true,
-    title:"Driver Gloves ★ Wave Chaser FT",
+    title:"Driver Gloves ★ Wave Chaser",
     condition:"Field-Tested / FT",
     price:"$198",
     minDeposit:"$10",
@@ -242,7 +242,7 @@ const giveaways:Giveaway[] = [
   {
     id:"m9-bayonet-doppler-phase-3-fn",
     enabled:true,
-    title:"M9 Bayonet ★ Doppler (Phase 3) FN",
+    title:"M9 Bayonet ★ Doppler (Phase 3)",
     condition:"Factory New / FN",
     price:"$795",
     minDeposit:"$20",
@@ -264,7 +264,7 @@ const giveaways:Giveaway[] = [
   {
     id:"ursus-doppler-phase-1",
     enabled:true,
-    title:"Ursus Knife ★ Doppler (Phase 1) FN",
+    title:"Ursus Knife ★ Doppler (Phase 1)",
     condition:"Factory New / FN",
     price:"$240",
     minDeposit:"€10",
@@ -300,8 +300,8 @@ const giveaways:Giveaway[] = [
       {src:"tec white.png",alt:"Tec-9 Whiteout Minimal Wear",name:"Tec-9 | Whiteout",condition:"Minimal Wear (MW)"},
       {src:"deagle print.png",alt:"Desert Eagle Printstream Field-Tested",name:"Desert Eagle | Printstream",condition:"Field-Tested (FT)"},
       {src:"Ak inheri.png",alt:"AK-47 Inheritance Field-Tested",name:"AK-47 | Inheritance",condition:"Field-Tested (FT)"},
-      {src:"gloves snow.png",alt:"Driver Gloves ★ Snow Leopard Field-Tested",name:"Driver Gloves ★ Snow Leopard FT",condition:"Field-Tested (FT)"},
-      {src:"talon damas.png",alt:"Talon Knife ★ Damascus Steel Factory New",name:"Talon Knife ★ Damascus Steel FN",condition:"Factory New (FN)"},
+      {src:"gloves snow.png",alt:"Driver Gloves ★ Snow Leopard Field-Tested",name:"Driver Gloves ★ Snow Leopard",condition:"Field-Tested (FT)"},
+      {src:"talon damas.png",alt:"Talon Knife ★ Damascus Steel Factory New",name:"Talon Knife ★ Damascus Steel",condition:"Factory New (FN)"},
     ],
     provider:"topskin",
     providerName:"TOPSKIN",
@@ -317,8 +317,8 @@ const giveaways:Giveaway[] = [
   {
     id:"bayonet-lore-gloves-omega",
     enabled:true,
-    title:"Sport Gloves ★ Omega FT & Bayonet ★ Lore FT",
-    condition:"",
+    title:"Sport Gloves ★ Omega & Bayonet ★ Lore",
+    condition:"Field-Tested / FT",
     price:"$400",
     minDeposit:"€10",
     image:"Combo omega lore braços.webp",
@@ -365,7 +365,7 @@ const giveaways:Giveaway[] = [
   },
   {
     id:"survival-tiger-tooth",
-    title:"Survival Knife ★ Tiger Tooth FN",
+    title:"Survival Knife ★ Tiger Tooth",
     condition:"Factory New / FN",
     price:"$123.45",
     minDeposit:"$6.00",
@@ -414,7 +414,7 @@ const giveaways:Giveaway[] = [
   {
     id:"kukri-slaughter-ft",
     enabled:true,
-    title:"Kukri Knife ★ Slaughter FT",
+    title:"Kukri Knife ★ Slaughter",
     condition:"Field-Tested / FT",
     price:"$140",
     minDeposit:"€6",
@@ -437,7 +437,7 @@ const giveaways:Giveaway[] = [
   },
   {
     id:"hydra-gloves-emerald",
-    title:"Hydra Gloves ★ Emerald FT",
+    title:"Hydra Gloves ★ Emerald",
     condition:"Field-Tested / FT",
     price:"$40.00",
     minDeposit:"€4",
@@ -1651,7 +1651,7 @@ function DeliveredGiveaways({now}:{now:number}){
                     <div className="delivered-history-copy">
                       <em>{pick("OFERECIDO POR","OFFERED BY")} · <b>Chyna</b></em>
                       <strong><span>{pick("VENCEDOR","WINNER")}: </span><b>{deliveredWinner}</b></strong>
-                      <span>{giveaway.title}{isLotusDelivered ? " · StatTrak™ FT" : ""}</span>
+                      <span>{giveaway.title}{isLotusDelivered ? " · StatTrak™" : ""}</span>
                     </div>
                     <b className="delivered-history-value">{formatGiveawayPrice(giveaway.price)}</b>
                   </div>
@@ -1680,7 +1680,7 @@ function DeliveredGiveaways({now}:{now:number}){
                   ) : <img src={asset(deliveredImage)} alt={giveaway.imageAlt} />}
                 </div>
                 <div className="delivered-prize-copy">
-                  <h3>{isComboDelivered ? <>Sport Gloves ★ <span style={{color:"#f4bf2f"}}>Omega FT</span> &amp; Bayonet ★ <span style={{color:"#f4bf2f"}}>Lore FT</span></> : giveaway.title}</h3>
+                  <h3>{isComboDelivered ? <>Sport Gloves ★ <span style={{color:"#f4bf2f"}}>Omega</span> &amp; Bayonet ★ <span style={{color:"#f4bf2f"}}>Lore</span></> : giveaway.title}</h3>
                   {giveaway.condition && <p>{giveaway.condition}</p>}
                   <strong>{formatGiveawayPrice(giveaway.price)}</strong>
                 </div>
