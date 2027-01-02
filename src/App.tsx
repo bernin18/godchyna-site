@@ -127,6 +127,10 @@ const giveaways:Giveaway[] = [
     minDeposit:"€5",
     image:"amphibious.png",
     imageAlt:"Sport Gloves ★ Amphibious Field-Tested",
+    galleryImages:[
+      {src:"amphibious.png",alt:"Sport Gloves ★ Amphibious Field-Tested"},
+      {src:"fpv-1798897849712.webp",alt:"Sport Gloves ★ Amphibious Field-Tested with arms"},
+    ],
     startDate:"02/01/2027 00:47",
   },
   {
@@ -137,6 +141,10 @@ const giveaways:Giveaway[] = [
     minDeposit:"€5",
     image:"ak vulcan.png",
     imageAlt:"AK-47 | Vulcan Field-Tested",
+    galleryImages:[
+      {src:"ak vulcan.png",alt:"AK-47 | Vulcan Field-Tested"},
+      {src:"fpv-1798898294484.webp",alt:"AK-47 | Vulcan Field-Tested with arms"},
+    ],
     startDate:"02/01/2027 00:47",
   },
   {
@@ -147,6 +155,10 @@ const giveaways:Giveaway[] = [
     minDeposit:"€2",
     image:"shadow daggers urban.webp",
     imageAlt:"Shadow Daggers ★ Urban Masked Field-Tested",
+    galleryImages:[
+      {src:"shadow daggers urban.webp",alt:"Shadow Daggers ★ Urban Masked Field-Tested"},
+      {src:"fpv-1798897762300.webp",alt:"Shadow Daggers ★ Urban Masked Field-Tested with arms"},
+    ],
     startDate:"02/01/2027 00:57",
   },
   {
@@ -960,7 +972,7 @@ function GiveawayCard({giveaway}:{giveaway:Giveaway}) {
               ×
             </button>
             <img
-              className={`giveaway-lightbox-image${isKitGiveaway && galleryIndex===0?" kit-combo-lightbox-image":""}${giveaway.id==="awp-wildfire" && galleryIndex===0?" wildfire-arms-lightbox-image":""}${giveaway.id==="survival-tiger-tooth" && galleryIndex>0?" tiger-arms-lightbox-image":""}${giveaway.id==="m4a1s-black-lotus" && galleryIndex>0?" lotus-arms-lightbox-image":""}${giveaway.id==="awp-neo-noir-2026" && galleryIndex>0?" neo-noir-arms-lightbox-image":""}`}
+              className={`giveaway-lightbox-image${isKitGiveaway && galleryIndex===0?" kit-combo-lightbox-image":""}${giveaway.id==="awp-wildfire" && galleryIndex===0?" wildfire-arms-lightbox-image":""}${giveaway.id==="survival-tiger-tooth" && galleryIndex>0?" tiger-arms-lightbox-image":""}${giveaway.id==="m4a1s-black-lotus" && galleryIndex>0?" lotus-arms-lightbox-image":""}${(giveaway.id==="awp-neo-noir-2026" || giveaway.id==="ak-47-vulcan-ft") && galleryIndex>0?" neo-noir-arms-lightbox-image":""}`}
               src={asset(activeGalleryImage.src)}
               alt={activeGalleryImage.alt}
             />
