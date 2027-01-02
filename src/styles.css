@@ -4347,12 +4347,14 @@ footer{max-width:1500px;margin:auto;padding:32px 50px 28px}
   will-change:auto!important;
   filter:drop-shadow(0 20px 20px rgba(0,0,0,.78)) drop-shadow(0 0 24px rgba(var(--new-drop-accent),.24));
 }
-.giveaway-driver-gloves-wave-chaser-ft .new-csgo-stage .new-csgo-arms.stage-image-static{
+.giveaway-driver-gloves-wave-chaser-ft .new-csgo-stage .new-csgo-arms.stage-image-static,
+.giveaway-sport-gloves-amphibious-ft .new-csgo-stage .new-csgo-arms.stage-image-static{
   width:118%;
   height:112%;
   object-position:center 51%;
 }
-.giveaway-awp-neo-noir-2026 .new-csgo-stage .new-csgo-arms.stage-image-static{
+.giveaway-awp-neo-noir-2026 .new-csgo-stage .new-csgo-arms.stage-image-static,
+.giveaway-ak-47-vulcan-ft .new-csgo-stage .new-csgo-arms.stage-image-static{
   width:150%;
   height:144%;
   left:-9%;
