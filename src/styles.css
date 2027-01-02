@@ -789,8 +789,7 @@ footer{max-width:1500px;margin:auto;padding:32px 50px 28px}
   border:1px solid rgba(255,255,255,.20);
   border-radius:12px;
   background:
-    radial-gradient(circle at 18% 18%,rgba(255,196,56,.10),transparent 36%),
-    radial-gradient(circle at 82% 82%,rgba(32,243,154,.09),transparent 38%),
+    radial-gradient(circle at 82% 82%,rgba(32,243,154,.12),transparent 60%),
     linear-gradient(155deg,rgba(10,17,20,.96),rgba(5,9,11,.97));
   box-shadow:0 16px 38px rgba(0,0,0,.40),inset 0 0 22px rgba(255,255,255,.025);
   backdrop-filter:blur(12px);
@@ -1667,7 +1666,7 @@ footer{max-width:1500px;margin:auto;padding:32px 50px 28px}
 }
 .store-steam-meta{color:#67b9ef!important}
 .store-condition-steam{color:#62c3ff;text-shadow:0 0 10px rgba(43,144,217,.25)}
-.store-price-row-single{grid-template-columns:1fr}
+.store-page .store-price-row-single{grid-template-columns:1fr}
 .store-wp-only-value{
   display:flex;
   align-items:baseline;
