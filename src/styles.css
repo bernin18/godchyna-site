@@ -4380,3 +4380,41 @@ main.giveaways-page{overflow:visible;overflow-x:clip}
   .giveaways-layout .store-sidebar-nav{display:flex;gap:7px}
   .giveaways-content > section{scroll-margin-top:160px}
 }
+
+/* Giveaway card palettes */
+.giveaway-sport-gloves-amphibious-ft{
+  --new-drop-accent:55,137,235;
+  --skin-highlight:255,255,255;
+  --skin-base:#071933;
+  --skin-mid:#103968;
+  --skin-edge:#07172e;
+}
+.giveaway-ak-47-vulcan-ft{
+  --new-drop-accent:100,204,255;
+  --skin-highlight:255,255,255;
+  --skin-base:#000;
+  --skin-mid:#17384c;
+  --skin-edge:#000;
+}
+.giveaway-shadow-daggers-urban-masked-ft{
+  --new-drop-accent:175,178,182;
+  --skin-highlight:221,223,225;
+  --skin-base:#1b1c1e;
+  --skin-mid:#393b3e;
+  --skin-edge:#141516;
+}
+.giveaway-card:is(.giveaway-sport-gloves-amphibious-ft,.giveaway-ak-47-vulcan-ft,.giveaway-shadow-daggers-urban-masked-ft){
+  border-color:rgba(var(--new-drop-accent),.68);
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(var(--skin-highlight),.21),transparent 41%),
+    radial-gradient(ellipse at 38% 78%,rgba(var(--new-drop-accent),.29),transparent 54%),
+    linear-gradient(115deg,var(--skin-base),var(--skin-mid) 46%,var(--skin-edge) 96%);
+  box-shadow:inset 0 0 30px rgba(var(--skin-highlight),.04),0 0 22px rgba(var(--new-drop-accent),.12);
+}
+.giveaway-card:is(.giveaway-sport-gloves-amphibious-ft,.giveaway-ak-47-vulcan-ft,.giveaway-shadow-daggers-urban-masked-ft) .new-csgo-stage{
+  border-color:rgba(var(--skin-highlight),.54)!important;
+  background:
+    radial-gradient(ellipse at 39% 35%,rgba(var(--skin-highlight),.32),transparent 48%),
+    radial-gradient(ellipse at 66% 70%,rgba(var(--new-drop-accent),.3),transparent 58%),
+    linear-gradient(135deg,var(--skin-mid),var(--skin-base) 78%)!important;
+}
