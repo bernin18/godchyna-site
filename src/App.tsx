@@ -211,7 +211,7 @@ const giveaways:Giveaway[] = [
     title:"Desert Eagle | Mulberry",
     condition:"Minimal Wear / MW",
     price:"$7",
-    minDeposit:"$2",
+    minDeposit:"€2",
     image:"deagle mulberry.png",
     imageAlt:"Desert Eagle Mulberry Minimal Wear",
     galleryImages:[
@@ -235,7 +235,7 @@ const giveaways:Giveaway[] = [
     title:"Driver Gloves ★ Wave Chaser",
     condition:"Field-Tested / FT",
     price:"$198",
-    minDeposit:"$10",
+    minDeposit:"€10",
     image:"Gloves drive chaser.png",
     imageAlt:"Driver Gloves Wave Chaser Field-Tested",
     galleryImages:[
@@ -257,7 +257,7 @@ const giveaways:Giveaway[] = [
     title:"M9 Bayonet ★ Doppler (Phase 3)",
     condition:"Factory New / FN",
     price:"$795",
-    minDeposit:"$20",
+    minDeposit:"€20",
     image:"m9-bayonet-doppler.png",
     imageAlt:"M9 Bayonet Doppler Phase 3 Factory New",
     galleryImages:[
@@ -380,7 +380,7 @@ const giveaways:Giveaway[] = [
     title:"Survival Knife ★ Tiger Tooth",
     condition:"Factory New / FN",
     price:"$123.45",
-    minDeposit:"$6.00",
+    minDeposit:"€6",
     image:"braços Survival Tiger 2.webp",
     imageAlt:"Survival Knife ★ Tiger Tooth Factory New with arms",
     galleryImages:[
