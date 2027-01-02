@@ -9,7 +9,6 @@ import {
   LogOut,
   PackageCheck,
   ShieldCheck,
-  WalletCards,
 } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { useLanguage } from "./i18n";
@@ -39,7 +38,6 @@ type ProfileRow = {
 
 type RewardsRow = {
   watch_points: number;
-  chy_balance: number | string;
   watch_minutes: number;
   current_streak: number;
   longest_streak: number;
@@ -51,7 +49,6 @@ type RedemptionRow = {
   item_name: string;
   item_type: "skin" | "service" | "promo_code";
   item_image_path: string | null;
-  chy_used: number | string;
   wp_used: number;
   status: "pending" | "delivered" | "cancelled";
   created_at: string;
@@ -82,7 +79,6 @@ function fallbackProfile(user: User): ProfileRow {
 
 const emptyRewards: RewardsRow = {
   watch_points: 0,
-  chy_balance: 0,
   watch_minutes: 0,
   current_streak: 0,
   longest_streak: 0,
@@ -123,7 +119,7 @@ export default function ProfilePage({
     async function loadRedemptions() {
       const { data, error } = await supabase
         .from("store_redemptions")
-        .select("id,item_name,item_type,item_image_path,chy_used,wp_used,status,created_at,delivered_at,rarity_tone")
+        .select("id,item_name,item_type,item_image_path,wp_used,status,created_at,delivered_at,rarity_tone")
         .eq("user_id", user!.id)
         .order("created_at", { ascending: false });
 
@@ -209,7 +205,7 @@ export default function ProfilePage({
         .maybeSingle(),
       supabase
         .from("viewer_rewards")
-        .select("watch_points,chy_balance,watch_minutes,current_streak,longest_streak,streams_watched")
+        .select("watch_points,watch_minutes,current_streak,longest_streak,streams_watched")
         .eq("user_id", user.id)
         .maybeSingle(),
     ]).then(([profileResult, rewardsResult]) => {
@@ -271,7 +267,6 @@ export default function ProfilePage({
   const twitchLogin = profile?.twitch_login || getTwitchLogin(user);
   const watchHours = useMemo(() => Math.floor((rewards.watch_minutes ?? 0) / 60), [rewards.watch_minutes]);
   const watchMinutes = (rewards.watch_minutes ?? 0) % 60;
-  const chy = Number(rewards.chy_balance ?? 0);
 
   function splitRedemptionName(itemName: string) {
     const match = itemName.match(/\s+(FN|MW|FT|WW|BS)$/);
@@ -385,8 +380,8 @@ export default function ProfilePage({
             <h1>{pick("ENTRA COM A TUA TWITCH", "SIGN IN WITH TWITCH")}</h1>
             <p>
               {pick(
-                "A tua conta Twitch será o teu perfil GODCHYNA. Aqui vais acompanhar Watch Points, CHY, horas assistidas, streaks e ligar a tua Steam.",
-                "Your Twitch account becomes your GODCHYNA profile. Track Watch Points, CHY, watch time, streaks and connect your Steam account here."
+                "A tua conta Twitch será o teu perfil GODCHYNA. Aqui vais acompanhar Watch Points, horas assistidas, streaks e ligar a tua Steam.",
+                "Your Twitch account becomes your GODCHYNA profile. Track Watch Points, watch time, streaks and connect your Steam account here."
               )}
             </p>
             <button className="profile-twitch-login" type="button" onClick={handleLogin}>
@@ -452,11 +447,6 @@ export default function ProfilePage({
             </section>
 
             <section className="profile-stat-grid" aria-busy={pageLoading}>
-              <article className="profile-stat-card gold">
-                <span>CHY</span>
-                <strong>{chy.toLocaleString(undefined, { maximumFractionDigits: 2 })}</strong>
-                <small><WalletCards /> {pick("Saldo disponível", "Available balance")}</small>
-              </article>
               <article className="profile-stat-card green">
                 <span>WATCH POINTS</span>
                 <strong>{Number(rewards.watch_points ?? 0).toLocaleString()}</strong>
@@ -563,10 +553,7 @@ export default function ProfilePage({
 
                         <div className="profile-redemption-value">
                           <span>{pick("VALOR", "VALUE")}</span>
-                          <strong>{Number(redemption.chy_used).toLocaleString("pt-PT", { maximumFractionDigits: 2 })} CHY</strong>
-                          {redemption.wp_used > 0 && (
-                            <small>+ {Number(redemption.wp_used).toLocaleString("pt-PT")} WP</small>
-                          )}
+                          <strong>{Number(redemption.wp_used).toLocaleString("pt-PT")} WP</strong>
                         </div>
 
                         <div className="profile-redemption-state">
